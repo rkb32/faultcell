@@ -1,0 +1,42 @@
+{
+ "plc": {
+  "nGood": 26,
+  "nReject": 0,
+  "nNoRead": 2
+ },
+ "database": {
+  "nGood": 26,
+  "nReject": 0,
+  "nNoRead": 2
+ },
+ "missing": 0,
+ "rejected_rows": 0,
+ "no_order": 0,
+ "faults": [
+  {
+   "fault": "GATE",
+   "outcome": "RECOVERED",
+   "seconds": 6.2,
+   "steps": 8
+  },
+  {
+   "fault": "VISION_NO_READ",
+   "outcome": "RECOVERED",
+   "seconds": 8.5,
+   "steps": 12
+  }
+ ],
+ "traced": {
+  "serial": "FC-001-0000001",
+  "test": "PASS",
+  "rows": [
+   "MADE GOOD code 101, order WO-1",
+   "TEST_START attempt 1 OP-001",
+   "TEST_STEP attempt 1 insulation 500.0 MOhm pass",
+   "TEST_STEP attempt 1 leak 1.2 Pa/s pass",
+   "TEST_STEP attempt 1 torque 5.0 Nm pass",
+   "TEST_END attempt 1 PASS"
+  ]
+ },
+ "match": true
+}

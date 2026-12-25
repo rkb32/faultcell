@@ -3,7 +3,11 @@
 Records every part, state, fault and test of the cell in SQL, and reports OEE, downtime and part history from it.
 What the recorder could not see is stored as unknown time or missing serials, and shown in the shift report.
 
-**Tested with a simulated PLC only.** It has not been connected to TwinCAT, Ignition, a real MES or LabVIEW.
+**Recorded a real run on TwinCAT 3.1** (usermode runtime, simulated axis) on 2026-12-25: part counts matched the PLC's
+own counters, and both faults were stored with every recovery step (`python tc_record.py --db run.db`, result in
+`../commissioning/results/mes_twincat.json`). The camera reads a different label on each pallet, so the adapter records
+all labels 10000 to 19999 as product 101. Test station values are typed in; there is no test hardware.
+Not connected to Ignition, a real MES or LabVIEW.
 
 | File | Job |
 |---|---|

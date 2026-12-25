@@ -13,12 +13,14 @@ where TwinCAT NC generates every move.
 | Planted defect (machine restarts by itself after Clear) | reported UNSAFE | TwinCAT |
 | Camera picture to PLC part record, including the pass limits and a stopped camera link | 13 parts recorded correctly; stopped link raises VISION_TIMEOUT | TwinCAT |
 | Each of the 12 faults recovered using only the Ignition screens: steps read from the Recovery page, screen buttons clicked in a browser, hands-on steps done on the simulated hardware | 12 of 12 after one screen bug was fixed (the jog button moved only briefly when held) | Ignition 8.3 + TwinCAT |
+| Part and fault records written from a live run, then compared with the PLC's counters | counts match, none missing; recovery time and every step stored for both faults | TwinCAT |
 | 12 faults detected, stopped and recovered by following `alarms.json` | 12 of 12, one run each | TwinCAT |
 | Ladder block against its text version | 188,800 steps, 0 differences | TwinCAT |
 | Ignition screens reading the running PLC over OPC UA | pallet position, part counts and a gate fault seen live | Ignition 8.3 |
 | Inspection camera (synthetic pictures) | 0 of 220 bad parts passed, 0 of 150 good rejected | PC only |
 
-Not done: every variant at all five moments on TwinCAT (done on the PC), recovery time in the alarm journal, the
+Not done: every variant at all five moments on TwinCAT (done on the PC), recovery time in the Ignition alarm journal (the
+production database does store it), the
 Stop button and the far-end jog on screen, importing the Rockwell file in Studio 5000, a LabVIEW VI, and a blind test
 by a person. The screen run was made by a script, not a person. The load (lag, jam, slip) is our own model and does
 not feed back into NC. This is not a validated safety function.
