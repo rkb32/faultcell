@@ -208,6 +208,7 @@ VAR_GLOBAL CONSTANT
     cFollowMax   : LREAL := 10.0;   (* mm *)
     cStuckTime   : LREAL := 2.0;    (* s standing still short of the target while a move is commanded *)
     cStandstill  : LREAL := 0.5;    (* mm/s *)
+    cMoveTimeout : LREAL := 10.0;   (* s for one whole move; a normal one takes under 3 s *)
     cHomeTimeout : LREAL := 20.0;   (* s *)
     cStopGrace   : LREAL := 0.3;    (* s allowed to come to rest *)
     cJogBeat     : LREAL := 0.5;    (* s without a sign of life from the screen before jog stops *)

@@ -173,7 +173,9 @@ VAR
     fbHoming   : FB_Homing;
     fbDwell    : FB_Delay;
     fbStuckMove : FB_Delay;
-    fbRobotAway : FB_Delay;
+    fbRobotAway, fbMoveTime : FB_Delay;
+    xMoveHeld : BOOL;
+    eSeqOld : E_Seq;
     aCond      : ARRAY[1..cFaults] OF BOOL;
     xHomed, xHomeReq, xClearReq, xStandstill, xJog, xAnyCmd : BOOL;
     xJogArmed  : BOOL;
@@ -202,7 +204,7 @@ aCond[E_Fault.ESTOP]       := NOT Di.xEStopOk;
 aCond[E_Fault.GATE]        := NOT Di.xGateClosed;
 aCond[E_Fault.BREAKER]     := NOT Di.xBreakerOk;
 (* A jam in the last millimetres leaves a lag too small to see, so a move that stops short is a jam too *)
-aCond[E_Fault.FOLLOWING]   := (AxisSts.xEnabled AND ABS(AxisSts.rFollowErr) > cFollowMax) OR fbStuckMove.xQ;
+aCond[E_Fault.FOLLOWING]   := (AxisSts.xEnabled AND ABS(AxisSts.rFollowErr) > cFollowMax) OR fbStuckMove.xQ OR (fbMoveTime.xQ AND NOT xMoveHeld);
 aCond[E_Fault.OVERTRAVEL]  := (NOT Di.xLimitPosOk OR NOT Di.xLimitNegOk) AND NOT fbHoming.xBusy
                               AND NOT fbHoming.xFailed;
 aCond[E_Fault.HOME_FAILED] := fbHoming.xFailed;
@@ -215,7 +217,7 @@ aCond[E_Fault.ROBOT_TIMEOUT]  := fbRobot.xTimeout OR (fbRobot.xEndedEarly AND NO
 aCond[E_Fault.PART_DROPPED]   := xGripLost;
 aCond[E_Fault.VISION_TIMEOUT] := fbVision.xTimeout;
 aCond[E_Fault.VISION_NO_READ] := xNoReadStop;
-aCond[E_Fault.ROBOT_NOT_AT_HOME] := fbRobotAway.xQ;
+aCond[E_Fault.ROBOT_NOT_AT_HOME] := fbRobotAway.xQ OR (fbMoveTime.xQ AND xMoveHeld);
 xRobotFaultOld := RobotSts.xFault;
 
 (* --- Operator commands: accepted, or refused with a reason --- *)
@@ -289,7 +291,7 @@ IF Hmi.xCmdReset THEN
         Hmi.nBlock := E_Block.NOT_HOMED;
     ELSIF RobotSts.xFault THEN
         Hmi.nBlock := E_Block.ROBOT_FAULTED;
-    ELSIF NOT xRobotHomed THEN
+    ELSIF NOT xRobotHomed OR NOT xRobotClear THEN
         Hmi.nBlock := E_Block.ROBOT_NOT_HOME;
     ELSE
         eState := E_State.RESETTING;
@@ -471,9 +473,21 @@ END_CASE
 
 fbStuckMove(xIn := eState = E_State.EXECUTE AND AxisCmd.nMode = E_AxisMode.MOVE_ABS AND xStandstill
             AND NOT xStepDone, rTime := cStuckTime);
-(* A move is only held while the robot is not home. Waiting that long would be a stop with no alarm *)
-fbRobotAway(xIn := eState = E_State.EXECUTE AND (eSeq = E_Seq.MOVE_A OR eSeq = E_Seq.MOVE_B) AND NOT xRobotClear,
-            rTime := cStuckTime);
+(* A move is held while the robot is not home, and a robot that reports homed must read at home. Waiting either way
+   would be a stop with no alarm *)
+fbRobotAway(xIn := NOT xRobotClear AND ((eState = E_State.EXECUTE AND (eSeq = E_Seq.MOVE_A OR eSeq = E_Seq.MOVE_B))
+    OR (xRobotHomed AND (eState = E_State.STOPPED OR eState = E_State.RESETTING OR eState = E_State.IDLE))),
+    rTime := cStuckTime);
+(* A flickering signal restarts the short timers for ever, so one whole move also has a time limit. With the safety
+   relay off the move is meant to wait, and the alarm for that belongs to the safety circuit *)
+fbMoveTime(xIn := eState = E_State.EXECUTE AND (eSeq = E_Seq.MOVE_A OR eSeq = E_Seq.MOVE_B) AND eSeq = eSeqOld AND Di.xRelayOn,
+    rTime := cMoveTimeout);
+eSeqOld := eSeq;
+IF NOT (eState = E_State.EXECUTE AND (eSeq = E_Seq.MOVE_A OR eSeq = E_Seq.MOVE_B)) THEN
+    xMoveHeld := FALSE;
+ELSIF NOT xRobotClear THEN
+    xMoveHeld := TRUE;
+END_IF
 
 IF xJog THEN
     AxisCmd.nMode := E_AxisMode.VELOCITY;

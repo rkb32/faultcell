@@ -260,6 +260,7 @@ IF NOT Sim.xRobotExternal THEN
     fbRobotSim(xSafetyOk := Di.xRelayOn, xFaultCause := Sim.xRobotFault, xStall := Sim.xRobotStall,
                xDropPart := Sim.xPartDrop);
 END_IF
+IF Sim.xHomeSignalLost THEN RobotSts.xAtHome := FALSE; END_IF   (* the simulated robot has just written it *)
 IF NOT Sim.xVisionExternal THEN
     fbCamera(xDead := Sim.xVisionDead, xNoRead := Sim.xVisionNoRead, xReject := Sim.xVisionReject);
 END_IF
