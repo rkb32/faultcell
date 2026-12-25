@@ -35,5 +35,5 @@ Stop it with Ctrl+C. It exits with code 1 if the PLC stops answering or leaves R
 ## Status, 2026-12-25
 
 Both programs built without warnings; the unit test passed (14 checks). A 20 s run against the running PLC received
-the first notification of both tags (STOPPED, no fault). A later run logged all 12 faults as recovered
+the first notification of both tags (STOPPED, no fault). A later run logged all 12 faults as recovered (fault 13 was added later)
 (`commissioning/results/cpp_fault_watch_2026-12-25.csv`). A cold PLC reset ends the program. Not yet run: Ctrl+C. A PLC restart shorter than the one-second check could go unnoticed.

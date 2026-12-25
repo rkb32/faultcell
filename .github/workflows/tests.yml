@@ -1,0 +1,42 @@
+name: PC tests
+
+on: [push, pull_request]
+
+permissions:
+  contents: read
+
+jobs:
+  test:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 45
+    env:
+      RUSTY: https://github.com/PLC-lang/rusty/releases/download/v1.0.9
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Test packages
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y python3-pytest python3-numpy python3-scipy python3-opencv python3-matplotlib python3-pil
+
+      - name: RuSTy 1.0.9 (checked against its published hashes)
+        run: |
+          mkdir -p ~/faultcell-tools/rusty && cd ~/faultcell-tools/rusty
+          curl -fsSL -o plc "$RUSTY/plc-linux-x86_64"
+          curl -fsSL -o stdlib.deb "$RUSTY/plc-stdlib_1.0.9-1_amd64.deb"
+          sha256sum -c <<'EOF'
+          5952c9187e30b7d8841d4967a50ce3a1fd400dea9c24d2960affa671d7fc26f1  plc
+          df44e0b9271016cac807d91efc72519a6b1f949267625d05bb37e164ca5797f6  stdlib.deb
+          EOF
+          chmod +x plc
+
+      - name: Build the PLC code
+        run: bash build.sh
+
+      - name: Tests
+        run: |
+          export LD_LIBRARY_PATH="$HOME/faultcell-tools/rusty/std/usr/lib/x86_64-linux-gnu"
+          /usr/bin/python3 -m pytest -q -rs -p no:cacheprovider
+
+      - name: C++ logger unit test
+        run: g++ -std=c++17 -Wall -Wextra -o /tmp/test_fault_log cpp/test_fault_log.cpp && /tmp/test_fault_log

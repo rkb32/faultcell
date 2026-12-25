@@ -36,7 +36,7 @@ which stays active until the machine runs again. Active-to-clear in the alarm jo
    Low. Turn data pruning on so it cannot fill the disk. Only events after this are stored.
 2. Designer script console: `for r in faultcell.recovery_times(): print(r)` (last 8 hours; `recovery_times(24)` for more).
 
-The same fault again before the machine ran is one recovery. Run against the journal on 2026-12-25: all 12 faults recorded. Compared with the C++ log, 10 agree within 1 s; OVERTRAVEL
+The same fault again before the machine ran is one recovery. Run against the journal on 2026-12-25: all 12 faults recorded (fault 13 did not exist yet). Compared with the C++ log, 10 agree within 1 s; OVERTRAVEL
 differs by 1.8 s and VISION_TIMEOUT by 1.1 s (likely the tag rate, not checked).
 
 ## Alarm priorities
@@ -55,6 +55,7 @@ differs by 1.8 s and VISION_TIMEOUT by 1.1 s (likely the tag rate, not checked).
 | 10 | Robot lost the part | Medium | A loose part is lying in the machine |
 | 11 | Camera does not answer | Low | Production waits; no danger and no damage |
 | 12 | Three labels in a row not readable | Low | Production waits; labels or lens need attention |
+| 13 | Robot not at home, axis waiting | Medium | The robot may be over the pallet; the axis is held |
 | - | Unexpected motion | Critical | The machine moved when it should not have. Do not run it. Call maintenance |
 <!-- end -->
 
@@ -67,4 +68,5 @@ A lost browser is bounded by the 5 s limit (about 250 mm). A real machine needs 
 ## Run so far
 In Ignition 8.3.11 the Overview screen showed live values from TwinCAT, including a gate fault.
 On 2026-12-24 all 12 faults were recovered from the Recovery screen with `drill/screen_drill.py` (screen buttons clicked in a
-browser), and Overview, Diagnostics and Production showed live values. Not checked: the Stop button and the far-end jog.
+browser), and Overview, Diagnostics and Production showed live values. The Stop button and the far-end jog were checked in a later run.
+Alarm 13 was added later and has not been run in Ignition.

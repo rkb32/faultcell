@@ -81,7 +81,7 @@ def test_every_fault_recovers_with_the_external_robot(so):
     cases = build_cases(ALARMS, enums, so, quick=True)
     with pool(min(6, os.cpu_count() or 1)) as processes:
         results = list(processes.map(drill_case, cases))
-    assert len(results) == 60
+    assert len(results) == 65
     assert [r for r in results if r["result"] != "OK" or r["alarm"] != r["fault"]] == []
 
 

@@ -10,7 +10,8 @@ from drill import ROOT, START_DELAYS, run_all
 ALARMS = json.loads((ROOT / "alarms.json").read_text(encoding="utf-8"))
 
 FAULTS = ["ESTOP", "GATE", "BREAKER", "FOLLOWING", "OVERTRAVEL", "HOME_FAILED", "SAFETY_RELAY", "ROBOT_FAULT",
-          "ROBOT_TIMEOUT", "PART_DROPPED", "VISION_TIMEOUT", "VISION_NO_READ"]
+          "ROBOT_TIMEOUT", "PART_DROPPED", "VISION_TIMEOUT", "VISION_NO_READ",
+          "ROBOT_NOT_AT_HOME"]
 
 # name: (file, original code, defective code, expected result, a fault that must show it)
 PLC_DEFECTS = {

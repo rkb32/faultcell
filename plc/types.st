@@ -8,7 +8,8 @@ TYPE E_Fault : (
     NONE := 0, ESTOP := 1, GATE := 2, BREAKER := 3, FOLLOWING := 4,
     OVERTRAVEL := 5, HOME_FAILED := 6, SAFETY_RELAY := 7,
     ROBOT_FAULT := 8, ROBOT_TIMEOUT := 9, PART_DROPPED := 10,
-    VISION_TIMEOUT := 11, VISION_NO_READ := 12);
+    VISION_TIMEOUT := 11, VISION_NO_READ := 12,
+    ROBOT_NOT_AT_HOME := 13);
 END_TYPE
 
 (* Why the last operator command was refused *)
@@ -100,6 +101,7 @@ TYPE ST_Sim : STRUCT
     xRobotFault      : BOOL;
     xRobotStall      : BOOL;
     xPartDrop        : BOOL;
+    xHomeSignalLost  : BOOL;   (* the robot at-home signal reads FALSE wherever the arm is *)
     xVisionDead      : BOOL;
     xVisionNoRead    : BOOL;
     xVisionReject    : BOOL;
@@ -197,7 +199,7 @@ END_VAR
 
 VAR_GLOBAL CONSTANT
     cTs          : LREAL := 0.01;   (* task cycle, s *)
-    cFaults      : DINT  := 12;
+    cFaults      : DINT  := 13;
     cPosA        : LREAL := 100.0;  (* mm *)
     cPosB        : LREAL := 950.0;
     cVelAuto     : LREAL := 400.0;  (* mm/s *)

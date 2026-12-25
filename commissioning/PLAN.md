@@ -20,17 +20,17 @@ Hours are estimates for one engineer, not measured.
 |---|---|---|---|---|
 | 1 | Machine description, states, faults, pass bar | - | 8 | Done |
 | 2 | PLC control with simulated axis, PC tests | 1 | 40 | Done |
-| 3 | Recovery drill on the PC | 2 | 24 | Done, 920 runs over 12 faults |
+| 3 | Recovery drill on the PC | 2 | 24 | Done, 920 runs over 12 faults (fault 13 added later) |
 | 4 | TwinCAT runtime on a cloud PC | 2 | 12 | Done |
 | 5 | NC axis in TwinCAT | 4 | 16 | Done |
 | 6 | Ladder block, compared with its text version on the PLC | 5 | 12 | Done, 0 differences |
 | 7 | OPC UA and Ignition: tags, alarms, recovery screen | 5 | 40 | Done, run by script |
-| 8 | Robot handshake, faults, recovery | 3 | 32 | PLC handshake done; no robot program or cell simulation |
+| 8 | Robot handshake, faults, recovery | 3 | 32 | PLC handshake done; RoboDK station with placeholder targets, no reach or collision check |
 | 9 | Camera station | 3 | 32 | Done with synthetic pictures |
 | 10 | Panel drawings, calculations, safety package | 1 | 60 | In work |
 | 11 | Production database and test station | 8, 9 | 32 | In work |
 | 12 | Allen-Bradley port of the ladder block | 6 | 16 | Simulated, not imported |
-| 13 | Full drill on TwinCAT, all faults | 5, 8, 9 | 16 | Done, results in `results/`; rerun after control changes |
+| 13 | Full drill on TwinCAT, all faults | 5, 8, 9 | 16 | Done, results in `results/` (before fault 13); rerun after control changes |
 | 14 | FAT with a witness | 7, 10, 11, 13 | 16 | Open |
 | 15 | Handover | 14 | 8 | Open |
 

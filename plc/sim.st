@@ -238,6 +238,7 @@ Di.xResetBtn   := Sim.xRelayResetBtn;
 
 (* Before anything reads RobotSts: a silent external robot is faulted and not at home *)
 fbRobotLink(xExternal := Sim.xRobotExternal);
+IF Sim.xHomeSignalLost THEN RobotSts.xAtHome := FALSE; END_IF
 
 (* Drive permit, stack light, horn and reset lamp. Uses the machine state of the previous scan *)
 fbPanel(xEStopOk := Di.xEStopOk, xGateClosed := Di.xGateClosed, xRelayOn := Di.xRelayOn, xBreakerOk := Di.xBreakerOk,
