@@ -1,0 +1,55 @@
+fault,demand,still stops,found by (* = product feature to confirm)
+ES1 11-12 stuck closed,ES1,yes,safety relay compares both channels *
+ES1 11-12 stuck closed,GS1,yes,safety relay compares both channels *
+ES1 21-22 stuck closed,ES1,yes,safety relay compares both channels *
+ES1 21-22 stuck closed,GS1,yes,safety relay compares both channels *
+ES1 31-32 stuck closed,ES1,yes,not in a safety channel (PLC monitoring contact)
+ES1 31-32 stuck closed,GS1,yes,not in a safety channel (PLC monitoring contact)
+GS1 11-12 stuck closed,ES1,yes,safety relay compares both channels *
+GS1 11-12 stuck closed,GS1,yes,safety relay compares both channels *
+GS1 21-22 stuck closed,ES1,yes,safety relay compares both channels *
+GS1 21-22 stuck closed,GS1,yes,safety relay compares both channels *
+GS1 31-32 stuck closed,ES1,yes,not in a safety channel (PLC monitoring contact)
+GS1 31-32 stuck closed,GS1,yes,not in a safety channel (PLC monitoring contact)
+SR1 13-14 stuck closed,ES1,yes,feedback loop blocks reset
+SR1 13-14 stuck closed,GS1,yes,feedback loop blocks reset
+SR1 23-24 stuck closed,ES1,yes,feedback loop blocks reset
+SR1 23-24 stuck closed,GS1,yes,feedback loop blocks reset
+SR1 33-34 stuck closed,ES1,yes,not in a safety channel (PLC monitoring contact)
+SR1 33-34 stuck closed,GS1,yes,not in a safety channel (PLC monitoring contact)
+K1 13-14 stuck closed,ES1,yes,feedback loop blocks reset
+K1 13-14 stuck closed,GS1,yes,feedback loop blocks reset
+K1 33-34 stuck closed,ES1,yes,feedback loop blocks reset
+K1 33-34 stuck closed,GS1,yes,feedback loop blocks reset
+K2 13-14 stuck closed,ES1,yes,feedback loop blocks reset
+K2 13-14 stuck closed,GS1,yes,feedback loop blocks reset
+K2 33-34 stuck closed,ES1,yes,feedback loop blocks reset
+K2 33-34 stuck closed,GS1,yes,feedback loop blocks reset
+wire 301 shorted to +24 V,ES1,yes,safety relay test pulses *
+wire 301 shorted to +24 V,GS1,yes,safety relay test pulses *
+wire 302 shorted to +24 V,ES1,yes,safety relay test pulses *
+wire 302 shorted to +24 V,GS1,yes,safety relay test pulses *
+wire 311 shorted to +24 V,ES1,yes,safety relay test pulses *
+wire 311 shorted to +24 V,GS1,yes,safety relay test pulses *
+wire 312 shorted to +24 V,ES1,yes,safety relay test pulses *
+wire 312 shorted to +24 V,GS1,yes,safety relay test pulses *
+wire 303 shorted to +24 V,ES1,yes,safety relay test pulses *
+wire 303 shorted to +24 V,GS1,yes,safety relay test pulses *
+wire 304 shorted to +24 V,ES1,yes,safety relay test pulses *
+wire 304 shorted to +24 V,GS1,yes,safety relay test pulses *
+wire 313 shorted to +24 V,ES1,yes,safety relay test pulses *
+wire 313 shorted to +24 V,GS1,yes,safety relay test pulses *
+wire 314 shorted to +24 V,ES1,yes,safety relay test pulses *
+wire 314 shorted to +24 V,GS1,yes,safety relay test pulses *
+wire 331 shorted to +24 V,ES1,yes,feedback loop blocks reset
+wire 331 shorted to +24 V,GS1,yes,feedback loop blocks reset
+wire 341 shorted to +24 V,ES1,yes,feedback loop blocks reset
+wire 341 shorted to +24 V,GS1,yes,feedback loop blocks reset
+wire 332 shorted to +24 V,ES1,yes,drive compares both STO inputs *
+wire 332 shorted to +24 V,GS1,yes,drive compares both STO inputs *
+wire 342 shorted to +24 V,ES1,yes,drive compares both STO inputs *
+wire 342 shorted to +24 V,GS1,yes,drive compares both STO inputs *
+RC1:FEN1 shorted to RC1:FEN2,ES1,yes,robot controller compares its two inputs *
+RC1:FEN1 shorted to RC1:FEN2,GS1,yes,robot controller compares its two inputs *
+RC1:FEN3 shorted to RC1:FEN4,ES1,yes,robot controller compares its two inputs *
+RC1:FEN3 shorted to RC1:FEN4,GS1,yes,robot controller compares its two inputs *

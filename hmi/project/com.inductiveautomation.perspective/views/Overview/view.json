@@ -1,0 +1,1508 @@
+{
+  "custom": {},
+  "params": {},
+  "props": {
+    "defaultSize": {
+      "width": 1200,
+      "height": 720
+    }
+  },
+  "root": {
+    "type": "ia.container.coord",
+    "meta": {
+      "name": "root"
+    },
+    "props": {
+      "style": {
+        "backgroundColor": "#D6D6D6"
+      }
+    },
+    "children": [
+      {
+        "type": "ia.display.view",
+        "meta": {
+          "name": "Header"
+        },
+        "props": {
+          "path": "Header"
+        },
+        "position": {
+          "x": 0,
+          "y": 0,
+          "width": 1200,
+          "height": 90
+        }
+      },
+      {
+        "type": "ia.display.label",
+        "meta": {
+          "name": "MachinePanel"
+        },
+        "props": {
+          "text": "",
+          "alignVertical": "center",
+          "style": {
+            "fontSize": 16,
+            "color": "#2E2E2E",
+            "textAlign": "left",
+            "padding": "0 8px",
+            "overflow": "hidden",
+            "backgroundColor": "#E8E8E8",
+            "border": "1px solid #9A9A9A"
+          }
+        },
+        "position": {
+          "x": 24,
+          "y": 106,
+          "width": 566,
+          "height": 96
+        }
+      },
+      {
+        "type": "ia.display.label",
+        "meta": {
+          "name": "MachineTitle"
+        },
+        "props": {
+          "text": "Machine",
+          "alignVertical": "center",
+          "style": {
+            "fontSize": 15,
+            "color": "#5A5A5A",
+            "textAlign": "left",
+            "padding": "0 8px",
+            "overflow": "hidden",
+            "fontWeight": "bold"
+          }
+        },
+        "position": {
+          "x": 32,
+          "y": 112,
+          "width": 550,
+          "height": 26
+        }
+      },
+      {
+        "type": "ia.display.label",
+        "meta": {
+          "name": "StateBig"
+        },
+        "props": {
+          "text": "",
+          "alignVertical": "center",
+          "style": {
+            "fontSize": 32,
+            "color": "#2E2E2E",
+            "textAlign": "left",
+            "padding": "0 8px",
+            "overflow": "hidden",
+            "fontWeight": "bold"
+          }
+        },
+        "position": {
+          "x": 32,
+          "y": 136,
+          "width": 550,
+          "height": 56
+        },
+        "propConfig": {
+          "props.text": {
+            "binding": {
+              "type": "expr",
+              "config": {
+                "expression": "case({[default]faultcell/Hmi/nState}, 1, \"Clearing\", 2, \"Stopped\", 4, \"Ready to start\", 6, \"Running\", 7, \"Stopping\", 8, \"Stopping on a fault\", 9, \"Stopped by a fault\", 15, \"Getting ready\", \"?\")"
+              }
+            }
+          }
+        }
+      },
+      {
+        "type": "ia.display.label",
+        "meta": {
+          "name": "WorkPanel"
+        },
+        "props": {
+          "text": "",
+          "alignVertical": "center",
+          "style": {
+            "fontSize": 16,
+            "color": "#2E2E2E",
+            "textAlign": "left",
+            "padding": "0 8px",
+            "overflow": "hidden",
+            "backgroundColor": "#E8E8E8",
+            "border": "1px solid #9A9A9A"
+          }
+        },
+        "position": {
+          "x": 610,
+          "y": 106,
+          "width": 566,
+          "height": 96
+        }
+      },
+      {
+        "type": "ia.display.label",
+        "meta": {
+          "name": "WorkTitle"
+        },
+        "props": {
+          "text": "Current step",
+          "alignVertical": "center",
+          "style": {
+            "fontSize": 15,
+            "color": "#5A5A5A",
+            "textAlign": "left",
+            "padding": "0 8px",
+            "overflow": "hidden",
+            "fontWeight": "bold"
+          }
+        },
+        "position": {
+          "x": 618,
+          "y": 112,
+          "width": 550,
+          "height": 26
+        }
+      },
+      {
+        "type": "ia.display.label",
+        "meta": {
+          "name": "Step"
+        },
+        "props": {
+          "text": "",
+          "alignVertical": "center",
+          "style": {
+            "fontSize": 24,
+            "color": "#2E2E2E",
+            "textAlign": "left",
+            "padding": "0 8px",
+            "overflow": "hidden"
+          }
+        },
+        "position": {
+          "x": 618,
+          "y": 136,
+          "width": 550,
+          "height": 56
+        },
+        "propConfig": {
+          "props.text": {
+            "binding": {
+              "type": "expr",
+              "config": {
+                "expression": "if({[default]faultcell/Hmi/nState} = 6, case({[default]faultcell/Hmi/nSeq}, 0, \"Pallet to pick position\", 1, \"Camera check\", 2, \"Robot picks the part\", 3, \"Robot places the part\", 4, \"Pallet to exit\", \"?\"), \"-\")"
+              }
+            }
+          }
+        }
+      },
+      {
+        "type": "ia.display.label",
+        "meta": {
+          "name": "AxisPanel"
+        },
+        "props": {
+          "text": "",
+          "alignVertical": "center",
+          "style": {
+            "fontSize": 16,
+            "color": "#2E2E2E",
+            "textAlign": "left",
+            "padding": "0 8px",
+            "overflow": "hidden",
+            "backgroundColor": "#E8E8E8",
+            "border": "1px solid #9A9A9A"
+          }
+        },
+        "position": {
+          "x": 24,
+          "y": 216,
+          "width": 1152,
+          "height": 170
+        }
+      },
+      {
+        "type": "ia.display.label",
+        "meta": {
+          "name": "AxisTitle"
+        },
+        "props": {
+          "text": "Pallet position",
+          "alignVertical": "center",
+          "style": {
+            "fontSize": 15,
+            "color": "#5A5A5A",
+            "textAlign": "left",
+            "padding": "0 8px",
+            "overflow": "hidden",
+            "fontWeight": "bold"
+          }
+        },
+        "position": {
+          "x": 32,
+          "y": 222,
+          "width": 1136,
+          "height": 26
+        }
+      },
+      {
+        "type": "ia.display.label",
+        "meta": {
+          "name": "Position"
+        },
+        "props": {
+          "text": "",
+          "alignVertical": "center",
+          "style": {
+            "fontSize": 20,
+            "color": "#2E2E2E",
+            "textAlign": "right",
+            "padding": "0 8px",
+            "overflow": "hidden",
+            "fontWeight": "bold"
+          }
+        },
+        "position": {
+          "x": 900,
+          "y": 222,
+          "width": 268,
+          "height": 30
+        },
+        "propConfig": {
+          "props.text": {
+            "binding": {
+              "type": "expr",
+              "config": {
+                "expression": "numberFormat({[default]faultcell/AxisSts/rPos}, \"0.0\") + \" mm\""
+              }
+            }
+          }
+        }
+      },
+      {
+        "type": "ia.display.label",
+        "meta": {
+          "name": "Track"
+        },
+        "props": {
+          "text": "",
+          "alignVertical": "center",
+          "style": {
+            "fontSize": 16,
+            "color": "#2E2E2E",
+            "textAlign": "left",
+            "padding": "0 0px",
+            "overflow": "hidden",
+            "backgroundColor": "#8C8C8C"
+          }
+        },
+        "position": {
+          "x": 80,
+          "y": 306,
+          "width": 1040,
+          "height": 8
+        }
+      },
+      {
+        "type": "ia.display.label",
+        "meta": {
+          "name": "LimitLowTick"
+        },
+        "props": {
+          "text": "",
+          "alignVertical": "center",
+          "style": {
+            "fontSize": 16,
+            "color": "#2E2E2E",
+            "textAlign": "left",
+            "padding": "0 0px",
+            "overflow": "hidden",
+            "backgroundColor": "#5A5A5A"
+          }
+        },
+        "position": {
+          "x": 79,
+          "y": 296,
+          "width": 3,
+          "height": 28
+        }
+      },
+      {
+        "type": "ia.display.label",
+        "meta": {
+          "name": "LimitLowText"
+        },
+        "props": {
+          "text": "Limit",
+          "alignVertical": "center",
+          "style": {
+            "fontSize": 14,
+            "color": "#5A5A5A",
+            "textAlign": "right",
+            "padding": "0 8px",
+            "overflow": "hidden"
+          }
+        },
+        "position": {
+          "x": 24,
+          "y": 326,
+          "width": 60,
+          "height": 40
+        }
+      },
+      {
+        "type": "ia.display.label",
+        "meta": {
+          "name": "ZeroTick"
+        },
+        "props": {
+          "text": "",
+          "alignVertical": "center",
+          "style": {
+            "fontSize": 16,
+            "color": "#2E2E2E",
+            "textAlign": "left",
+            "padding": "0 0px",
+            "overflow": "hidden",
+            "backgroundColor": "#5A5A5A"
+          }
+        },
+        "position": {
+          "x": 109,
+          "y": 296,
+          "width": 3,
+          "height": 28
+        }
+      },
+      {
+        "type": "ia.display.label",
+        "meta": {
+          "name": "ZeroText"
+        },
+        "props": {
+          "text": "Home",
+          "alignVertical": "center",
+          "style": {
+            "fontSize": 14,
+            "color": "#5A5A5A",
+            "textAlign": "left",
+            "padding": "0 8px",
+            "overflow": "hidden"
+          }
+        },
+        "position": {
+          "x": 106,
+          "y": 326,
+          "width": 60,
+          "height": 40
+        }
+      },
+      {
+        "type": "ia.display.label",
+        "meta": {
+          "name": "PosATick"
+        },
+        "props": {
+          "text": "",
+          "alignVertical": "center",
+          "style": {
+            "fontSize": 16,
+            "color": "#2E2E2E",
+            "textAlign": "left",
+            "padding": "0 0px",
+            "overflow": "hidden",
+            "backgroundColor": "#5A5A5A"
+          }
+        },
+        "position": {
+          "x": 210,
+          "y": 296,
+          "width": 3,
+          "height": 28
+        }
+      },
+      {
+        "type": "ia.display.label",
+        "meta": {
+          "name": "PosAText"
+        },
+        "props": {
+          "text": "Pick",
+          "alignVertical": "center",
+          "style": {
+            "fontSize": 14,
+            "color": "#5A5A5A",
+            "textAlign": "center",
+            "padding": "0 8px",
+            "overflow": "hidden"
+          }
+        },
+        "position": {
+          "x": 176,
+          "y": 326,
+          "width": 70,
+          "height": 40
+        }
+      },
+      {
+        "type": "ia.display.label",
+        "meta": {
+          "name": "PosBTick"
+        },
+        "props": {
+          "text": "",
+          "alignVertical": "center",
+          "style": {
+            "fontSize": 16,
+            "color": "#2E2E2E",
+            "textAlign": "left",
+            "padding": "0 0px",
+            "overflow": "hidden",
+            "backgroundColor": "#5A5A5A"
+          }
+        },
+        "position": {
+          "x": 1069,
+          "y": 296,
+          "width": 3,
+          "height": 28
+        }
+      },
+      {
+        "type": "ia.display.label",
+        "meta": {
+          "name": "PosBText"
+        },
+        "props": {
+          "text": "Exit",
+          "alignVertical": "center",
+          "style": {
+            "fontSize": 14,
+            "color": "#5A5A5A",
+            "textAlign": "right",
+            "padding": "0 8px",
+            "overflow": "hidden"
+          }
+        },
+        "position": {
+          "x": 1014,
+          "y": 326,
+          "width": 60,
+          "height": 40
+        }
+      },
+      {
+        "type": "ia.display.label",
+        "meta": {
+          "name": "LimitHighTick"
+        },
+        "props": {
+          "text": "",
+          "alignVertical": "center",
+          "style": {
+            "fontSize": 16,
+            "color": "#2E2E2E",
+            "textAlign": "left",
+            "padding": "0 0px",
+            "overflow": "hidden",
+            "backgroundColor": "#5A5A5A"
+          }
+        },
+        "position": {
+          "x": 1119,
+          "y": 296,
+          "width": 3,
+          "height": 28
+        }
+      },
+      {
+        "type": "ia.display.label",
+        "meta": {
+          "name": "LimitHighText"
+        },
+        "props": {
+          "text": "Limit",
+          "alignVertical": "center",
+          "style": {
+            "fontSize": 14,
+            "color": "#5A5A5A",
+            "textAlign": "left",
+            "padding": "0 8px",
+            "overflow": "hidden"
+          }
+        },
+        "position": {
+          "x": 1116,
+          "y": 326,
+          "width": 60,
+          "height": 40
+        }
+      },
+      {
+        "type": "ia.display.label",
+        "meta": {
+          "name": "Pallet"
+        },
+        "props": {
+          "text": "",
+          "alignVertical": "center",
+          "style": {
+            "fontSize": 16,
+            "color": "#2E2E2E",
+            "textAlign": "left",
+            "padding": "0 8px",
+            "overflow": "hidden",
+            "backgroundColor": "#5C5C5C"
+          }
+        },
+        "position": {
+          "x": 110,
+          "y": 274,
+          "width": 56,
+          "height": 26
+        },
+        "propConfig": {
+          "position.x": {
+            "binding": {
+              "type": "expr",
+              "config": {
+                "expression": "52 + (max(-30.0, min(1000.0, {[default]faultcell/AxisSts/rPos})) - (-30.0)) * 1040 / 1030.0"
+              }
+            }
+          }
+        }
+      },
+      {
+        "type": "ia.display.label",
+        "meta": {
+          "name": "LimitNote"
+        },
+        "props": {
+          "text": "On a travel limit",
+          "alignVertical": "center",
+          "style": {
+            "fontSize": 16,
+            "color": "#FFFFFF",
+            "textAlign": "center",
+            "padding": "0 8px",
+            "overflow": "hidden",
+            "backgroundColor": "#C2500A",
+            "fontWeight": "bold"
+          }
+        },
+        "position": {
+          "x": 300,
+          "y": 222,
+          "width": 560,
+          "height": 30
+        },
+        "propConfig": {
+          "meta.visible": {
+            "binding": {
+              "type": "expr",
+              "config": {
+                "expression": "{[default]faultcell/Hmi/xLimitPos} || {[default]faultcell/Hmi/xLimitNeg}"
+              }
+            }
+          }
+        }
+      },
+      {
+        "type": "ia.display.label",
+        "meta": {
+          "name": "RobotPanel"
+        },
+        "props": {
+          "text": "",
+          "alignVertical": "center",
+          "style": {
+            "fontSize": 16,
+            "color": "#2E2E2E",
+            "textAlign": "left",
+            "padding": "0 8px",
+            "overflow": "hidden",
+            "backgroundColor": "#E8E8E8",
+            "border": "1px solid #9A9A9A"
+          }
+        },
+        "position": {
+          "x": 24,
+          "y": 400,
+          "width": 372,
+          "height": 200
+        }
+      },
+      {
+        "type": "ia.display.label",
+        "meta": {
+          "name": "RobotTitle"
+        },
+        "props": {
+          "text": "Robot",
+          "alignVertical": "center",
+          "style": {
+            "fontSize": 15,
+            "color": "#5A5A5A",
+            "textAlign": "left",
+            "padding": "0 8px",
+            "overflow": "hidden",
+            "fontWeight": "bold"
+          }
+        },
+        "position": {
+          "x": 32,
+          "y": 406,
+          "width": 356,
+          "height": 26
+        }
+      },
+      {
+        "type": "ia.display.label",
+        "meta": {
+          "name": "RobotState"
+        },
+        "props": {
+          "text": "",
+          "alignVertical": "center",
+          "style": {
+            "fontSize": 22,
+            "color": "#2E2E2E",
+            "textAlign": "left",
+            "padding": "0 8px",
+            "overflow": "hidden",
+            "fontWeight": "bold"
+          }
+        },
+        "position": {
+          "x": 32,
+          "y": 434,
+          "width": 356,
+          "height": 44
+        },
+        "propConfig": {
+          "props.text": {
+            "binding": {
+              "type": "expr",
+              "config": {
+                "expression": "if({[default]faultcell/RobotSts/xFault}, \"Fault\", if(!{[default]faultcell/RobotSts/xReady}, \"Not enabled\", if({[default]faultcell/RobotSts/xRunning}, \"Moving\", if({[default]faultcell/RobotSts/xAtHome}, \"At home\", \"Stopped away from home\"))))"
+              }
+            }
+          },
+          "props.style.color": {
+            "binding": {
+              "type": "expr",
+              "config": {
+                "expression": "if({[default]faultcell/RobotSts/xFault}, \"#FFFFFF\", \"#2E2E2E\")"
+              }
+            }
+          },
+          "props.style.backgroundColor": {
+            "binding": {
+              "type": "expr",
+              "config": {
+                "expression": "if({[default]faultcell/RobotSts/xFault}, \"#C2500A\", \"#E8E8E8\")"
+              }
+            }
+          }
+        }
+      },
+      {
+        "type": "ia.display.label",
+        "meta": {
+          "name": "RobotPart"
+        },
+        "props": {
+          "text": "",
+          "alignVertical": "center",
+          "style": {
+            "fontSize": 16,
+            "color": "#2E2E2E",
+            "textAlign": "left",
+            "padding": "0 8px",
+            "overflow": "hidden"
+          }
+        },
+        "position": {
+          "x": 32,
+          "y": 484,
+          "width": 356,
+          "height": 30
+        },
+        "propConfig": {
+          "props.text": {
+            "binding": {
+              "type": "expr",
+              "config": {
+                "expression": "if({[default]faultcell/RobotSts/xGripOk}, \"Holding a part\", \"Gripper empty\")"
+              }
+            }
+          }
+        }
+      },
+      {
+        "type": "ia.display.label",
+        "meta": {
+          "name": "RobotProg"
+        },
+        "props": {
+          "text": "",
+          "alignVertical": "center",
+          "style": {
+            "fontSize": 16,
+            "color": "#2E2E2E",
+            "textAlign": "left",
+            "padding": "0 8px",
+            "overflow": "hidden"
+          }
+        },
+        "position": {
+          "x": 32,
+          "y": 514,
+          "width": 356,
+          "height": 30
+        },
+        "propConfig": {
+          "props.text": {
+            "binding": {
+              "type": "expr",
+              "config": {
+                "expression": "\"Program \" + {[default]faultcell/RobotSts/nProgramEcho}"
+              }
+            }
+          }
+        }
+      },
+      {
+        "type": "ia.display.label",
+        "meta": {
+          "name": "RobotHomed"
+        },
+        "props": {
+          "text": "",
+          "alignVertical": "center",
+          "style": {
+            "fontSize": 16,
+            "color": "#2E2E2E",
+            "textAlign": "left",
+            "padding": "0 8px",
+            "overflow": "hidden"
+          }
+        },
+        "position": {
+          "x": 32,
+          "y": 544,
+          "width": 356,
+          "height": 30
+        },
+        "propConfig": {
+          "props.text": {
+            "binding": {
+              "type": "expr",
+              "config": {
+                "expression": "if({[default]faultcell/Hmi/xRobotHomed}, \"Home position confirmed\", \"Must be sent home\")"
+              }
+            }
+          }
+        }
+      },
+      {
+        "type": "ia.display.label",
+        "meta": {
+          "name": "CameraPanel"
+        },
+        "props": {
+          "text": "",
+          "alignVertical": "center",
+          "style": {
+            "fontSize": 16,
+            "color": "#2E2E2E",
+            "textAlign": "left",
+            "padding": "0 8px",
+            "overflow": "hidden",
+            "backgroundColor": "#E8E8E8",
+            "border": "1px solid #9A9A9A"
+          }
+        },
+        "position": {
+          "x": 414,
+          "y": 400,
+          "width": 372,
+          "height": 200
+        }
+      },
+      {
+        "type": "ia.display.label",
+        "meta": {
+          "name": "CameraTitle"
+        },
+        "props": {
+          "text": "Camera",
+          "alignVertical": "center",
+          "style": {
+            "fontSize": 15,
+            "color": "#5A5A5A",
+            "textAlign": "left",
+            "padding": "0 8px",
+            "overflow": "hidden",
+            "fontWeight": "bold"
+          }
+        },
+        "position": {
+          "x": 422,
+          "y": 406,
+          "width": 356,
+          "height": 26
+        }
+      },
+      {
+        "type": "ia.display.label",
+        "meta": {
+          "name": "CameraState"
+        },
+        "props": {
+          "text": "",
+          "alignVertical": "center",
+          "style": {
+            "fontSize": 22,
+            "color": "#2E2E2E",
+            "textAlign": "left",
+            "padding": "0 8px",
+            "overflow": "hidden",
+            "fontWeight": "bold"
+          }
+        },
+        "position": {
+          "x": 422,
+          "y": 434,
+          "width": 356,
+          "height": 44
+        },
+        "propConfig": {
+          "props.text": {
+            "binding": {
+              "type": "expr",
+              "config": {
+                "expression": "if({[default]faultcell/VisionSts/nError} != 0, \"Error \" + {[default]faultcell/VisionSts/nError}, if({[default]faultcell/VisionSts/xBusy}, \"Looking\", if({[default]faultcell/VisionSts/xReady}, \"Ready\", \"Not ready\")))"
+              }
+            }
+          }
+        }
+      },
+      {
+        "type": "ia.display.label",
+        "meta": {
+          "name": "CameraCode"
+        },
+        "props": {
+          "text": "",
+          "alignVertical": "center",
+          "style": {
+            "fontSize": 16,
+            "color": "#2E2E2E",
+            "textAlign": "left",
+            "padding": "0 8px",
+            "overflow": "hidden"
+          }
+        },
+        "position": {
+          "x": 422,
+          "y": 484,
+          "width": 356,
+          "height": 30
+        },
+        "propConfig": {
+          "props.text": {
+            "binding": {
+              "type": "expr",
+              "config": {
+                "expression": "\"Last label: \" + if({[default]faultcell/Part/nCode} = 0, \"not read\", \"\" + {[default]faultcell/Part/nCode})"
+              }
+            }
+          }
+        }
+      },
+      {
+        "type": "ia.display.label",
+        "meta": {
+          "name": "CameraResult"
+        },
+        "props": {
+          "text": "",
+          "alignVertical": "center",
+          "style": {
+            "fontSize": 16,
+            "color": "#2E2E2E",
+            "textAlign": "left",
+            "padding": "0 8px",
+            "overflow": "hidden"
+          }
+        },
+        "position": {
+          "x": 422,
+          "y": 514,
+          "width": 356,
+          "height": 30
+        },
+        "propConfig": {
+          "props.text": {
+            "binding": {
+              "type": "expr",
+              "config": {
+                "expression": "\"Last part: \" + case({[default]faultcell/Part/nResult}, 0, \"-\", 1, \"Good\", 2, \"Rejected by camera\", 3, \"Label not readable\", \"?\")"
+              }
+            }
+          }
+        }
+      },
+      {
+        "type": "ia.display.label",
+        "meta": {
+          "name": "LightPanel"
+        },
+        "props": {
+          "text": "",
+          "alignVertical": "center",
+          "style": {
+            "fontSize": 16,
+            "color": "#2E2E2E",
+            "textAlign": "left",
+            "padding": "0 8px",
+            "overflow": "hidden",
+            "backgroundColor": "#E8E8E8",
+            "border": "1px solid #9A9A9A"
+          }
+        },
+        "position": {
+          "x": 804,
+          "y": 400,
+          "width": 372,
+          "height": 200
+        }
+      },
+      {
+        "type": "ia.display.label",
+        "meta": {
+          "name": "LightTitle"
+        },
+        "props": {
+          "text": "Stack light and permits",
+          "alignVertical": "center",
+          "style": {
+            "fontSize": 15,
+            "color": "#5A5A5A",
+            "textAlign": "left",
+            "padding": "0 8px",
+            "overflow": "hidden",
+            "fontWeight": "bold"
+          }
+        },
+        "position": {
+          "x": 812,
+          "y": 406,
+          "width": 356,
+          "height": 26
+        }
+      },
+      {
+        "type": "ia.display.label",
+        "meta": {
+          "name": "LampRed"
+        },
+        "props": {
+          "text": "",
+          "alignVertical": "center",
+          "style": {
+            "fontSize": 16,
+            "color": "#2E2E2E",
+            "textAlign": "left",
+            "padding": "0 8px",
+            "overflow": "hidden",
+            "border": "1px solid #5A5A5A"
+          }
+        },
+        "position": {
+          "x": 820,
+          "y": 440,
+          "width": 64,
+          "height": 42
+        },
+        "propConfig": {
+          "props.style.backgroundColor": {
+            "binding": {
+              "type": "expr",
+              "config": {
+                "expression": "if({[default]faultcell/Panel/xRed}, \"#D0021B\", \"#8F7F80\")"
+              }
+            }
+          }
+        }
+      },
+      {
+        "type": "ia.display.label",
+        "meta": {
+          "name": "LampTextRed"
+        },
+        "props": {
+          "text": "",
+          "alignVertical": "center",
+          "style": {
+            "fontSize": 16,
+            "color": "#5A5A5A",
+            "textAlign": "left",
+            "padding": "0 8px",
+            "overflow": "hidden"
+          }
+        },
+        "position": {
+          "x": 890,
+          "y": 440,
+          "width": 90,
+          "height": 42
+        },
+        "propConfig": {
+          "props.text": {
+            "binding": {
+              "type": "expr",
+              "config": {
+                "expression": "if({[default]faultcell/Panel/xRed}, \"on\", \"off\")"
+              }
+            }
+          }
+        }
+      },
+      {
+        "type": "ia.display.label",
+        "meta": {
+          "name": "LampAmber"
+        },
+        "props": {
+          "text": "",
+          "alignVertical": "center",
+          "style": {
+            "fontSize": 16,
+            "color": "#2E2E2E",
+            "textAlign": "left",
+            "padding": "0 8px",
+            "overflow": "hidden",
+            "border": "1px solid #5A5A5A"
+          }
+        },
+        "position": {
+          "x": 820,
+          "y": 488,
+          "width": 64,
+          "height": 42
+        },
+        "propConfig": {
+          "props.style.backgroundColor": {
+            "binding": {
+              "type": "expr",
+              "config": {
+                "expression": "if({[default]faultcell/Panel/xAmber}, \"#F5A623\", \"#96907F\")"
+              }
+            }
+          }
+        }
+      },
+      {
+        "type": "ia.display.label",
+        "meta": {
+          "name": "LampTextAmber"
+        },
+        "props": {
+          "text": "",
+          "alignVertical": "center",
+          "style": {
+            "fontSize": 16,
+            "color": "#5A5A5A",
+            "textAlign": "left",
+            "padding": "0 8px",
+            "overflow": "hidden"
+          }
+        },
+        "position": {
+          "x": 890,
+          "y": 488,
+          "width": 90,
+          "height": 42
+        },
+        "propConfig": {
+          "props.text": {
+            "binding": {
+              "type": "expr",
+              "config": {
+                "expression": "if({[default]faultcell/Panel/xAmber}, \"on\", \"off\")"
+              }
+            }
+          }
+        }
+      },
+      {
+        "type": "ia.display.label",
+        "meta": {
+          "name": "LampGreen"
+        },
+        "props": {
+          "text": "",
+          "alignVertical": "center",
+          "style": {
+            "fontSize": 16,
+            "color": "#2E2E2E",
+            "textAlign": "left",
+            "padding": "0 8px",
+            "overflow": "hidden",
+            "border": "1px solid #5A5A5A"
+          }
+        },
+        "position": {
+          "x": 820,
+          "y": 536,
+          "width": 64,
+          "height": 42
+        },
+        "propConfig": {
+          "props.style.backgroundColor": {
+            "binding": {
+              "type": "expr",
+              "config": {
+                "expression": "if({[default]faultcell/Panel/xGreen}, \"#2E9E44\", \"#7F8C81\")"
+              }
+            }
+          }
+        }
+      },
+      {
+        "type": "ia.display.label",
+        "meta": {
+          "name": "LampTextGreen"
+        },
+        "props": {
+          "text": "",
+          "alignVertical": "center",
+          "style": {
+            "fontSize": 16,
+            "color": "#5A5A5A",
+            "textAlign": "left",
+            "padding": "0 8px",
+            "overflow": "hidden"
+          }
+        },
+        "position": {
+          "x": 890,
+          "y": 536,
+          "width": 90,
+          "height": 42
+        },
+        "propConfig": {
+          "props.text": {
+            "binding": {
+              "type": "expr",
+              "config": {
+                "expression": "if({[default]faultcell/Panel/xGreen}, \"on\", \"off\")"
+              }
+            }
+          }
+        }
+      },
+      {
+        "type": "ia.display.label",
+        "meta": {
+          "name": "PermitAxisPermit"
+        },
+        "props": {
+          "text": "",
+          "alignVertical": "center",
+          "style": {
+            "fontSize": 15,
+            "color": "#2E2E2E",
+            "textAlign": "left",
+            "padding": "0 8px",
+            "overflow": "hidden"
+          }
+        },
+        "position": {
+          "x": 980,
+          "y": 440,
+          "width": 188,
+          "height": 32
+        },
+        "propConfig": {
+          "props.text": {
+            "binding": {
+              "type": "expr",
+              "config": {
+                "expression": "\"Drive power: \" + if({[default]faultcell/Panel/xAxisPermit}, \"yes\", \"no\")"
+              }
+            }
+          }
+        }
+      },
+      {
+        "type": "ia.display.label",
+        "meta": {
+          "name": "PermitMovePermit"
+        },
+        "props": {
+          "text": "",
+          "alignVertical": "center",
+          "style": {
+            "fontSize": 15,
+            "color": "#2E2E2E",
+            "textAlign": "left",
+            "padding": "0 8px",
+            "overflow": "hidden"
+          }
+        },
+        "position": {
+          "x": 980,
+          "y": 476,
+          "width": 188,
+          "height": 32
+        },
+        "propConfig": {
+          "props.text": {
+            "binding": {
+              "type": "expr",
+              "config": {
+                "expression": "\"Pallet may move: \" + if({[default]faultcell/Panel/xMovePermit}, \"yes\", \"no\")"
+              }
+            }
+          }
+        }
+      },
+      {
+        "type": "ia.display.label",
+        "meta": {
+          "name": "PermitRobotPermit"
+        },
+        "props": {
+          "text": "",
+          "alignVertical": "center",
+          "style": {
+            "fontSize": 15,
+            "color": "#2E2E2E",
+            "textAlign": "left",
+            "padding": "0 8px",
+            "overflow": "hidden"
+          }
+        },
+        "position": {
+          "x": 980,
+          "y": 512,
+          "width": 188,
+          "height": 32
+        },
+        "propConfig": {
+          "props.text": {
+            "binding": {
+              "type": "expr",
+              "config": {
+                "expression": "\"Robot may enter: \" + if({[default]faultcell/Panel/xRobotPermit}, \"yes\", \"no\")"
+              }
+            }
+          }
+        }
+      },
+      {
+        "type": "ia.display.label",
+        "meta": {
+          "name": "PermitHorn"
+        },
+        "props": {
+          "text": "",
+          "alignVertical": "center",
+          "style": {
+            "fontSize": 15,
+            "color": "#2E2E2E",
+            "textAlign": "left",
+            "padding": "0 8px",
+            "overflow": "hidden"
+          }
+        },
+        "position": {
+          "x": 980,
+          "y": 548,
+          "width": 188,
+          "height": 32
+        },
+        "propConfig": {
+          "props.text": {
+            "binding": {
+              "type": "expr",
+              "config": {
+                "expression": "\"Horn: \" + if({[default]faultcell/Panel/xHorn}, \"yes\", \"no\")"
+              }
+            }
+          }
+        }
+      },
+      {
+        "type": "ia.input.button",
+        "meta": {
+          "name": "xCmdStart"
+        },
+        "props": {
+          "text": "Start",
+          "style": {
+            "backgroundColor": "#F4F4F4",
+            "color": "#2E2E2E",
+            "border": "1px solid #6E6E6E",
+            "fontSize": 18
+          }
+        },
+        "position": {
+          "x": 24,
+          "y": 624,
+          "width": 184,
+          "height": 64
+        },
+        "propConfig": {
+          "props.enabled": {
+            "binding": {
+              "type": "expr",
+              "config": {
+                "expression": "isGood({[default]faultcell/Hmi/nState}) && ({[default]faultcell/Hmi/nState} = 4)"
+              }
+            }
+          },
+          "props.style.backgroundColor": {
+            "binding": {
+              "type": "expr",
+              "config": {
+                "expression": "if(isGood({[default]faultcell/Hmi/nState}) && ({[default]faultcell/Hmi/nState} = 4), \"#F4F4F4\", \"#E8E8E8\")"
+              }
+            }
+          },
+          "props.style.color": {
+            "binding": {
+              "type": "expr",
+              "config": {
+                "expression": "if(isGood({[default]faultcell/Hmi/nState}) && ({[default]faultcell/Hmi/nState} = 4), \"#2E2E2E\", \"#9A9A9A\")"
+              }
+            }
+          },
+          "props.style.border": {
+            "binding": {
+              "type": "expr",
+              "config": {
+                "expression": "if(isGood({[default]faultcell/Hmi/nState}) && ({[default]faultcell/Hmi/nState} = 4), \"2px solid #333333\", \"1px dashed #B0B0B0\")"
+              }
+            }
+          }
+        },
+        "events": {
+          "component": {
+            "onActionPerformed": {
+              "type": "script",
+              "scope": "G",
+              "config": {
+                "script": "\tfaultcell.command(\"xCmdStart\")"
+              }
+            }
+          }
+        }
+      },
+      {
+        "type": "ia.input.button",
+        "meta": {
+          "name": "xCmdStop"
+        },
+        "props": {
+          "text": "Stop",
+          "style": {
+            "backgroundColor": "#F4F4F4",
+            "color": "#2E2E2E",
+            "border": "1px solid #6E6E6E",
+            "fontSize": 18
+          }
+        },
+        "position": {
+          "x": 224,
+          "y": 624,
+          "width": 184,
+          "height": 64
+        },
+        "propConfig": {
+          "props.enabled": {
+            "binding": {
+              "type": "expr",
+              "config": {
+                "expression": "isGood({[default]faultcell/Hmi/nState}) && ({[default]faultcell/Hmi/nState} = 6 || {[default]faultcell/Hmi/nState} = 4)"
+              }
+            }
+          },
+          "props.style.backgroundColor": {
+            "binding": {
+              "type": "expr",
+              "config": {
+                "expression": "if(isGood({[default]faultcell/Hmi/nState}) && ({[default]faultcell/Hmi/nState} = 6 || {[default]faultcell/Hmi/nState} = 4), \"#F4F4F4\", \"#E8E8E8\")"
+              }
+            }
+          },
+          "props.style.color": {
+            "binding": {
+              "type": "expr",
+              "config": {
+                "expression": "if(isGood({[default]faultcell/Hmi/nState}) && ({[default]faultcell/Hmi/nState} = 6 || {[default]faultcell/Hmi/nState} = 4), \"#2E2E2E\", \"#9A9A9A\")"
+              }
+            }
+          },
+          "props.style.border": {
+            "binding": {
+              "type": "expr",
+              "config": {
+                "expression": "if(isGood({[default]faultcell/Hmi/nState}) && ({[default]faultcell/Hmi/nState} = 6 || {[default]faultcell/Hmi/nState} = 4), \"2px solid #333333\", \"1px dashed #B0B0B0\")"
+              }
+            }
+          }
+        },
+        "events": {
+          "component": {
+            "onActionPerformed": {
+              "type": "script",
+              "scope": "G",
+              "config": {
+                "script": "\tfaultcell.command(\"xCmdStop\")"
+              }
+            }
+          }
+        }
+      },
+      {
+        "type": "ia.display.label",
+        "meta": {
+          "name": "Counts"
+        },
+        "props": {
+          "text": "",
+          "alignVertical": "center",
+          "style": {
+            "fontSize": 20,
+            "color": "#2E2E2E",
+            "textAlign": "right",
+            "padding": "0 8px",
+            "overflow": "hidden"
+          }
+        },
+        "position": {
+          "x": 440,
+          "y": 624,
+          "width": 736,
+          "height": 64
+        },
+        "propConfig": {
+          "props.text": {
+            "binding": {
+              "type": "expr",
+              "config": {
+                "expression": "\"Good \" + {[default]faultcell/Hmi/nGood} + \" | Rejected \" + {[default]faultcell/Hmi/nReject} + \" | Not readable \" + {[default]faultcell/Hmi/nNoRead}"
+              }
+            }
+          }
+        }
+      }
+    ]
+  }
+}

@@ -1,0 +1,24 @@
+{
+  "pages": {
+    "/": {
+      "title": "Overview",
+      "viewPath": "Overview"
+    },
+    "/recovery": {
+      "title": "Alarm and recovery",
+      "viewPath": "Recovery"
+    },
+    "/diagnostics": {
+      "title": "Diagnostics",
+      "viewPath": "Diagnostics"
+    },
+    "/production": {
+      "title": "Production",
+      "viewPath": "Production"
+    },
+    "/manual": {
+      "title": "Manual",
+      "viewPath": "Manual"
+    }
+  }
+}

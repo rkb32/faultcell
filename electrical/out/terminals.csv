@@ -1,0 +1,95 @@
+strip,terminal,panel side,field side,strip use
+XPE,1,,PE SUPPLY:PE,Protective earth
+XPE,2,PE DRV1:PE,,Protective earth
+XPE,3,PE PS1:PE,,Protective earth
+XPE,4,0V X0:1,,Protective earth
+XPE,5,,,Protective earth
+XPE,6,,,Protective earth
+XPE,7,,,Protective earth
+XPE,8,,,Protective earth
+X0,1,0V XPE:4,,0 V distribution
+X0,2,0V PS1:-,,0 V distribution
+X0,3,0V PLC1:0V,,0 V distribution
+X0,4,0V DRV1:0V,,0 V distribution
+X0,5,0V HMI1:0V,,0 V distribution
+X0,6,0V SW1:0V,,0 V distribution
+X0,7,0V DI1:M,,0 V distribution
+X0,8,0V DI2:M,,0 V distribution
+X0,9,0V DO1:M,,0 V distribution
+X0,10,,0V CAM1:0V,0 V distribution
+X0,11,0V SR1:A2,,0 V distribution
+X0,12,0V K1:A2,,0 V distribution
+X0,13,0V K2:A2,,0 V distribution
+X0,14,0V DRV1:STO0,,0 V distribution
+X0,15,,0V PRX1:3,0 V distribution
+X0,16,,0V RC1:M,0 V distribution
+X0,17,,0V SL1:M,0 V distribution
+X0,18,,,0 V distribution
+X0,19,,0V PB1:X2,0 V distribution
+X0,20,,,0 V distribution
+X24,1,,204 ES1:31,"+24 V field supply, fused by FU14"
+X24,2,,204 GS1:31,"+24 V field supply, fused by FU14"
+X24,3,204 SR1:33,,"+24 V field supply, fused by FU14"
+X24,4,204 CB2:13,,"+24 V field supply, fused by FU14"
+X24,5,,204 LS1:11,"+24 V field supply, fused by FU14"
+X24,6,,204 LS2:11,"+24 V field supply, fused by FU14"
+X24,7,,204 PRX1:1,"+24 V field supply, fused by FU14"
+X24,8,,204 RC1:DO+,"+24 V field supply, fused by FU14"
+X24,9,,204 PB1:23,"+24 V field supply, fused by FU14"
+X24,10,204 FU14:2,,"+24 V field supply, fused by FU14"
+X1,1,401 DI1:1,401 ES1:32,Machine inputs
+X1,2,402 DI1:2,402 GS1:32,Machine inputs
+X1,3,405 DI1:5,405 LS1:12,Machine inputs
+X1,4,406 DI1:6,406 LS2:12,Machine inputs
+X1,5,407 DI1:7,407 PRX1:4,Machine inputs
+X1,6,408 DI1:8,408 PB1:24,Machine inputs
+X1,7,,,Machine inputs
+X1,8,,,Machine inputs
+X2,1,301 SR1:S11,301 ES1:11,Safety circuit (yellow covers)
+X2,2,302 SR1:S12,302 ES1:12,Safety circuit (yellow covers)
+X2,3,311 SR1:S21,311 ES1:21,Safety circuit (yellow covers)
+X2,4,312 SR1:S22,312 ES1:22,Safety circuit (yellow covers)
+X2,5,303 SR1:S31,303 GS1:11,Safety circuit (yellow covers)
+X2,6,304 SR1:S32,304 GS1:12,Safety circuit (yellow covers)
+X2,7,313 SR1:S41,313 GS1:21,Safety circuit (yellow covers)
+X2,8,314 SR1:S42,314 GS1:22,Safety circuit (yellow covers)
+X2,9,321 SR1:Y1,321 PB1:13,Safety circuit (yellow covers)
+X2,10,322 K1:21,322 PB1:14,Safety circuit (yellow covers)
+X3,1,351 K1:33,351 RC1:FEN1,Robot interface. 1-4 are powered by the robot: ORANGE
+X3,2,352 K1:34,352 RC1:FEN2,Robot interface. 1-4 are powered by the robot: ORANGE
+X3,3,361 K2:33,361 RC1:FEN3,Robot interface. 1-4 are powered by the robot: ORANGE
+X3,4,362 K2:34,362 RC1:FEN4,Robot interface. 1-4 are powered by the robot: ORANGE
+X3,5,501 DI2:1,501 RC1:DO1,Robot interface. 1-4 are powered by the robot: ORANGE
+X3,6,502 DI2:2,502 RC1:DO2,Robot interface. 1-4 are powered by the robot: ORANGE
+X3,7,503 DI2:3,503 RC1:DO3,Robot interface. 1-4 are powered by the robot: ORANGE
+X3,8,504 DI2:4,504 RC1:DO4,Robot interface. 1-4 are powered by the robot: ORANGE
+X3,9,505 DI2:5,505 RC1:DO5,Robot interface. 1-4 are powered by the robot: ORANGE
+X3,10,506 DI2:6,506 RC1:DO6,Robot interface. 1-4 are powered by the robot: ORANGE
+X3,11,601 DO1:1,601 RC1:DI1,Robot interface. 1-4 are powered by the robot: ORANGE
+X3,12,602 DO1:2,602 RC1:DI2,Robot interface. 1-4 are powered by the robot: ORANGE
+X3,13,603 DO1:3,603 RC1:DI3,Robot interface. 1-4 are powered by the robot: ORANGE
+X3,14,604 DO1:4,604 RC1:DI4,Robot interface. 1-4 are powered by the robot: ORANGE
+X3,15,605 DO1:5,605 RC1:DI5,Robot interface. 1-4 are powered by the robot: ORANGE
+X3,16,606 DO1:6,606 RC1:DI6,Robot interface. 1-4 are powered by the robot: ORANGE
+X3,17,607 DO1:7,607 RC1:DI7,Robot interface. 1-4 are powered by the robot: ORANGE
+X3,18,,,Robot interface. 1-4 are powered by the robot: ORANGE
+X3,19,,,Robot interface. 1-4 are powered by the robot: ORANGE
+X3,20,,,Robot interface. 1-4 are powered by the robot: ORANGE
+X4,1,207 FU17:2,207 CAM1:24V,Camera and stack light
+X4,2,511 DI2:7,511 CAM1:OUT1,Camera and stack light
+X4,3,512 DI2:8,512 CAM1:OUT2,Camera and stack light
+X4,4,513 DI2:9,513 CAM1:OUT3,Camera and stack light
+X4,5,514 DI2:10,514 CAM1:OUT4,Camera and stack light
+X4,6,608 DO1:8,608 CAM1:TRIG,Camera and stack light
+X4,7,609 DO1:9,609 SL1:R,Camera and stack light
+X4,8,610 DO1:10,610 SL1:A,Camera and stack light
+X4,9,611 DO1:11,611 SL1:G,Camera and stack light
+X4,10,612 DO1:12,612 SL1:H,Camera and stack light
+X4,11,613 DO1:13,613 PB1:X1,Camera and stack light
+X4,12,,,Camera and stack light
+X24S,1,206 FU16:2,,"+24 V safety supply, fused by FU16"
+X24S,2,206 SR1:A1,,"+24 V safety supply, fused by FU16"
+X24S,3,206 SR1:13,,"+24 V safety supply, fused by FU16"
+X24S,4,206 SR1:23,,"+24 V safety supply, fused by FU16"
+X24S,5,206 K1:13,,"+24 V safety supply, fused by FU16"
+X24S,6,206 K2:13,,"+24 V safety supply, fused by FU16"

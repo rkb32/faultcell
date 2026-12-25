@@ -1,0 +1,744 @@
+{
+  "custom": {},
+  "params": {},
+  "props": {
+    "defaultSize": {
+      "width": 1200,
+      "height": 720
+    }
+  },
+  "root": {
+    "type": "ia.container.coord",
+    "meta": {
+      "name": "root"
+    },
+    "props": {
+      "style": {
+        "backgroundColor": "#D6D6D6"
+      }
+    },
+    "children": [
+      {
+        "type": "ia.display.view",
+        "meta": {
+          "name": "Header"
+        },
+        "props": {
+          "path": "Header"
+        },
+        "position": {
+          "x": 0,
+          "y": 0,
+          "width": 1200,
+          "height": 90
+        }
+      },
+      {
+        "type": "ia.display.label",
+        "meta": {
+          "name": "JogPanel"
+        },
+        "props": {
+          "text": "",
+          "alignVertical": "center",
+          "style": {
+            "fontSize": 16,
+            "color": "#2E2E2E",
+            "textAlign": "left",
+            "padding": "0 8px",
+            "overflow": "hidden",
+            "backgroundColor": "#E8E8E8",
+            "border": "1px solid #9A9A9A"
+          }
+        },
+        "position": {
+          "x": 24,
+          "y": 106,
+          "width": 760,
+          "height": 330
+        }
+      },
+      {
+        "type": "ia.display.label",
+        "meta": {
+          "name": "JogTitle"
+        },
+        "props": {
+          "text": "Jog. The pallet moves only while a button is held",
+          "alignVertical": "center",
+          "style": {
+            "fontSize": 15,
+            "color": "#5A5A5A",
+            "textAlign": "left",
+            "padding": "0 8px",
+            "overflow": "hidden",
+            "fontWeight": "bold"
+          }
+        },
+        "position": {
+          "x": 32,
+          "y": 112,
+          "width": 744,
+          "height": 26
+        }
+      },
+      {
+        "type": "ia.display.label",
+        "meta": {
+          "name": "JogPos"
+        },
+        "props": {
+          "text": "",
+          "alignVertical": "center",
+          "style": {
+            "fontSize": 32,
+            "color": "#2E2E2E",
+            "textAlign": "left",
+            "padding": "0 8px",
+            "overflow": "hidden",
+            "fontWeight": "bold"
+          }
+        },
+        "position": {
+          "x": 32,
+          "y": 140,
+          "width": 740,
+          "height": 50
+        },
+        "propConfig": {
+          "props.text": {
+            "binding": {
+              "type": "expr",
+              "config": {
+                "expression": "numberFormat({[default]faultcell/AxisSts/rPos}, \"0.0\") + \" mm\""
+              }
+            }
+          }
+        }
+      },
+      {
+        "type": "ia.input.button",
+        "meta": {
+          "name": "xJogNeg"
+        },
+        "props": {
+          "text": "Jog toward home",
+          "style": {
+            "backgroundColor": "#F4F4F4",
+            "color": "#2E2E2E",
+            "border": "1px solid #6E6E6E",
+            "fontSize": 18
+          }
+        },
+        "position": {
+          "x": 48,
+          "y": 210,
+          "width": 340,
+          "height": 110
+        },
+        "propConfig": {
+          "props.enabled": {
+            "binding": {
+              "type": "expr",
+              "config": {
+                "expression": "isGood({[default]faultcell/Hmi/nState}) && {[default]faultcell/Di/xRelayOn} && ({[default]faultcell/Hmi/nState} = 9 || {[default]faultcell/Hmi/nState} = 2)"
+              }
+            }
+          },
+          "props.style.backgroundColor": {
+            "binding": {
+              "type": "expr",
+              "config": {
+                "expression": "if(isGood({[default]faultcell/Hmi/nState}) && {[default]faultcell/Di/xRelayOn} && ({[default]faultcell/Hmi/nState} = 9 || {[default]faultcell/Hmi/nState} = 2), \"#F4F4F4\", \"#E8E8E8\")"
+              }
+            }
+          },
+          "props.style.color": {
+            "binding": {
+              "type": "expr",
+              "config": {
+                "expression": "if(isGood({[default]faultcell/Hmi/nState}) && {[default]faultcell/Di/xRelayOn} && ({[default]faultcell/Hmi/nState} = 9 || {[default]faultcell/Hmi/nState} = 2), \"#2E2E2E\", \"#9A9A9A\")"
+              }
+            }
+          },
+          "props.style.border": {
+            "binding": {
+              "type": "expr",
+              "config": {
+                "expression": "if(isGood({[default]faultcell/Hmi/nState}) && {[default]faultcell/Di/xRelayOn} && ({[default]faultcell/Hmi/nState} = 9 || {[default]faultcell/Hmi/nState} = 2), \"2px solid #333333\", \"1px dashed #B0B0B0\")"
+              }
+            }
+          }
+        },
+        "events": {
+          "dom": {
+            "onMouseDown": {
+              "type": "script",
+              "scope": "G",
+              "config": {
+                "script": "\tfaultcell.jog(\"xJogNeg\", True)"
+              }
+            },
+            "onMouseUp": {
+              "type": "script",
+              "scope": "G",
+              "config": {
+                "script": "\tfaultcell.jog(\"xJogNeg\", False)"
+              }
+            },
+            "onMouseLeave": {
+              "type": "script",
+              "scope": "G",
+              "config": {
+                "script": "\tfaultcell.jog(\"xJogNeg\", False)"
+              }
+            },
+            "onTouchStart": {
+              "type": "script",
+              "scope": "G",
+              "config": {
+                "script": "\tfaultcell.jog(\"xJogNeg\", True)"
+              }
+            },
+            "onTouchEnd": {
+              "type": "script",
+              "scope": "G",
+              "config": {
+                "script": "\tfaultcell.jog(\"xJogNeg\", False)"
+              }
+            },
+            "onTouchCancel": {
+              "type": "script",
+              "scope": "G",
+              "config": {
+                "script": "\tfaultcell.jog(\"xJogNeg\", False)"
+              }
+            }
+          },
+          "system": {
+            "onShutdown": {
+              "type": "script",
+              "scope": "G",
+              "config": {
+                "script": "\tfaultcell.jog(\"xJogNeg\", False)"
+              }
+            }
+          }
+        }
+      },
+      {
+        "type": "ia.display.label",
+        "meta": {
+          "name": "LampxLimitNeg"
+        },
+        "props": {
+          "text": "",
+          "alignVertical": "center",
+          "style": {
+            "fontSize": 16,
+            "color": "#2E2E2E",
+            "textAlign": "center",
+            "padding": "0 8px",
+            "overflow": "hidden",
+            "border": "1px solid #9A9A9A"
+          }
+        },
+        "position": {
+          "x": 48,
+          "y": 332,
+          "width": 340,
+          "height": 40
+        },
+        "propConfig": {
+          "props.text": {
+            "binding": {
+              "type": "expr",
+              "config": {
+                "expression": "\"Limit, home end: \" + if({[default]faultcell/Hmi/xLimitNeg}, \"reached\", \"clear\")"
+              }
+            }
+          },
+          "props.style.color": {
+            "binding": {
+              "type": "expr",
+              "config": {
+                "expression": "if({[default]faultcell/Hmi/xLimitNeg}, \"#FFFFFF\", \"#2E2E2E\")"
+              }
+            }
+          },
+          "props.style.backgroundColor": {
+            "binding": {
+              "type": "expr",
+              "config": {
+                "expression": "if({[default]faultcell/Hmi/xLimitNeg}, \"#C2500A\", \"#E8E8E8\")"
+              }
+            }
+          }
+        }
+      },
+      {
+        "type": "ia.input.button",
+        "meta": {
+          "name": "xJogPos"
+        },
+        "props": {
+          "text": "Jog away from home",
+          "style": {
+            "backgroundColor": "#F4F4F4",
+            "color": "#2E2E2E",
+            "border": "1px solid #6E6E6E",
+            "fontSize": 18
+          }
+        },
+        "position": {
+          "x": 418,
+          "y": 210,
+          "width": 340,
+          "height": 110
+        },
+        "propConfig": {
+          "props.enabled": {
+            "binding": {
+              "type": "expr",
+              "config": {
+                "expression": "isGood({[default]faultcell/Hmi/nState}) && {[default]faultcell/Di/xRelayOn} && ({[default]faultcell/Hmi/nState} = 9 || {[default]faultcell/Hmi/nState} = 2)"
+              }
+            }
+          },
+          "props.style.backgroundColor": {
+            "binding": {
+              "type": "expr",
+              "config": {
+                "expression": "if(isGood({[default]faultcell/Hmi/nState}) && {[default]faultcell/Di/xRelayOn} && ({[default]faultcell/Hmi/nState} = 9 || {[default]faultcell/Hmi/nState} = 2), \"#F4F4F4\", \"#E8E8E8\")"
+              }
+            }
+          },
+          "props.style.color": {
+            "binding": {
+              "type": "expr",
+              "config": {
+                "expression": "if(isGood({[default]faultcell/Hmi/nState}) && {[default]faultcell/Di/xRelayOn} && ({[default]faultcell/Hmi/nState} = 9 || {[default]faultcell/Hmi/nState} = 2), \"#2E2E2E\", \"#9A9A9A\")"
+              }
+            }
+          },
+          "props.style.border": {
+            "binding": {
+              "type": "expr",
+              "config": {
+                "expression": "if(isGood({[default]faultcell/Hmi/nState}) && {[default]faultcell/Di/xRelayOn} && ({[default]faultcell/Hmi/nState} = 9 || {[default]faultcell/Hmi/nState} = 2), \"2px solid #333333\", \"1px dashed #B0B0B0\")"
+              }
+            }
+          }
+        },
+        "events": {
+          "dom": {
+            "onMouseDown": {
+              "type": "script",
+              "scope": "G",
+              "config": {
+                "script": "\tfaultcell.jog(\"xJogPos\", True)"
+              }
+            },
+            "onMouseUp": {
+              "type": "script",
+              "scope": "G",
+              "config": {
+                "script": "\tfaultcell.jog(\"xJogPos\", False)"
+              }
+            },
+            "onMouseLeave": {
+              "type": "script",
+              "scope": "G",
+              "config": {
+                "script": "\tfaultcell.jog(\"xJogPos\", False)"
+              }
+            },
+            "onTouchStart": {
+              "type": "script",
+              "scope": "G",
+              "config": {
+                "script": "\tfaultcell.jog(\"xJogPos\", True)"
+              }
+            },
+            "onTouchEnd": {
+              "type": "script",
+              "scope": "G",
+              "config": {
+                "script": "\tfaultcell.jog(\"xJogPos\", False)"
+              }
+            },
+            "onTouchCancel": {
+              "type": "script",
+              "scope": "G",
+              "config": {
+                "script": "\tfaultcell.jog(\"xJogPos\", False)"
+              }
+            }
+          },
+          "system": {
+            "onShutdown": {
+              "type": "script",
+              "scope": "G",
+              "config": {
+                "script": "\tfaultcell.jog(\"xJogPos\", False)"
+              }
+            }
+          }
+        }
+      },
+      {
+        "type": "ia.display.label",
+        "meta": {
+          "name": "LampxLimitPos"
+        },
+        "props": {
+          "text": "",
+          "alignVertical": "center",
+          "style": {
+            "fontSize": 16,
+            "color": "#2E2E2E",
+            "textAlign": "center",
+            "padding": "0 8px",
+            "overflow": "hidden",
+            "border": "1px solid #9A9A9A"
+          }
+        },
+        "position": {
+          "x": 418,
+          "y": 332,
+          "width": 340,
+          "height": 40
+        },
+        "propConfig": {
+          "props.text": {
+            "binding": {
+              "type": "expr",
+              "config": {
+                "expression": "\"Limit, far end: \" + if({[default]faultcell/Hmi/xLimitPos}, \"reached\", \"clear\")"
+              }
+            }
+          },
+          "props.style.color": {
+            "binding": {
+              "type": "expr",
+              "config": {
+                "expression": "if({[default]faultcell/Hmi/xLimitPos}, \"#FFFFFF\", \"#2E2E2E\")"
+              }
+            }
+          },
+          "props.style.backgroundColor": {
+            "binding": {
+              "type": "expr",
+              "config": {
+                "expression": "if({[default]faultcell/Hmi/xLimitPos}, \"#C2500A\", \"#E8E8E8\")"
+              }
+            }
+          }
+        }
+      },
+      {
+        "type": "ia.display.label",
+        "meta": {
+          "name": "JogNote"
+        },
+        "props": {
+          "text": "Stand where you can see the pallet. Speed is limited to 50 mm/s by the PLC.",
+          "alignVertical": "center",
+          "style": {
+            "fontSize": 14,
+            "color": "#5A5A5A",
+            "textAlign": "left",
+            "padding": "0 8px",
+            "overflow": "hidden"
+          }
+        },
+        "position": {
+          "x": 32,
+          "y": 384,
+          "width": 740,
+          "height": 44
+        }
+      },
+      {
+        "type": "ia.display.label",
+        "meta": {
+          "name": "RefsPanel"
+        },
+        "props": {
+          "text": "",
+          "alignVertical": "center",
+          "style": {
+            "fontSize": 16,
+            "color": "#2E2E2E",
+            "textAlign": "left",
+            "padding": "0 8px",
+            "overflow": "hidden",
+            "backgroundColor": "#E8E8E8",
+            "border": "1px solid #9A9A9A"
+          }
+        },
+        "position": {
+          "x": 808,
+          "y": 106,
+          "width": 368,
+          "height": 330
+        }
+      },
+      {
+        "type": "ia.display.label",
+        "meta": {
+          "name": "RefsTitle"
+        },
+        "props": {
+          "text": "Reference moves",
+          "alignVertical": "center",
+          "style": {
+            "fontSize": 15,
+            "color": "#5A5A5A",
+            "textAlign": "left",
+            "padding": "0 8px",
+            "overflow": "hidden",
+            "fontWeight": "bold"
+          }
+        },
+        "position": {
+          "x": 816,
+          "y": 112,
+          "width": 352,
+          "height": 26
+        }
+      },
+      {
+        "type": "ia.input.button",
+        "meta": {
+          "name": "xCmdHome"
+        },
+        "props": {
+          "text": "Home",
+          "style": {
+            "backgroundColor": "#F4F4F4",
+            "color": "#2E2E2E",
+            "border": "1px solid #6E6E6E",
+            "fontSize": 18
+          }
+        },
+        "position": {
+          "x": 828,
+          "y": 146,
+          "width": 328,
+          "height": 70
+        },
+        "propConfig": {
+          "props.enabled": {
+            "binding": {
+              "type": "expr",
+              "config": {
+                "expression": "isGood({[default]faultcell/Hmi/nState}) && ({[default]faultcell/Hmi/nState} = 2)"
+              }
+            }
+          },
+          "props.style.backgroundColor": {
+            "binding": {
+              "type": "expr",
+              "config": {
+                "expression": "if(isGood({[default]faultcell/Hmi/nState}) && ({[default]faultcell/Hmi/nState} = 2), \"#F4F4F4\", \"#E8E8E8\")"
+              }
+            }
+          },
+          "props.style.color": {
+            "binding": {
+              "type": "expr",
+              "config": {
+                "expression": "if(isGood({[default]faultcell/Hmi/nState}) && ({[default]faultcell/Hmi/nState} = 2), \"#2E2E2E\", \"#9A9A9A\")"
+              }
+            }
+          },
+          "props.style.border": {
+            "binding": {
+              "type": "expr",
+              "config": {
+                "expression": "if(isGood({[default]faultcell/Hmi/nState}) && ({[default]faultcell/Hmi/nState} = 2), \"2px solid #333333\", \"1px dashed #B0B0B0\")"
+              }
+            }
+          }
+        },
+        "events": {
+          "component": {
+            "onActionPerformed": {
+              "type": "script",
+              "scope": "G",
+              "config": {
+                "script": "\tfaultcell.command(\"xCmdHome\")"
+              }
+            }
+          }
+        }
+      },
+      {
+        "type": "ia.input.button",
+        "meta": {
+          "name": "xCmdRobotReset"
+        },
+        "props": {
+          "text": "Robot reset",
+          "style": {
+            "backgroundColor": "#F4F4F4",
+            "color": "#2E2E2E",
+            "border": "1px solid #6E6E6E",
+            "fontSize": 18
+          }
+        },
+        "position": {
+          "x": 828,
+          "y": 230,
+          "width": 328,
+          "height": 70
+        },
+        "propConfig": {
+          "props.enabled": {
+            "binding": {
+              "type": "expr",
+              "config": {
+                "expression": "isGood({[default]faultcell/Hmi/nState}) && ({[default]faultcell/Hmi/nState} = 2)"
+              }
+            }
+          },
+          "props.style.backgroundColor": {
+            "binding": {
+              "type": "expr",
+              "config": {
+                "expression": "if(isGood({[default]faultcell/Hmi/nState}) && ({[default]faultcell/Hmi/nState} = 2), \"#F4F4F4\", \"#E8E8E8\")"
+              }
+            }
+          },
+          "props.style.color": {
+            "binding": {
+              "type": "expr",
+              "config": {
+                "expression": "if(isGood({[default]faultcell/Hmi/nState}) && ({[default]faultcell/Hmi/nState} = 2), \"#2E2E2E\", \"#9A9A9A\")"
+              }
+            }
+          },
+          "props.style.border": {
+            "binding": {
+              "type": "expr",
+              "config": {
+                "expression": "if(isGood({[default]faultcell/Hmi/nState}) && ({[default]faultcell/Hmi/nState} = 2), \"2px solid #333333\", \"1px dashed #B0B0B0\")"
+              }
+            }
+          }
+        },
+        "events": {
+          "component": {
+            "onActionPerformed": {
+              "type": "script",
+              "scope": "G",
+              "config": {
+                "script": "\tfaultcell.command(\"xCmdRobotReset\")"
+              }
+            }
+          }
+        }
+      },
+      {
+        "type": "ia.input.button",
+        "meta": {
+          "name": "xCmdRobotHome"
+        },
+        "props": {
+          "text": "Robot home",
+          "style": {
+            "backgroundColor": "#F4F4F4",
+            "color": "#2E2E2E",
+            "border": "1px solid #6E6E6E",
+            "fontSize": 18
+          }
+        },
+        "position": {
+          "x": 828,
+          "y": 314,
+          "width": 328,
+          "height": 70
+        },
+        "propConfig": {
+          "props.enabled": {
+            "binding": {
+              "type": "expr",
+              "config": {
+                "expression": "isGood({[default]faultcell/Hmi/nState}) && ({[default]faultcell/Hmi/nState} = 2)"
+              }
+            }
+          },
+          "props.style.backgroundColor": {
+            "binding": {
+              "type": "expr",
+              "config": {
+                "expression": "if(isGood({[default]faultcell/Hmi/nState}) && ({[default]faultcell/Hmi/nState} = 2), \"#F4F4F4\", \"#E8E8E8\")"
+              }
+            }
+          },
+          "props.style.color": {
+            "binding": {
+              "type": "expr",
+              "config": {
+                "expression": "if(isGood({[default]faultcell/Hmi/nState}) && ({[default]faultcell/Hmi/nState} = 2), \"#2E2E2E\", \"#9A9A9A\")"
+              }
+            }
+          },
+          "props.style.border": {
+            "binding": {
+              "type": "expr",
+              "config": {
+                "expression": "if(isGood({[default]faultcell/Hmi/nState}) && ({[default]faultcell/Hmi/nState} = 2), \"2px solid #333333\", \"1px dashed #B0B0B0\")"
+              }
+            }
+          }
+        },
+        "events": {
+          "component": {
+            "onActionPerformed": {
+              "type": "script",
+              "scope": "G",
+              "config": {
+                "script": "\tfaultcell.command(\"xCmdRobotHome\")"
+              }
+            }
+          }
+        }
+      },
+      {
+        "type": "ia.display.label",
+        "meta": {
+          "name": "ManualReason"
+        },
+        "props": {
+          "text": "",
+          "alignVertical": "center",
+          "style": {
+            "fontSize": 16,
+            "color": "#2E2E2E",
+            "textAlign": "left",
+            "padding": "0 8px",
+            "overflow": "hidden"
+          }
+        },
+        "position": {
+          "x": 24,
+          "y": 452,
+          "width": 1152,
+          "height": 44
+        },
+        "propConfig": {
+          "props.text": {
+            "binding": {
+              "type": "expr",
+              "config": {
+                "expression": "if({[default]faultcell/Hmi/nBlock} = 0, \"\", \"Refused: \" + case({[default]faultcell/Hmi/nBlock}, 0, \"\", 1, \"The safety relay is off. Press the safety reset button first\", 2, \"The cause is still there: \", 3, \"The axis is not homed. Press Home first\", 4, \"Not possible in this machine state\", 5, \"Already on that limit. Jog the other way\", 6, \"The robot has a fault. Press Robot reset first\", 7, \"The robot is not at home. Press Robot home first\", \"?\"))"
+              }
+            }
+          }
+        }
+      }
+    ]
+  }
+}

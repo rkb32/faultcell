@@ -1,0 +1,829 @@
+{
+  "custom": {},
+  "params": {},
+  "props": {
+    "defaultSize": {
+      "width": 1200,
+      "height": 720
+    }
+  },
+  "root": {
+    "type": "ia.container.coord",
+    "meta": {
+      "name": "root"
+    },
+    "props": {
+      "style": {
+        "backgroundColor": "#D6D6D6"
+      }
+    },
+    "children": [
+      {
+        "type": "ia.display.view",
+        "meta": {
+          "name": "Header"
+        },
+        "props": {
+          "path": "Header"
+        },
+        "position": {
+          "x": 0,
+          "y": 0,
+          "width": 1200,
+          "height": 90
+        }
+      },
+      {
+        "type": "ia.display.label",
+        "meta": {
+          "name": "Fault"
+        },
+        "props": {
+          "text": "",
+          "alignVertical": "center",
+          "style": {
+            "fontSize": 24,
+            "color": "#2E2E2E",
+            "textAlign": "left",
+            "padding": "0 8px",
+            "overflow": "hidden",
+            "fontWeight": "bold"
+          }
+        },
+        "position": {
+          "x": 24,
+          "y": 106,
+          "width": 760,
+          "height": 56
+        },
+        "propConfig": {
+          "props.text": {
+            "binding": {
+              "type": "expr",
+              "config": {
+                "expression": "case({[default]faultcell/Recovery/nFault}, 0, \"No fault to recover from\", 1, \"E-stop pressed\", 2, \"Guard gate open\", 3, \"Motor breaker tripped\", 4, \"Following error: axis blocked\", 5, \"Overtravel limit hit\", 6, \"Homing failed\", 7, \"Safety relay dropped\", 8, \"Robot fault\", 9, \"Robot did not finish its program\", 10, \"Robot lost the part\", 11, \"Camera does not answer\", 12, \"Three labels in a row not readable\", \"?\")"
+              }
+            }
+          },
+          "props.style.color": {
+            "binding": {
+              "type": "expr",
+              "config": {
+                "expression": "case({[default]faultcell/Recovery/nFault}, 0, \"#2E2E2E\", 1, \"#2E2E2E\", 2, \"#FFFFFF\", 3, \"#FFFFFF\", 4, \"#2E2E2E\", 5, \"#FFFFFF\", 6, \"#2E2E2E\", 7, \"#FFFFFF\", 8, \"#FFFFFF\", 9, \"#2E2E2E\", 10, \"#2E2E2E\", 11, \"#FFFFFF\", 12, \"#FFFFFF\", \"#FFFFFF\")"
+              }
+            }
+          },
+          "props.style.backgroundColor": {
+            "binding": {
+              "type": "expr",
+              "config": {
+                "expression": "case({[default]faultcell/Recovery/nFault}, 0, \"#E8E8E8\", 1, \"#F2C230\", 2, \"#3F78A8\", 3, \"#C2500A\", 4, \"#F2C230\", 5, \"#C2500A\", 6, \"#F2C230\", 7, \"#C2500A\", 8, \"#C2500A\", 9, \"#F2C230\", 10, \"#F2C230\", 11, \"#3F78A8\", 12, \"#3F78A8\", \"#C2500A\")"
+              }
+            }
+          }
+        }
+      },
+      {
+        "type": "ia.display.label",
+        "meta": {
+          "name": "Priority"
+        },
+        "props": {
+          "text": "",
+          "alignVertical": "center",
+          "style": {
+            "fontSize": 15,
+            "color": "#5A5A5A",
+            "textAlign": "left",
+            "padding": "0 8px",
+            "overflow": "hidden"
+          }
+        },
+        "position": {
+          "x": 24,
+          "y": 164,
+          "width": 760,
+          "height": 26
+        },
+        "propConfig": {
+          "props.text": {
+            "binding": {
+              "type": "expr",
+              "config": {
+                "expression": "case({[default]faultcell/Recovery/nFault}, 0, \"\", 1, \"Priority: Medium\", 2, \"Priority: Low\", 3, \"Priority: High\", 4, \"Priority: Medium\", 5, \"Priority: High\", 6, \"Priority: Medium\", 7, \"Priority: High\", 8, \"Priority: High\", 9, \"Priority: Medium\", 10, \"Priority: Medium\", 11, \"Priority: Low\", 12, \"Priority: Low\", \"\") + if({[default]faultcell/Recovery/nFault} != 0 && {[default]faultcell/Hmi/nFirstOut} = 0, \" | Fault cleared. Finish the remaining steps\", \"\")"
+              }
+            }
+          }
+        }
+      },
+      {
+        "type": "ia.display.flex-repeater",
+        "meta": {
+          "name": "Steps"
+        },
+        "props": {
+          "path": "Step",
+          "direction": "column",
+          "useDefaultViewWidth": true,
+          "useDefaultViewHeight": true,
+          "instances": [],
+          "style": {
+            "backgroundColor": "#E8E8E8",
+            "border": "1px solid #9A9A9A"
+          }
+        },
+        "position": {
+          "x": 24,
+          "y": 194,
+          "width": 760,
+          "height": 440
+        },
+        "propConfig": {
+          "props.instances": {
+            "binding": {
+              "type": "tag",
+              "config": {
+                "mode": "direct",
+                "tagPath": "[default]faultcell/Recovery/nFault",
+                "fallbackDelay": 2.5
+              },
+              "transforms": [
+                {
+                  "type": "script",
+                  "code": "\treturn faultcell.steps(value)"
+                }
+              ]
+            }
+          }
+        }
+      },
+      {
+        "type": "ia.display.label",
+        "meta": {
+          "name": "Lockout"
+        },
+        "props": {
+          "text": "Before reaching into the machine, follow the site lockout procedure. The safety reset button on the panel is never pressed by this screen.",
+          "alignVertical": "center",
+          "style": {
+            "fontSize": 14,
+            "color": "#5A5A5A",
+            "textAlign": "left",
+            "padding": "0 8px",
+            "overflow": "hidden"
+          }
+        },
+        "position": {
+          "x": 24,
+          "y": 640,
+          "width": 760,
+          "height": 44
+        }
+      },
+      {
+        "type": "ia.display.label",
+        "meta": {
+          "name": "LastPanel"
+        },
+        "props": {
+          "text": "",
+          "alignVertical": "center",
+          "style": {
+            "fontSize": 16,
+            "color": "#2E2E2E",
+            "textAlign": "left",
+            "padding": "0 8px",
+            "overflow": "hidden",
+            "backgroundColor": "#E8E8E8",
+            "border": "1px solid #9A9A9A"
+          }
+        },
+        "position": {
+          "x": 808,
+          "y": 106,
+          "width": 368,
+          "height": 128
+        }
+      },
+      {
+        "type": "ia.display.label",
+        "meta": {
+          "name": "LastTitle"
+        },
+        "props": {
+          "text": "Last command",
+          "alignVertical": "center",
+          "style": {
+            "fontSize": 15,
+            "color": "#5A5A5A",
+            "textAlign": "left",
+            "padding": "0 8px",
+            "overflow": "hidden",
+            "fontWeight": "bold"
+          }
+        },
+        "position": {
+          "x": 816,
+          "y": 112,
+          "width": 352,
+          "height": 26
+        }
+      },
+      {
+        "type": "ia.display.label",
+        "meta": {
+          "name": "Refused"
+        },
+        "props": {
+          "text": "",
+          "alignVertical": "center",
+          "style": {
+            "fontSize": 16,
+            "color": "#2E2E2E",
+            "textAlign": "left",
+            "padding": "0 8px",
+            "overflow": "hidden",
+            "whiteSpace": "normal"
+          }
+        },
+        "position": {
+          "x": 816,
+          "y": 138,
+          "width": 352,
+          "height": 88
+        },
+        "propConfig": {
+          "props.text": {
+            "binding": {
+              "type": "expr",
+              "config": {
+                "expression": "if({[default]faultcell/Hmi/nBlock} = 0, \"Nothing refused\", case({[default]faultcell/Hmi/nBlock}, 0, \"\", 1, \"The safety relay is off. Press the safety reset button first\", 2, \"The cause is still there: \", 3, \"The axis is not homed. Press Home first\", 4, \"Not possible in this machine state\", 5, \"Already on that limit. Jog the other way\", 6, \"The robot has a fault. Press Robot reset first\", 7, \"The robot is not at home. Press Robot home first\", \"?\") + if({[default]faultcell/Hmi/nBlock} = 2, case({[default]faultcell/Hmi/nBlockFault}, 0, \"\", 1, \"E-stop pressed\", 2, \"Guard gate open\", 3, \"Motor breaker tripped\", 4, \"Following error: axis blocked\", 5, \"Overtravel limit hit\", 6, \"Homing failed\", 7, \"Safety relay dropped\", 8, \"Robot fault\", 9, \"Robot did not finish its program\", 10, \"Robot lost the part\", 11, \"Camera does not answer\", 12, \"Three labels in a row not readable\", \"?\"), \"\"))"
+              }
+            }
+          }
+        }
+      },
+      {
+        "type": "ia.input.button",
+        "meta": {
+          "name": "xCmdClear"
+        },
+        "props": {
+          "text": "Clear",
+          "style": {
+            "backgroundColor": "#F4F4F4",
+            "color": "#2E2E2E",
+            "border": "1px solid #6E6E6E",
+            "fontSize": 18
+          }
+        },
+        "position": {
+          "x": 808,
+          "y": 250,
+          "width": 180,
+          "height": 66
+        },
+        "propConfig": {
+          "props.enabled": {
+            "binding": {
+              "type": "expr",
+              "config": {
+                "expression": "isGood({[default]faultcell/Hmi/nState}) && ({[default]faultcell/Hmi/nState} = 9)"
+              }
+            }
+          },
+          "props.style.backgroundColor": {
+            "binding": {
+              "type": "expr",
+              "config": {
+                "expression": "if(isGood({[default]faultcell/Hmi/nState}) && ({[default]faultcell/Hmi/nState} = 9), \"#F4F4F4\", \"#E8E8E8\")"
+              }
+            }
+          },
+          "props.style.color": {
+            "binding": {
+              "type": "expr",
+              "config": {
+                "expression": "if(isGood({[default]faultcell/Hmi/nState}) && ({[default]faultcell/Hmi/nState} = 9), \"#2E2E2E\", \"#9A9A9A\")"
+              }
+            }
+          },
+          "props.style.border": {
+            "binding": {
+              "type": "expr",
+              "config": {
+                "expression": "if(isGood({[default]faultcell/Hmi/nState}) && ({[default]faultcell/Hmi/nState} = 9), \"2px solid #333333\", \"1px dashed #B0B0B0\")"
+              }
+            }
+          }
+        },
+        "events": {
+          "component": {
+            "onActionPerformed": {
+              "type": "script",
+              "scope": "G",
+              "config": {
+                "script": "\tfaultcell.command(\"xCmdClear\")"
+              }
+            }
+          }
+        }
+      },
+      {
+        "type": "ia.input.button",
+        "meta": {
+          "name": "xCmdHome"
+        },
+        "props": {
+          "text": "Home",
+          "style": {
+            "backgroundColor": "#F4F4F4",
+            "color": "#2E2E2E",
+            "border": "1px solid #6E6E6E",
+            "fontSize": 18
+          }
+        },
+        "position": {
+          "x": 996,
+          "y": 250,
+          "width": 180,
+          "height": 66
+        },
+        "propConfig": {
+          "props.enabled": {
+            "binding": {
+              "type": "expr",
+              "config": {
+                "expression": "isGood({[default]faultcell/Hmi/nState}) && ({[default]faultcell/Hmi/nState} = 2)"
+              }
+            }
+          },
+          "props.style.backgroundColor": {
+            "binding": {
+              "type": "expr",
+              "config": {
+                "expression": "if(isGood({[default]faultcell/Hmi/nState}) && ({[default]faultcell/Hmi/nState} = 2), \"#F4F4F4\", \"#E8E8E8\")"
+              }
+            }
+          },
+          "props.style.color": {
+            "binding": {
+              "type": "expr",
+              "config": {
+                "expression": "if(isGood({[default]faultcell/Hmi/nState}) && ({[default]faultcell/Hmi/nState} = 2), \"#2E2E2E\", \"#9A9A9A\")"
+              }
+            }
+          },
+          "props.style.border": {
+            "binding": {
+              "type": "expr",
+              "config": {
+                "expression": "if(isGood({[default]faultcell/Hmi/nState}) && ({[default]faultcell/Hmi/nState} = 2), \"2px solid #333333\", \"1px dashed #B0B0B0\")"
+              }
+            }
+          }
+        },
+        "events": {
+          "component": {
+            "onActionPerformed": {
+              "type": "script",
+              "scope": "G",
+              "config": {
+                "script": "\tfaultcell.command(\"xCmdHome\")"
+              }
+            }
+          }
+        }
+      },
+      {
+        "type": "ia.input.button",
+        "meta": {
+          "name": "xCmdRobotReset"
+        },
+        "props": {
+          "text": "Robot reset",
+          "style": {
+            "backgroundColor": "#F4F4F4",
+            "color": "#2E2E2E",
+            "border": "1px solid #6E6E6E",
+            "fontSize": 18
+          }
+        },
+        "position": {
+          "x": 808,
+          "y": 328,
+          "width": 180,
+          "height": 66
+        },
+        "propConfig": {
+          "props.enabled": {
+            "binding": {
+              "type": "expr",
+              "config": {
+                "expression": "isGood({[default]faultcell/Hmi/nState}) && ({[default]faultcell/Hmi/nState} = 2)"
+              }
+            }
+          },
+          "props.style.backgroundColor": {
+            "binding": {
+              "type": "expr",
+              "config": {
+                "expression": "if(isGood({[default]faultcell/Hmi/nState}) && ({[default]faultcell/Hmi/nState} = 2), \"#F4F4F4\", \"#E8E8E8\")"
+              }
+            }
+          },
+          "props.style.color": {
+            "binding": {
+              "type": "expr",
+              "config": {
+                "expression": "if(isGood({[default]faultcell/Hmi/nState}) && ({[default]faultcell/Hmi/nState} = 2), \"#2E2E2E\", \"#9A9A9A\")"
+              }
+            }
+          },
+          "props.style.border": {
+            "binding": {
+              "type": "expr",
+              "config": {
+                "expression": "if(isGood({[default]faultcell/Hmi/nState}) && ({[default]faultcell/Hmi/nState} = 2), \"2px solid #333333\", \"1px dashed #B0B0B0\")"
+              }
+            }
+          }
+        },
+        "events": {
+          "component": {
+            "onActionPerformed": {
+              "type": "script",
+              "scope": "G",
+              "config": {
+                "script": "\tfaultcell.command(\"xCmdRobotReset\")"
+              }
+            }
+          }
+        }
+      },
+      {
+        "type": "ia.input.button",
+        "meta": {
+          "name": "xCmdRobotHome"
+        },
+        "props": {
+          "text": "Robot home",
+          "style": {
+            "backgroundColor": "#F4F4F4",
+            "color": "#2E2E2E",
+            "border": "1px solid #6E6E6E",
+            "fontSize": 18
+          }
+        },
+        "position": {
+          "x": 996,
+          "y": 328,
+          "width": 180,
+          "height": 66
+        },
+        "propConfig": {
+          "props.enabled": {
+            "binding": {
+              "type": "expr",
+              "config": {
+                "expression": "isGood({[default]faultcell/Hmi/nState}) && ({[default]faultcell/Hmi/nState} = 2)"
+              }
+            }
+          },
+          "props.style.backgroundColor": {
+            "binding": {
+              "type": "expr",
+              "config": {
+                "expression": "if(isGood({[default]faultcell/Hmi/nState}) && ({[default]faultcell/Hmi/nState} = 2), \"#F4F4F4\", \"#E8E8E8\")"
+              }
+            }
+          },
+          "props.style.color": {
+            "binding": {
+              "type": "expr",
+              "config": {
+                "expression": "if(isGood({[default]faultcell/Hmi/nState}) && ({[default]faultcell/Hmi/nState} = 2), \"#2E2E2E\", \"#9A9A9A\")"
+              }
+            }
+          },
+          "props.style.border": {
+            "binding": {
+              "type": "expr",
+              "config": {
+                "expression": "if(isGood({[default]faultcell/Hmi/nState}) && ({[default]faultcell/Hmi/nState} = 2), \"2px solid #333333\", \"1px dashed #B0B0B0\")"
+              }
+            }
+          }
+        },
+        "events": {
+          "component": {
+            "onActionPerformed": {
+              "type": "script",
+              "scope": "G",
+              "config": {
+                "script": "\tfaultcell.command(\"xCmdRobotHome\")"
+              }
+            }
+          }
+        }
+      },
+      {
+        "type": "ia.input.button",
+        "meta": {
+          "name": "xCmdReset"
+        },
+        "props": {
+          "text": "Reset",
+          "style": {
+            "backgroundColor": "#F4F4F4",
+            "color": "#2E2E2E",
+            "border": "1px solid #6E6E6E",
+            "fontSize": 18
+          }
+        },
+        "position": {
+          "x": 808,
+          "y": 406,
+          "width": 180,
+          "height": 66
+        },
+        "propConfig": {
+          "props.enabled": {
+            "binding": {
+              "type": "expr",
+              "config": {
+                "expression": "isGood({[default]faultcell/Hmi/nState}) && ({[default]faultcell/Hmi/nState} = 2)"
+              }
+            }
+          },
+          "props.style.backgroundColor": {
+            "binding": {
+              "type": "expr",
+              "config": {
+                "expression": "if(isGood({[default]faultcell/Hmi/nState}) && ({[default]faultcell/Hmi/nState} = 2), \"#F4F4F4\", \"#E8E8E8\")"
+              }
+            }
+          },
+          "props.style.color": {
+            "binding": {
+              "type": "expr",
+              "config": {
+                "expression": "if(isGood({[default]faultcell/Hmi/nState}) && ({[default]faultcell/Hmi/nState} = 2), \"#2E2E2E\", \"#9A9A9A\")"
+              }
+            }
+          },
+          "props.style.border": {
+            "binding": {
+              "type": "expr",
+              "config": {
+                "expression": "if(isGood({[default]faultcell/Hmi/nState}) && ({[default]faultcell/Hmi/nState} = 2), \"2px solid #333333\", \"1px dashed #B0B0B0\")"
+              }
+            }
+          }
+        },
+        "events": {
+          "component": {
+            "onActionPerformed": {
+              "type": "script",
+              "scope": "G",
+              "config": {
+                "script": "\tfaultcell.command(\"xCmdReset\")"
+              }
+            }
+          }
+        }
+      },
+      {
+        "type": "ia.input.button",
+        "meta": {
+          "name": "xCmdStart"
+        },
+        "props": {
+          "text": "Start",
+          "style": {
+            "backgroundColor": "#F4F4F4",
+            "color": "#2E2E2E",
+            "border": "1px solid #6E6E6E",
+            "fontSize": 18
+          }
+        },
+        "position": {
+          "x": 996,
+          "y": 406,
+          "width": 180,
+          "height": 66
+        },
+        "propConfig": {
+          "props.enabled": {
+            "binding": {
+              "type": "expr",
+              "config": {
+                "expression": "isGood({[default]faultcell/Hmi/nState}) && ({[default]faultcell/Hmi/nState} = 4)"
+              }
+            }
+          },
+          "props.style.backgroundColor": {
+            "binding": {
+              "type": "expr",
+              "config": {
+                "expression": "if(isGood({[default]faultcell/Hmi/nState}) && ({[default]faultcell/Hmi/nState} = 4), \"#F4F4F4\", \"#E8E8E8\")"
+              }
+            }
+          },
+          "props.style.color": {
+            "binding": {
+              "type": "expr",
+              "config": {
+                "expression": "if(isGood({[default]faultcell/Hmi/nState}) && ({[default]faultcell/Hmi/nState} = 4), \"#2E2E2E\", \"#9A9A9A\")"
+              }
+            }
+          },
+          "props.style.border": {
+            "binding": {
+              "type": "expr",
+              "config": {
+                "expression": "if(isGood({[default]faultcell/Hmi/nState}) && ({[default]faultcell/Hmi/nState} = 4), \"2px solid #333333\", \"1px dashed #B0B0B0\")"
+              }
+            }
+          }
+        },
+        "events": {
+          "component": {
+            "onActionPerformed": {
+              "type": "script",
+              "scope": "G",
+              "config": {
+                "script": "\tfaultcell.command(\"xCmdStart\")"
+              }
+            }
+          }
+        }
+      },
+      {
+        "type": "ia.input.button",
+        "meta": {
+          "name": "xCmdStop"
+        },
+        "props": {
+          "text": "Stop",
+          "style": {
+            "backgroundColor": "#F4F4F4",
+            "color": "#2E2E2E",
+            "border": "1px solid #6E6E6E",
+            "fontSize": 18
+          }
+        },
+        "position": {
+          "x": 808,
+          "y": 484,
+          "width": 180,
+          "height": 66
+        },
+        "propConfig": {
+          "props.enabled": {
+            "binding": {
+              "type": "expr",
+              "config": {
+                "expression": "isGood({[default]faultcell/Hmi/nState}) && ({[default]faultcell/Hmi/nState} = 6 || {[default]faultcell/Hmi/nState} = 4)"
+              }
+            }
+          },
+          "props.style.backgroundColor": {
+            "binding": {
+              "type": "expr",
+              "config": {
+                "expression": "if(isGood({[default]faultcell/Hmi/nState}) && ({[default]faultcell/Hmi/nState} = 6 || {[default]faultcell/Hmi/nState} = 4), \"#F4F4F4\", \"#E8E8E8\")"
+              }
+            }
+          },
+          "props.style.color": {
+            "binding": {
+              "type": "expr",
+              "config": {
+                "expression": "if(isGood({[default]faultcell/Hmi/nState}) && ({[default]faultcell/Hmi/nState} = 6 || {[default]faultcell/Hmi/nState} = 4), \"#2E2E2E\", \"#9A9A9A\")"
+              }
+            }
+          },
+          "props.style.border": {
+            "binding": {
+              "type": "expr",
+              "config": {
+                "expression": "if(isGood({[default]faultcell/Hmi/nState}) && ({[default]faultcell/Hmi/nState} = 6 || {[default]faultcell/Hmi/nState} = 4), \"2px solid #333333\", \"1px dashed #B0B0B0\")"
+              }
+            }
+          }
+        },
+        "events": {
+          "component": {
+            "onActionPerformed": {
+              "type": "script",
+              "scope": "G",
+              "config": {
+                "script": "\tfaultcell.command(\"xCmdStop\")"
+              }
+            }
+          }
+        }
+      },
+      {
+        "type": "ia.display.label",
+        "meta": {
+          "name": "Homed"
+        },
+        "props": {
+          "text": "",
+          "alignVertical": "center",
+          "style": {
+            "fontSize": 16,
+            "color": "#2E2E2E",
+            "textAlign": "left",
+            "padding": "0 8px",
+            "overflow": "hidden"
+          }
+        },
+        "position": {
+          "x": 808,
+          "y": 566,
+          "width": 368,
+          "height": 30
+        },
+        "propConfig": {
+          "props.text": {
+            "binding": {
+              "type": "expr",
+              "config": {
+                "expression": "\"Axis: \" + if({[default]faultcell/Hmi/xHoming}, \"homing\", if({[default]faultcell/Hmi/xHomed}, \"homed\", \"not homed\"))"
+              }
+            }
+          }
+        }
+      },
+      {
+        "type": "ia.display.label",
+        "meta": {
+          "name": "RobotHomed"
+        },
+        "props": {
+          "text": "",
+          "alignVertical": "center",
+          "style": {
+            "fontSize": 16,
+            "color": "#2E2E2E",
+            "textAlign": "left",
+            "padding": "0 8px",
+            "overflow": "hidden"
+          }
+        },
+        "position": {
+          "x": 808,
+          "y": 596,
+          "width": 368,
+          "height": 30
+        },
+        "propConfig": {
+          "props.text": {
+            "binding": {
+              "type": "expr",
+              "config": {
+                "expression": "\"Robot: \" + if({[default]faultcell/Hmi/xRobotHoming}, \"going home\", if({[default]faultcell/Hmi/xRobotHomed}, \"at home\", \"not confirmed\"))"
+              }
+            }
+          }
+        }
+      },
+      {
+        "type": "ia.display.label",
+        "meta": {
+          "name": "Relay"
+        },
+        "props": {
+          "text": "",
+          "alignVertical": "center",
+          "style": {
+            "fontSize": 16,
+            "color": "#2E2E2E",
+            "textAlign": "left",
+            "padding": "0 8px",
+            "overflow": "hidden"
+          }
+        },
+        "position": {
+          "x": 808,
+          "y": 626,
+          "width": 368,
+          "height": 30
+        },
+        "propConfig": {
+          "props.text": {
+            "binding": {
+              "type": "expr",
+              "config": {
+                "expression": "\"Safety relay: \" + if({[default]faultcell/Di/xRelayOn}, \"on\", \"off\")"
+              }
+            }
+          }
+        }
+      }
+    ]
+  }
+}

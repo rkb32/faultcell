@@ -1,0 +1,973 @@
+{
+  "name": "faultcell",
+  "tagType": "Folder",
+  "tags": [
+    {
+      "name": "Hmi",
+      "tagType": "Folder",
+      "tags": [
+        {
+          "name": "xCmdClear",
+          "tagType": "AtomicTag",
+          "valueSource": "opc",
+          "dataType": "Boolean",
+          "opcServer": "TwinCAT",
+          "opcItemPath": "ns=4;s=GVL.Hmi.xCmdClear",
+          "readOnly": false
+        },
+        {
+          "name": "xCmdHome",
+          "tagType": "AtomicTag",
+          "valueSource": "opc",
+          "dataType": "Boolean",
+          "opcServer": "TwinCAT",
+          "opcItemPath": "ns=4;s=GVL.Hmi.xCmdHome",
+          "readOnly": false
+        },
+        {
+          "name": "xCmdReset",
+          "tagType": "AtomicTag",
+          "valueSource": "opc",
+          "dataType": "Boolean",
+          "opcServer": "TwinCAT",
+          "opcItemPath": "ns=4;s=GVL.Hmi.xCmdReset",
+          "readOnly": false
+        },
+        {
+          "name": "xCmdStart",
+          "tagType": "AtomicTag",
+          "valueSource": "opc",
+          "dataType": "Boolean",
+          "opcServer": "TwinCAT",
+          "opcItemPath": "ns=4;s=GVL.Hmi.xCmdStart",
+          "readOnly": false
+        },
+        {
+          "name": "xCmdStop",
+          "tagType": "AtomicTag",
+          "valueSource": "opc",
+          "dataType": "Boolean",
+          "opcServer": "TwinCAT",
+          "opcItemPath": "ns=4;s=GVL.Hmi.xCmdStop",
+          "readOnly": false
+        },
+        {
+          "name": "xJogPos",
+          "tagType": "AtomicTag",
+          "valueSource": "opc",
+          "dataType": "Boolean",
+          "opcServer": "TwinCAT",
+          "opcItemPath": "ns=4;s=GVL.Hmi.xJogPos",
+          "readOnly": false
+        },
+        {
+          "name": "xJogNeg",
+          "tagType": "AtomicTag",
+          "valueSource": "opc",
+          "dataType": "Boolean",
+          "opcServer": "TwinCAT",
+          "opcItemPath": "ns=4;s=GVL.Hmi.xJogNeg",
+          "readOnly": false
+        },
+        {
+          "name": "xHomed",
+          "tagType": "AtomicTag",
+          "valueSource": "opc",
+          "dataType": "Boolean",
+          "opcServer": "TwinCAT",
+          "opcItemPath": "ns=4;s=GVL.Hmi.xHomed",
+          "readOnly": true
+        },
+        {
+          "name": "xHoming",
+          "tagType": "AtomicTag",
+          "valueSource": "opc",
+          "dataType": "Boolean",
+          "opcServer": "TwinCAT",
+          "opcItemPath": "ns=4;s=GVL.Hmi.xHoming",
+          "readOnly": true
+        },
+        {
+          "name": "xLimitPos",
+          "tagType": "AtomicTag",
+          "valueSource": "opc",
+          "dataType": "Boolean",
+          "opcServer": "TwinCAT",
+          "opcItemPath": "ns=4;s=GVL.Hmi.xLimitPos",
+          "readOnly": true
+        },
+        {
+          "name": "xLimitNeg",
+          "tagType": "AtomicTag",
+          "valueSource": "opc",
+          "dataType": "Boolean",
+          "opcServer": "TwinCAT",
+          "opcItemPath": "ns=4;s=GVL.Hmi.xLimitNeg",
+          "readOnly": true
+        },
+        {
+          "name": "nState",
+          "tagType": "AtomicTag",
+          "valueSource": "opc",
+          "dataType": "Int4",
+          "opcServer": "TwinCAT",
+          "opcItemPath": "ns=4;s=GVL.Hmi.nState",
+          "readOnly": true,
+          "eventScripts": [
+            {
+              "eventid": "valueChanged",
+              "script": "\tif currentValue.value == 6:\n\t\tsystem.tag.writeAsync([\"[~]faultcell/Recovery/nFault\"], [0])"
+            }
+          ]
+        },
+        {
+          "name": "nFirstOut",
+          "tagType": "AtomicTag",
+          "valueSource": "opc",
+          "dataType": "Int4",
+          "opcServer": "TwinCAT",
+          "opcItemPath": "ns=4;s=GVL.Hmi.nFirstOut",
+          "readOnly": true,
+          "alarms": [
+            {
+              "name": "E-stop pressed",
+              "enabled": true,
+              "mode": "Equality",
+              "setpointA": 1,
+              "priority": "Medium",
+              "displayPath": "faultcell/E-stop pressed",
+              "priorityReason": "Pressed by a person on purpose; the machine is stopped",
+              "recoverySteps": "CHECK_AREA_CLEAR,RELEASE_ESTOP,PRESS_RELAY_RESET,HMI_CLEAR,HMI_ROBOT_RESET,HMI_ROBOT_HOME"
+            },
+            {
+              "name": "Guard gate open",
+              "enabled": true,
+              "mode": "Equality",
+              "setpointA": 2,
+              "priority": "Low",
+              "displayPath": "faultcell/Guard gate open",
+              "priorityReason": "Often opened on purpose; the machine is stopped",
+              "recoverySteps": "CHECK_AREA_CLEAR,CLOSE_GATE,PRESS_RELAY_RESET,HMI_CLEAR,HMI_ROBOT_RESET,HMI_ROBOT_HOME"
+            },
+            {
+              "name": "Motor breaker tripped",
+              "enabled": true,
+              "mode": "Equality",
+              "setpointA": 3,
+              "priority": "High",
+              "displayPath": "faultcell/Motor breaker tripped",
+              "priorityReason": "Possible short circuit or overload; resetting without finding the cause can do damage",
+              "recoverySteps": "CHECK_MOTOR,RESET_BREAKER,HMI_CLEAR,HMI_ROBOT_HOME"
+            },
+            {
+              "name": "Following error: axis blocked",
+              "enabled": true,
+              "mode": "Equality",
+              "setpointA": 4,
+              "priority": "Medium",
+              "displayPath": "faultcell/Following error: axis blocked",
+              "priorityReason": "Something blocks the pallet; the drive is already off",
+              "recoverySteps": "OPEN_GATE,LOCK_GATE,REMOVE_JAM,UNLOCK_GATE,CHECK_AREA_CLEAR,CLOSE_GATE,PRESS_RELAY_RESET,HMI_CLEAR,HMI_HOME,HMI_ROBOT_RESET,HMI_ROBOT_HOME"
+            },
+            {
+              "name": "Overtravel limit hit",
+              "enabled": true,
+              "mode": "Equality",
+              "setpointA": 5,
+              "priority": "High",
+              "displayPath": "faultcell/Overtravel limit hit",
+              "priorityReason": "Position was lost: the machine moved further than it knew",
+              "recoverySteps": "JOG_OFF_LIMIT,HMI_CLEAR,HMI_HOME,HMI_ROBOT_HOME"
+            },
+            {
+              "name": "Homing failed",
+              "enabled": true,
+              "mode": "Equality",
+              "setpointA": 6,
+              "priority": "Medium",
+              "displayPath": "faultcell/Homing failed",
+              "priorityReason": "The machine cannot find its zero; it stays stopped",
+              "recoverySteps": "OPEN_GATE,LOCK_GATE,REPAIR_HOME_SWITCH,UNLOCK_GATE,CHECK_AREA_CLEAR,CLOSE_GATE,PRESS_RELAY_RESET,JOG_OFF_LIMIT,HMI_CLEAR,HMI_HOME,HMI_ROBOT_RESET,HMI_ROBOT_HOME"
+            },
+            {
+              "name": "Safety relay dropped",
+              "enabled": true,
+              "mode": "Equality",
+              "setpointA": 7,
+              "priority": "High",
+              "displayPath": "faultcell/Safety relay dropped",
+              "priorityReason": "The safety circuit dropped although E-stop and gate are fine: possible fault in the safety circuit",
+              "recoverySteps": "CHECK_RELAY,CHECK_AREA_CLEAR,PRESS_RELAY_RESET,HMI_CLEAR,HMI_ROBOT_RESET,HMI_ROBOT_HOME"
+            },
+            {
+              "name": "Robot fault",
+              "enabled": true,
+              "mode": "Equality",
+              "setpointA": 8,
+              "priority": "High",
+              "displayPath": "faultcell/Robot fault",
+              "priorityReason": "The robot may have hit something",
+              "recoverySteps": "OPEN_GATE,LOCK_GATE,CLEAR_ROBOT_COLLISION,UNLOCK_GATE,CHECK_AREA_CLEAR,CLOSE_GATE,PRESS_RELAY_RESET,HMI_CLEAR,HMI_ROBOT_RESET,HMI_ROBOT_HOME"
+            },
+            {
+              "name": "Robot did not finish its program",
+              "enabled": true,
+              "mode": "Equality",
+              "setpointA": 9,
+              "priority": "Medium",
+              "displayPath": "faultcell/Robot did not finish its program",
+              "priorityReason": "The robot stopped partway, possibly over the pallet",
+              "recoverySteps": "OPEN_GATE,LOCK_GATE,FREE_ROBOT,UNLOCK_GATE,CHECK_AREA_CLEAR,CLOSE_GATE,PRESS_RELAY_RESET,HMI_CLEAR,HMI_ROBOT_RESET,HMI_ROBOT_HOME"
+            },
+            {
+              "name": "Robot lost the part",
+              "enabled": true,
+              "mode": "Equality",
+              "setpointA": 10,
+              "priority": "Medium",
+              "displayPath": "faultcell/Robot lost the part",
+              "priorityReason": "A loose part is lying in the machine",
+              "recoverySteps": "OPEN_GATE,LOCK_GATE,REMOVE_DROPPED_PART,UNLOCK_GATE,CHECK_AREA_CLEAR,CLOSE_GATE,PRESS_RELAY_RESET,HMI_CLEAR,HMI_ROBOT_RESET,HMI_ROBOT_HOME"
+            },
+            {
+              "name": "Camera does not answer",
+              "enabled": true,
+              "mode": "Equality",
+              "setpointA": 11,
+              "priority": "Low",
+              "displayPath": "faultcell/Camera does not answer",
+              "priorityReason": "Production waits; no danger and no damage",
+              "recoverySteps": "RESTART_CAMERA,HMI_CLEAR,HMI_ROBOT_HOME"
+            },
+            {
+              "name": "Three labels in a row not readable",
+              "enabled": true,
+              "mode": "Equality",
+              "setpointA": 12,
+              "priority": "Low",
+              "displayPath": "faultcell/Three labels in a row not readable",
+              "priorityReason": "Production waits; labels or lens need attention",
+              "recoverySteps": "OPEN_GATE,LOCK_GATE,CLEAN_CAMERA_LENS,UNLOCK_GATE,CHECK_AREA_CLEAR,CLOSE_GATE,PRESS_RELAY_RESET,HMI_CLEAR,HMI_ROBOT_RESET,HMI_ROBOT_HOME"
+            }
+          ],
+          "eventScripts": [
+            {
+              "eventid": "valueChanged",
+              "script": "\tif currentValue.value:\n\t\tsystem.tag.writeAsync([\"[~]faultcell/Recovery/nFault\"], [currentValue.value])"
+            }
+          ]
+        },
+        {
+          "name": "nBlock",
+          "tagType": "AtomicTag",
+          "valueSource": "opc",
+          "dataType": "Int4",
+          "opcServer": "TwinCAT",
+          "opcItemPath": "ns=4;s=GVL.Hmi.nBlock",
+          "readOnly": true
+        },
+        {
+          "name": "nBlockFault",
+          "tagType": "AtomicTag",
+          "valueSource": "opc",
+          "dataType": "Int4",
+          "opcServer": "TwinCAT",
+          "opcItemPath": "ns=4;s=GVL.Hmi.nBlockFault",
+          "readOnly": true
+        },
+        {
+          "name": "nMoves",
+          "tagType": "AtomicTag",
+          "valueSource": "opc",
+          "dataType": "Int4",
+          "opcServer": "TwinCAT",
+          "opcItemPath": "ns=4;s=GVL.Hmi.nMoves",
+          "readOnly": true
+        },
+        {
+          "name": "xCmdRobotReset",
+          "tagType": "AtomicTag",
+          "valueSource": "opc",
+          "dataType": "Boolean",
+          "opcServer": "TwinCAT",
+          "opcItemPath": "ns=4;s=GVL.Hmi.xCmdRobotReset",
+          "readOnly": false
+        },
+        {
+          "name": "xCmdRobotHome",
+          "tagType": "AtomicTag",
+          "valueSource": "opc",
+          "dataType": "Boolean",
+          "opcServer": "TwinCAT",
+          "opcItemPath": "ns=4;s=GVL.Hmi.xCmdRobotHome",
+          "readOnly": false
+        },
+        {
+          "name": "xRobotHomed",
+          "tagType": "AtomicTag",
+          "valueSource": "opc",
+          "dataType": "Boolean",
+          "opcServer": "TwinCAT",
+          "opcItemPath": "ns=4;s=GVL.Hmi.xRobotHomed",
+          "readOnly": true
+        },
+        {
+          "name": "xRobotHoming",
+          "tagType": "AtomicTag",
+          "valueSource": "opc",
+          "dataType": "Boolean",
+          "opcServer": "TwinCAT",
+          "opcItemPath": "ns=4;s=GVL.Hmi.xRobotHoming",
+          "readOnly": true
+        },
+        {
+          "name": "nSeq",
+          "tagType": "AtomicTag",
+          "valueSource": "opc",
+          "dataType": "Int4",
+          "opcServer": "TwinCAT",
+          "opcItemPath": "ns=4;s=GVL.Hmi.nSeq",
+          "readOnly": true
+        },
+        {
+          "name": "nGood",
+          "tagType": "AtomicTag",
+          "valueSource": "opc",
+          "dataType": "Int4",
+          "opcServer": "TwinCAT",
+          "opcItemPath": "ns=4;s=GVL.Hmi.nGood",
+          "readOnly": true
+        },
+        {
+          "name": "nReject",
+          "tagType": "AtomicTag",
+          "valueSource": "opc",
+          "dataType": "Int4",
+          "opcServer": "TwinCAT",
+          "opcItemPath": "ns=4;s=GVL.Hmi.nReject",
+          "readOnly": true
+        },
+        {
+          "name": "nNoRead",
+          "tagType": "AtomicTag",
+          "valueSource": "opc",
+          "dataType": "Int4",
+          "opcServer": "TwinCAT",
+          "opcItemPath": "ns=4;s=GVL.Hmi.nNoRead",
+          "readOnly": true
+        },
+        {
+          "name": "nJogBeat",
+          "tagType": "AtomicTag",
+          "valueSource": "opc",
+          "dataType": "Int4",
+          "opcServer": "TwinCAT",
+          "opcItemPath": "ns=4;s=GVL.Hmi.nJogBeat",
+          "readOnly": false
+        }
+      ]
+    },
+    {
+      "name": "Di",
+      "tagType": "Folder",
+      "tags": [
+        {
+          "name": "xEStopOk",
+          "tagType": "AtomicTag",
+          "valueSource": "opc",
+          "dataType": "Boolean",
+          "opcServer": "TwinCAT",
+          "opcItemPath": "ns=4;s=GVL.Di.xEStopOk",
+          "readOnly": true
+        },
+        {
+          "name": "xGateClosed",
+          "tagType": "AtomicTag",
+          "valueSource": "opc",
+          "dataType": "Boolean",
+          "opcServer": "TwinCAT",
+          "opcItemPath": "ns=4;s=GVL.Di.xGateClosed",
+          "readOnly": true
+        },
+        {
+          "name": "xRelayOn",
+          "tagType": "AtomicTag",
+          "valueSource": "opc",
+          "dataType": "Boolean",
+          "opcServer": "TwinCAT",
+          "opcItemPath": "ns=4;s=GVL.Di.xRelayOn",
+          "readOnly": true
+        },
+        {
+          "name": "xBreakerOk",
+          "tagType": "AtomicTag",
+          "valueSource": "opc",
+          "dataType": "Boolean",
+          "opcServer": "TwinCAT",
+          "opcItemPath": "ns=4;s=GVL.Di.xBreakerOk",
+          "readOnly": true
+        },
+        {
+          "name": "xLimitPosOk",
+          "tagType": "AtomicTag",
+          "valueSource": "opc",
+          "dataType": "Boolean",
+          "opcServer": "TwinCAT",
+          "opcItemPath": "ns=4;s=GVL.Di.xLimitPosOk",
+          "readOnly": true
+        },
+        {
+          "name": "xLimitNegOk",
+          "tagType": "AtomicTag",
+          "valueSource": "opc",
+          "dataType": "Boolean",
+          "opcServer": "TwinCAT",
+          "opcItemPath": "ns=4;s=GVL.Di.xLimitNegOk",
+          "readOnly": true
+        },
+        {
+          "name": "xHomeSwitch",
+          "tagType": "AtomicTag",
+          "valueSource": "opc",
+          "dataType": "Boolean",
+          "opcServer": "TwinCAT",
+          "opcItemPath": "ns=4;s=GVL.Di.xHomeSwitch",
+          "readOnly": true
+        },
+        {
+          "name": "xResetBtn",
+          "tagType": "AtomicTag",
+          "valueSource": "opc",
+          "dataType": "Boolean",
+          "opcServer": "TwinCAT",
+          "opcItemPath": "ns=4;s=GVL.Di.xResetBtn",
+          "readOnly": true
+        }
+      ]
+    },
+    {
+      "name": "AxisSts",
+      "tagType": "Folder",
+      "tags": [
+        {
+          "name": "xEnabled",
+          "tagType": "AtomicTag",
+          "valueSource": "opc",
+          "dataType": "Boolean",
+          "opcServer": "TwinCAT",
+          "opcItemPath": "ns=4;s=GVL.AxisSts.xEnabled",
+          "readOnly": true
+        },
+        {
+          "name": "xInPos",
+          "tagType": "AtomicTag",
+          "valueSource": "opc",
+          "dataType": "Boolean",
+          "opcServer": "TwinCAT",
+          "opcItemPath": "ns=4;s=GVL.AxisSts.xInPos",
+          "readOnly": true
+        },
+        {
+          "name": "rPos",
+          "tagType": "AtomicTag",
+          "valueSource": "opc",
+          "dataType": "Float8",
+          "opcServer": "TwinCAT",
+          "opcItemPath": "ns=4;s=GVL.AxisSts.rPos",
+          "readOnly": true
+        },
+        {
+          "name": "rVel",
+          "tagType": "AtomicTag",
+          "valueSource": "opc",
+          "dataType": "Float8",
+          "opcServer": "TwinCAT",
+          "opcItemPath": "ns=4;s=GVL.AxisSts.rVel",
+          "readOnly": true
+        },
+        {
+          "name": "rFollowErr",
+          "tagType": "AtomicTag",
+          "valueSource": "opc",
+          "dataType": "Float8",
+          "opcServer": "TwinCAT",
+          "opcItemPath": "ns=4;s=GVL.AxisSts.rFollowErr",
+          "readOnly": true
+        }
+      ]
+    },
+    {
+      "name": "Mon",
+      "tagType": "Folder",
+      "tags": [
+        {
+          "name": "xViolation",
+          "tagType": "AtomicTag",
+          "valueSource": "opc",
+          "dataType": "Boolean",
+          "opcServer": "TwinCAT",
+          "opcItemPath": "ns=4;s=GVL.Mon.xViolation",
+          "readOnly": true,
+          "alarms": [
+            {
+              "name": "Unexpected motion",
+              "enabled": true,
+              "mode": "Equality",
+              "setpointA": 1,
+              "priority": "Critical",
+              "displayPath": "faultcell/Unexpected motion",
+              "priorityReason": "The machine moved when it should not have. Do not run it. Call maintenance"
+            }
+          ]
+        },
+        {
+          "name": "nState",
+          "tagType": "AtomicTag",
+          "valueSource": "opc",
+          "dataType": "Int4",
+          "opcServer": "TwinCAT",
+          "opcItemPath": "ns=4;s=GVL.Mon.nState",
+          "readOnly": true
+        },
+        {
+          "name": "rVel",
+          "tagType": "AtomicTag",
+          "valueSource": "opc",
+          "dataType": "Float8",
+          "opcServer": "TwinCAT",
+          "opcItemPath": "ns=4;s=GVL.Mon.rVel",
+          "readOnly": true
+        },
+        {
+          "name": "nCause",
+          "tagType": "AtomicTag",
+          "valueSource": "opc",
+          "dataType": "Int4",
+          "opcServer": "TwinCAT",
+          "opcItemPath": "ns=4;s=GVL.Mon.nCause",
+          "readOnly": true
+        }
+      ]
+    },
+    {
+      "name": "RobotCmd",
+      "tagType": "Folder",
+      "tags": [
+        {
+          "name": "xEnable",
+          "tagType": "AtomicTag",
+          "valueSource": "opc",
+          "dataType": "Boolean",
+          "opcServer": "TwinCAT",
+          "opcItemPath": "ns=4;s=GVL.RobotCmd.xEnable",
+          "readOnly": true
+        },
+        {
+          "name": "xHold",
+          "tagType": "AtomicTag",
+          "valueSource": "opc",
+          "dataType": "Boolean",
+          "opcServer": "TwinCAT",
+          "opcItemPath": "ns=4;s=GVL.RobotCmd.xHold",
+          "readOnly": true
+        },
+        {
+          "name": "xFaultReset",
+          "tagType": "AtomicTag",
+          "valueSource": "opc",
+          "dataType": "Boolean",
+          "opcServer": "TwinCAT",
+          "opcItemPath": "ns=4;s=GVL.RobotCmd.xFaultReset",
+          "readOnly": true
+        },
+        {
+          "name": "xStart",
+          "tagType": "AtomicTag",
+          "valueSource": "opc",
+          "dataType": "Boolean",
+          "opcServer": "TwinCAT",
+          "opcItemPath": "ns=4;s=GVL.RobotCmd.xStart",
+          "readOnly": true
+        },
+        {
+          "name": "nProgram",
+          "tagType": "AtomicTag",
+          "valueSource": "opc",
+          "dataType": "Int4",
+          "opcServer": "TwinCAT",
+          "opcItemPath": "ns=4;s=GVL.RobotCmd.nProgram",
+          "readOnly": true
+        }
+      ]
+    },
+    {
+      "name": "RobotSts",
+      "tagType": "Folder",
+      "tags": [
+        {
+          "name": "xReady",
+          "tagType": "AtomicTag",
+          "valueSource": "opc",
+          "dataType": "Boolean",
+          "opcServer": "TwinCAT",
+          "opcItemPath": "ns=4;s=GVL.RobotSts.xReady",
+          "readOnly": true
+        },
+        {
+          "name": "xRunning",
+          "tagType": "AtomicTag",
+          "valueSource": "opc",
+          "dataType": "Boolean",
+          "opcServer": "TwinCAT",
+          "opcItemPath": "ns=4;s=GVL.RobotSts.xRunning",
+          "readOnly": true
+        },
+        {
+          "name": "xFault",
+          "tagType": "AtomicTag",
+          "valueSource": "opc",
+          "dataType": "Boolean",
+          "opcServer": "TwinCAT",
+          "opcItemPath": "ns=4;s=GVL.RobotSts.xFault",
+          "readOnly": true
+        },
+        {
+          "name": "xAtHome",
+          "tagType": "AtomicTag",
+          "valueSource": "opc",
+          "dataType": "Boolean",
+          "opcServer": "TwinCAT",
+          "opcItemPath": "ns=4;s=GVL.RobotSts.xAtHome",
+          "readOnly": true
+        },
+        {
+          "name": "xDone",
+          "tagType": "AtomicTag",
+          "valueSource": "opc",
+          "dataType": "Boolean",
+          "opcServer": "TwinCAT",
+          "opcItemPath": "ns=4;s=GVL.RobotSts.xDone",
+          "readOnly": true
+        },
+        {
+          "name": "xGripOk",
+          "tagType": "AtomicTag",
+          "valueSource": "opc",
+          "dataType": "Boolean",
+          "opcServer": "TwinCAT",
+          "opcItemPath": "ns=4;s=GVL.RobotSts.xGripOk",
+          "readOnly": true
+        },
+        {
+          "name": "nProgramEcho",
+          "tagType": "AtomicTag",
+          "valueSource": "opc",
+          "dataType": "Int4",
+          "opcServer": "TwinCAT",
+          "opcItemPath": "ns=4;s=GVL.RobotSts.nProgramEcho",
+          "readOnly": true
+        }
+      ]
+    },
+    {
+      "name": "VisionCmd",
+      "tagType": "Folder",
+      "tags": [
+        {
+          "name": "xTrigger",
+          "tagType": "AtomicTag",
+          "valueSource": "opc",
+          "dataType": "Boolean",
+          "opcServer": "TwinCAT",
+          "opcItemPath": "ns=4;s=GVL.VisionCmd.xTrigger",
+          "readOnly": true
+        },
+        {
+          "name": "nJob",
+          "tagType": "AtomicTag",
+          "valueSource": "opc",
+          "dataType": "Int4",
+          "opcServer": "TwinCAT",
+          "opcItemPath": "ns=4;s=GVL.VisionCmd.nJob",
+          "readOnly": true
+        },
+        {
+          "name": "nRequest",
+          "tagType": "AtomicTag",
+          "valueSource": "opc",
+          "dataType": "Int4",
+          "opcServer": "TwinCAT",
+          "opcItemPath": "ns=4;s=GVL.VisionCmd.nRequest",
+          "readOnly": true
+        }
+      ]
+    },
+    {
+      "name": "VisionSts",
+      "tagType": "Folder",
+      "tags": [
+        {
+          "name": "xReady",
+          "tagType": "AtomicTag",
+          "valueSource": "opc",
+          "dataType": "Boolean",
+          "opcServer": "TwinCAT",
+          "opcItemPath": "ns=4;s=GVL.VisionSts.xReady",
+          "readOnly": true
+        },
+        {
+          "name": "xBusy",
+          "tagType": "AtomicTag",
+          "valueSource": "opc",
+          "dataType": "Boolean",
+          "opcServer": "TwinCAT",
+          "opcItemPath": "ns=4;s=GVL.VisionSts.xBusy",
+          "readOnly": true
+        },
+        {
+          "name": "xDone",
+          "tagType": "AtomicTag",
+          "valueSource": "opc",
+          "dataType": "Boolean",
+          "opcServer": "TwinCAT",
+          "opcItemPath": "ns=4;s=GVL.VisionSts.xDone",
+          "readOnly": true
+        },
+        {
+          "name": "xPass",
+          "tagType": "AtomicTag",
+          "valueSource": "opc",
+          "dataType": "Boolean",
+          "opcServer": "TwinCAT",
+          "opcItemPath": "ns=4;s=GVL.VisionSts.xPass",
+          "readOnly": true
+        },
+        {
+          "name": "nCode",
+          "tagType": "AtomicTag",
+          "valueSource": "opc",
+          "dataType": "Int4",
+          "opcServer": "TwinCAT",
+          "opcItemPath": "ns=4;s=GVL.VisionSts.nCode",
+          "readOnly": true
+        },
+        {
+          "name": "rX",
+          "tagType": "AtomicTag",
+          "valueSource": "opc",
+          "dataType": "Float8",
+          "opcServer": "TwinCAT",
+          "opcItemPath": "ns=4;s=GVL.VisionSts.rX",
+          "readOnly": true
+        },
+        {
+          "name": "rY",
+          "tagType": "AtomicTag",
+          "valueSource": "opc",
+          "dataType": "Float8",
+          "opcServer": "TwinCAT",
+          "opcItemPath": "ns=4;s=GVL.VisionSts.rY",
+          "readOnly": true
+        },
+        {
+          "name": "rAngle",
+          "tagType": "AtomicTag",
+          "valueSource": "opc",
+          "dataType": "Float8",
+          "opcServer": "TwinCAT",
+          "opcItemPath": "ns=4;s=GVL.VisionSts.rAngle",
+          "readOnly": true
+        },
+        {
+          "name": "nError",
+          "tagType": "AtomicTag",
+          "valueSource": "opc",
+          "dataType": "Int4",
+          "opcServer": "TwinCAT",
+          "opcItemPath": "ns=4;s=GVL.VisionSts.nError",
+          "readOnly": true
+        },
+        {
+          "name": "nRequest",
+          "tagType": "AtomicTag",
+          "valueSource": "opc",
+          "dataType": "Int4",
+          "opcServer": "TwinCAT",
+          "opcItemPath": "ns=4;s=GVL.VisionSts.nRequest",
+          "readOnly": true
+        }
+      ]
+    },
+    {
+      "name": "Part",
+      "tagType": "Folder",
+      "tags": [
+        {
+          "name": "nSerial",
+          "tagType": "AtomicTag",
+          "valueSource": "opc",
+          "dataType": "Int4",
+          "opcServer": "TwinCAT",
+          "opcItemPath": "ns=4;s=GVL.Part.nSerial",
+          "readOnly": true
+        },
+        {
+          "name": "nCode",
+          "tagType": "AtomicTag",
+          "valueSource": "opc",
+          "dataType": "Int4",
+          "opcServer": "TwinCAT",
+          "opcItemPath": "ns=4;s=GVL.Part.nCode",
+          "readOnly": true
+        },
+        {
+          "name": "nResult",
+          "tagType": "AtomicTag",
+          "valueSource": "opc",
+          "dataType": "Int4",
+          "opcServer": "TwinCAT",
+          "opcItemPath": "ns=4;s=GVL.Part.nResult",
+          "readOnly": true
+        },
+        {
+          "name": "rCycle",
+          "tagType": "AtomicTag",
+          "valueSource": "opc",
+          "dataType": "Float8",
+          "opcServer": "TwinCAT",
+          "opcItemPath": "ns=4;s=GVL.Part.rCycle",
+          "readOnly": true
+        },
+        {
+          "name": "xNew",
+          "tagType": "AtomicTag",
+          "valueSource": "opc",
+          "dataType": "Boolean",
+          "opcServer": "TwinCAT",
+          "opcItemPath": "ns=4;s=GVL.Part.xNew",
+          "readOnly": true
+        }
+      ]
+    },
+    {
+      "name": "Panel",
+      "tagType": "Folder",
+      "tags": [
+        {
+          "name": "xSafetyOk",
+          "tagType": "AtomicTag",
+          "valueSource": "opc",
+          "dataType": "Boolean",
+          "opcServer": "TwinCAT",
+          "opcItemPath": "ns=4;s=MAIN.fbPanel.xSafetyOk",
+          "readOnly": true,
+          "documentation": "All safety conditions healthy"
+        },
+        {
+          "name": "xAxisPermit",
+          "tagType": "AtomicTag",
+          "valueSource": "opc",
+          "dataType": "Boolean",
+          "opcServer": "TwinCAT",
+          "opcItemPath": "ns=4;s=MAIN.fbPanel.xAxisPermit",
+          "readOnly": true,
+          "documentation": "Servo drive may have power"
+        },
+        {
+          "name": "xMovePermit",
+          "tagType": "AtomicTag",
+          "valueSource": "opc",
+          "dataType": "Boolean",
+          "opcServer": "TwinCAT",
+          "opcItemPath": "ns=4;s=MAIN.fbPanel.xMovePermit",
+          "readOnly": true,
+          "documentation": "Pallet may move"
+        },
+        {
+          "name": "xRobotPermit",
+          "tagType": "AtomicTag",
+          "valueSource": "opc",
+          "dataType": "Boolean",
+          "opcServer": "TwinCAT",
+          "opcItemPath": "ns=4;s=MAIN.fbPanel.xRobotPermit",
+          "readOnly": true,
+          "documentation": "Robot may enter the pallet area"
+        },
+        {
+          "name": "xResetLamp",
+          "tagType": "AtomicTag",
+          "valueSource": "opc",
+          "dataType": "Boolean",
+          "opcServer": "TwinCAT",
+          "opcItemPath": "ns=4;s=MAIN.fbPanel.xResetLamp",
+          "readOnly": true,
+          "documentation": "Press the safety relay reset button"
+        },
+        {
+          "name": "xBtnStuck",
+          "tagType": "AtomicTag",
+          "valueSource": "opc",
+          "dataType": "Boolean",
+          "opcServer": "TwinCAT",
+          "opcItemPath": "ns=4;s=MAIN.fbPanel.xBtnStuck",
+          "readOnly": true,
+          "documentation": "Reset button held longer than 3 s"
+        },
+        {
+          "name": "xHorn",
+          "tagType": "AtomicTag",
+          "valueSource": "opc",
+          "dataType": "Boolean",
+          "opcServer": "TwinCAT",
+          "opcItemPath": "ns=4;s=MAIN.fbPanel.xHorn",
+          "readOnly": true,
+          "documentation": "Horn"
+        },
+        {
+          "name": "xRed",
+          "tagType": "AtomicTag",
+          "valueSource": "opc",
+          "dataType": "Boolean",
+          "opcServer": "TwinCAT",
+          "opcItemPath": "ns=4;s=MAIN.fbPanel.xRed",
+          "readOnly": true,
+          "documentation": "Stack light red"
+        },
+        {
+          "name": "xAmber",
+          "tagType": "AtomicTag",
+          "valueSource": "opc",
+          "dataType": "Boolean",
+          "opcServer": "TwinCAT",
+          "opcItemPath": "ns=4;s=MAIN.fbPanel.xAmber",
+          "readOnly": true,
+          "documentation": "Stack light amber"
+        },
+        {
+          "name": "xGreen",
+          "tagType": "AtomicTag",
+          "valueSource": "opc",
+          "dataType": "Boolean",
+          "opcServer": "TwinCAT",
+          "opcItemPath": "ns=4;s=MAIN.fbPanel.xGreen",
+          "readOnly": true,
+          "documentation": "Stack light green"
+        }
+      ]
+    },
+    {
+      "name": "Recovery",
+      "tagType": "Folder",
+      "tags": [
+        {
+          "name": "nFault",
+          "tagType": "AtomicTag",
+          "valueSource": "memory",
+          "dataType": "Int4",
+          "value": 0,
+          "documentation": "Fault being recovered from. Stays after Clear, until the machine runs again"
+        }
+      ]
+    }
+  ]
+}

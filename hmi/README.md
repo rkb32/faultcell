@@ -1,0 +1,60 @@
+# Operator screens (Ignition 8.3 Perspective)
+
+`build.py` writes all of this from `plc/types.st`, `ladder/panel.rungs` and `alarms.json`:
+
+| File | Content |
+|---|---|
+| `tags.json` | one tag per published PLC field, one alarm per fault, the recovery steps inside each alarm |
+| `project/` | the Perspective project: Overview, Alarm and recovery, Diagnostics, Production, Manual |
+| `preview.html` | the same screens drawn in a browser, with made-up values. Not Ignition |
+
+    python hmi/build.py        # after any change to the PLC types or alarms.json
+    python hmi/check.py        # prints every mismatch
+    python -m pytest hmi       # includes planted errors that check.py must find
+
+## Import
+1. Gateway: add an OPC UA connection named `TwinCAT`. TwinCAT's server advertises the computer name, so the endpoint
+   URL must be `opc.tcp://<computer name>:4840`, not `localhost`.
+2. Copy `project/` to `data/projects/faultcell` on the gateway and rescan projects.
+3. Import `tags.json` into the `default` provider. The node ids (`ns=4;s=GVL.Hmi.nState`) read correctly from TwinCAT.
+
+## How it works
+- **One source for the steps.** The alarm stores step codes. The screen reads them from the alarm and turns each code into
+  text. No step text is typed into a screen.
+- **Live value beside each step.** It shows what the signal says now, never "done": when a jam starts the gate is already
+  closed, although the operator still has to open and close it.
+- **The fault stays visible after Clear.** Clear empties `nFirstOut` while steps such as Home are still open, so the tag
+  `Recovery/nFault` keeps the fault until the machine runs again.
+- **Buttons are gated by machine state only.** If the PLC refuses a command for another reason, the screen shows that reason.
+- **Read only.** Every tag is read only except the command and jog bits. That is enforced in Ignition, not in the PLC: over
+  OPC UA the whole `Hmi` struct is writable.
+
+## Alarm priorities
+<!-- priorities -->
+| ID | Alarm | Priority | Why |
+|---|---|---|---|
+| 1 | E-stop pressed | Medium | Pressed by a person on purpose; the machine is stopped |
+| 2 | Guard gate open | Low | Often opened on purpose; the machine is stopped |
+| 3 | Motor breaker tripped | High | Possible short circuit or overload; resetting without finding the cause can do damage |
+| 4 | Following error: axis blocked | Medium | Something blocks the pallet; the drive is already off |
+| 5 | Overtravel limit hit | High | Position was lost: the machine moved further than it knew |
+| 6 | Homing failed | Medium | The machine cannot find its zero; it stays stopped |
+| 7 | Safety relay dropped | High | The safety circuit dropped although E-stop and gate are fine: possible fault in the safety circuit |
+| 8 | Robot fault | High | The robot may have hit something |
+| 9 | Robot did not finish its program | Medium | The robot stopped partway, possibly over the pallet |
+| 10 | Robot lost the part | Medium | A loose part is lying in the machine |
+| 11 | Camera does not answer | Low | Production waits; no danger and no damage |
+| 12 | Three labels in a row not readable | Low | Production waits; labels or lens need attention |
+| - | Unexpected motion | Critical | The machine moved when it should not have. Do not run it. Call maintenance |
+<!-- end -->
+
+## Jog
+The jog bit is only obeyed while `Hmi.nJogBeat` keeps counting (stops after 0.5 s without it), one press is limited to
+5 s, and the safety relay dropping cancels it. A press must be new after the relay is reset.
+**Limit:** the beat is sent by a script on the gateway, so it covers a lost gateway-to-PLC link but not a lost browser.
+A lost browser is bounded by the 5 s limit (about 250 mm). A real machine needs a wired enabling switch.
+
+## Run so far
+In Ignition 8.3.11 the Overview screen showed live values from TwinCAT, including a gate fault.
+On 2026-12-24 all 12 faults were recovered from the Recovery screen with `drill/screen_drill.py` (screen buttons clicked in a
+browser), and Overview, Diagnostics and Production showed live values. Not checked: the Stop button and the far-end jog.

@@ -1,0 +1,726 @@
+{
+  "custom": {},
+  "params": {},
+  "props": {
+    "defaultSize": {
+      "width": 1200,
+      "height": 720
+    }
+  },
+  "root": {
+    "type": "ia.container.coord",
+    "meta": {
+      "name": "root"
+    },
+    "props": {
+      "style": {
+        "backgroundColor": "#D6D6D6"
+      }
+    },
+    "children": [
+      {
+        "type": "ia.display.view",
+        "meta": {
+          "name": "Header"
+        },
+        "props": {
+          "path": "Header"
+        },
+        "position": {
+          "x": 0,
+          "y": 0,
+          "width": 1200,
+          "height": 90
+        }
+      },
+      {
+        "type": "ia.display.label",
+        "meta": {
+          "name": "GoodPanel"
+        },
+        "props": {
+          "text": "",
+          "alignVertical": "center",
+          "style": {
+            "fontSize": 16,
+            "color": "#2E2E2E",
+            "textAlign": "left",
+            "padding": "0 8px",
+            "overflow": "hidden",
+            "backgroundColor": "#E8E8E8",
+            "border": "1px solid #9A9A9A"
+          }
+        },
+        "position": {
+          "x": 24,
+          "y": 106,
+          "width": 276,
+          "height": 130
+        }
+      },
+      {
+        "type": "ia.display.label",
+        "meta": {
+          "name": "GoodTitle"
+        },
+        "props": {
+          "text": "Good parts",
+          "alignVertical": "center",
+          "style": {
+            "fontSize": 15,
+            "color": "#5A5A5A",
+            "textAlign": "left",
+            "padding": "0 8px",
+            "overflow": "hidden",
+            "fontWeight": "bold"
+          }
+        },
+        "position": {
+          "x": 32,
+          "y": 112,
+          "width": 260,
+          "height": 26
+        }
+      },
+      {
+        "type": "ia.display.label",
+        "meta": {
+          "name": "GoodValue"
+        },
+        "props": {
+          "text": "",
+          "alignVertical": "center",
+          "style": {
+            "fontSize": 40,
+            "color": "#2E2E2E",
+            "textAlign": "left",
+            "padding": "0 8px",
+            "overflow": "hidden",
+            "fontWeight": "bold"
+          }
+        },
+        "position": {
+          "x": 32,
+          "y": 146,
+          "width": 260,
+          "height": 76
+        },
+        "propConfig": {
+          "props.text": {
+            "binding": {
+              "type": "expr",
+              "config": {
+                "expression": "\"\" + {[default]faultcell/Hmi/nGood}"
+              }
+            }
+          }
+        }
+      },
+      {
+        "type": "ia.display.label",
+        "meta": {
+          "name": "RejectPanel"
+        },
+        "props": {
+          "text": "",
+          "alignVertical": "center",
+          "style": {
+            "fontSize": 16,
+            "color": "#2E2E2E",
+            "textAlign": "left",
+            "padding": "0 8px",
+            "overflow": "hidden",
+            "backgroundColor": "#E8E8E8",
+            "border": "1px solid #9A9A9A"
+          }
+        },
+        "position": {
+          "x": 316,
+          "y": 106,
+          "width": 276,
+          "height": 130
+        }
+      },
+      {
+        "type": "ia.display.label",
+        "meta": {
+          "name": "RejectTitle"
+        },
+        "props": {
+          "text": "Rejected by camera",
+          "alignVertical": "center",
+          "style": {
+            "fontSize": 15,
+            "color": "#5A5A5A",
+            "textAlign": "left",
+            "padding": "0 8px",
+            "overflow": "hidden",
+            "fontWeight": "bold"
+          }
+        },
+        "position": {
+          "x": 324,
+          "y": 112,
+          "width": 260,
+          "height": 26
+        }
+      },
+      {
+        "type": "ia.display.label",
+        "meta": {
+          "name": "RejectValue"
+        },
+        "props": {
+          "text": "",
+          "alignVertical": "center",
+          "style": {
+            "fontSize": 40,
+            "color": "#2E2E2E",
+            "textAlign": "left",
+            "padding": "0 8px",
+            "overflow": "hidden",
+            "fontWeight": "bold"
+          }
+        },
+        "position": {
+          "x": 324,
+          "y": 146,
+          "width": 260,
+          "height": 76
+        },
+        "propConfig": {
+          "props.text": {
+            "binding": {
+              "type": "expr",
+              "config": {
+                "expression": "\"\" + {[default]faultcell/Hmi/nReject}"
+              }
+            }
+          }
+        }
+      },
+      {
+        "type": "ia.display.label",
+        "meta": {
+          "name": "NoReadPanel"
+        },
+        "props": {
+          "text": "",
+          "alignVertical": "center",
+          "style": {
+            "fontSize": 16,
+            "color": "#2E2E2E",
+            "textAlign": "left",
+            "padding": "0 8px",
+            "overflow": "hidden",
+            "backgroundColor": "#E8E8E8",
+            "border": "1px solid #9A9A9A"
+          }
+        },
+        "position": {
+          "x": 608,
+          "y": 106,
+          "width": 276,
+          "height": 130
+        }
+      },
+      {
+        "type": "ia.display.label",
+        "meta": {
+          "name": "NoReadTitle"
+        },
+        "props": {
+          "text": "Label not readable",
+          "alignVertical": "center",
+          "style": {
+            "fontSize": 15,
+            "color": "#5A5A5A",
+            "textAlign": "left",
+            "padding": "0 8px",
+            "overflow": "hidden",
+            "fontWeight": "bold"
+          }
+        },
+        "position": {
+          "x": 616,
+          "y": 112,
+          "width": 260,
+          "height": 26
+        }
+      },
+      {
+        "type": "ia.display.label",
+        "meta": {
+          "name": "NoReadValue"
+        },
+        "props": {
+          "text": "",
+          "alignVertical": "center",
+          "style": {
+            "fontSize": 40,
+            "color": "#2E2E2E",
+            "textAlign": "left",
+            "padding": "0 8px",
+            "overflow": "hidden",
+            "fontWeight": "bold"
+          }
+        },
+        "position": {
+          "x": 616,
+          "y": 146,
+          "width": 260,
+          "height": 76
+        },
+        "propConfig": {
+          "props.text": {
+            "binding": {
+              "type": "expr",
+              "config": {
+                "expression": "\"\" + {[default]faultcell/Hmi/nNoRead}"
+              }
+            }
+          }
+        }
+      },
+      {
+        "type": "ia.display.label",
+        "meta": {
+          "name": "YieldPanel"
+        },
+        "props": {
+          "text": "",
+          "alignVertical": "center",
+          "style": {
+            "fontSize": 16,
+            "color": "#2E2E2E",
+            "textAlign": "left",
+            "padding": "0 8px",
+            "overflow": "hidden",
+            "backgroundColor": "#E8E8E8",
+            "border": "1px solid #9A9A9A"
+          }
+        },
+        "position": {
+          "x": 900,
+          "y": 106,
+          "width": 276,
+          "height": 130
+        }
+      },
+      {
+        "type": "ia.display.label",
+        "meta": {
+          "name": "YieldTitle"
+        },
+        "props": {
+          "text": "First-pass yield",
+          "alignVertical": "center",
+          "style": {
+            "fontSize": 15,
+            "color": "#5A5A5A",
+            "textAlign": "left",
+            "padding": "0 8px",
+            "overflow": "hidden",
+            "fontWeight": "bold"
+          }
+        },
+        "position": {
+          "x": 908,
+          "y": 112,
+          "width": 260,
+          "height": 26
+        }
+      },
+      {
+        "type": "ia.display.label",
+        "meta": {
+          "name": "YieldValue"
+        },
+        "props": {
+          "text": "",
+          "alignVertical": "center",
+          "style": {
+            "fontSize": 40,
+            "color": "#2E2E2E",
+            "textAlign": "left",
+            "padding": "0 8px",
+            "overflow": "hidden",
+            "fontWeight": "bold"
+          }
+        },
+        "position": {
+          "x": 908,
+          "y": 146,
+          "width": 260,
+          "height": 76
+        },
+        "propConfig": {
+          "props.text": {
+            "binding": {
+              "type": "expr",
+              "config": {
+                "expression": "if(({[default]faultcell/Hmi/nGood} + {[default]faultcell/Hmi/nReject} + {[default]faultcell/Hmi/nNoRead}) = 0, \"-\", numberFormat({[default]faultcell/Hmi/nGood} * 100.0 / max(1, ({[default]faultcell/Hmi/nGood} + {[default]faultcell/Hmi/nReject} + {[default]faultcell/Hmi/nNoRead})), \"0.0\") + \" %\")"
+              }
+            }
+          }
+        }
+      },
+      {
+        "type": "ia.display.label",
+        "meta": {
+          "name": "LastPartPanel"
+        },
+        "props": {
+          "text": "",
+          "alignVertical": "center",
+          "style": {
+            "fontSize": 16,
+            "color": "#2E2E2E",
+            "textAlign": "left",
+            "padding": "0 8px",
+            "overflow": "hidden",
+            "backgroundColor": "#E8E8E8",
+            "border": "1px solid #9A9A9A"
+          }
+        },
+        "position": {
+          "x": 24,
+          "y": 256,
+          "width": 568,
+          "height": 220
+        }
+      },
+      {
+        "type": "ia.display.label",
+        "meta": {
+          "name": "LastPartTitle"
+        },
+        "props": {
+          "text": "Last part",
+          "alignVertical": "center",
+          "style": {
+            "fontSize": 15,
+            "color": "#5A5A5A",
+            "textAlign": "left",
+            "padding": "0 8px",
+            "overflow": "hidden",
+            "fontWeight": "bold"
+          }
+        },
+        "position": {
+          "x": 32,
+          "y": 262,
+          "width": 552,
+          "height": 26
+        }
+      },
+      {
+        "type": "ia.display.label",
+        "meta": {
+          "name": "PartName0"
+        },
+        "props": {
+          "text": "Serial",
+          "alignVertical": "center",
+          "style": {
+            "fontSize": 16,
+            "color": "#5A5A5A",
+            "textAlign": "left",
+            "padding": "0 8px",
+            "overflow": "hidden"
+          }
+        },
+        "position": {
+          "x": 32,
+          "y": 294,
+          "width": 160,
+          "height": 38
+        }
+      },
+      {
+        "type": "ia.display.label",
+        "meta": {
+          "name": "PartValue0"
+        },
+        "props": {
+          "text": "",
+          "alignVertical": "center",
+          "style": {
+            "fontSize": 20,
+            "color": "#2E2E2E",
+            "textAlign": "left",
+            "padding": "0 8px",
+            "overflow": "hidden"
+          }
+        },
+        "position": {
+          "x": 200,
+          "y": 294,
+          "width": 380,
+          "height": 38
+        },
+        "propConfig": {
+          "props.text": {
+            "binding": {
+              "type": "expr",
+              "config": {
+                "expression": "\"\" + {[default]faultcell/Part/nSerial}"
+              }
+            }
+          }
+        }
+      },
+      {
+        "type": "ia.display.label",
+        "meta": {
+          "name": "PartName1"
+        },
+        "props": {
+          "text": "Label",
+          "alignVertical": "center",
+          "style": {
+            "fontSize": 16,
+            "color": "#5A5A5A",
+            "textAlign": "left",
+            "padding": "0 8px",
+            "overflow": "hidden"
+          }
+        },
+        "position": {
+          "x": 32,
+          "y": 336,
+          "width": 160,
+          "height": 38
+        }
+      },
+      {
+        "type": "ia.display.label",
+        "meta": {
+          "name": "PartValue1"
+        },
+        "props": {
+          "text": "",
+          "alignVertical": "center",
+          "style": {
+            "fontSize": 20,
+            "color": "#2E2E2E",
+            "textAlign": "left",
+            "padding": "0 8px",
+            "overflow": "hidden"
+          }
+        },
+        "position": {
+          "x": 200,
+          "y": 336,
+          "width": 380,
+          "height": 38
+        },
+        "propConfig": {
+          "props.text": {
+            "binding": {
+              "type": "expr",
+              "config": {
+                "expression": "if({[default]faultcell/Part/nCode} = 0, \"not read\", \"\" + {[default]faultcell/Part/nCode})"
+              }
+            }
+          }
+        }
+      },
+      {
+        "type": "ia.display.label",
+        "meta": {
+          "name": "PartName2"
+        },
+        "props": {
+          "text": "Result",
+          "alignVertical": "center",
+          "style": {
+            "fontSize": 16,
+            "color": "#5A5A5A",
+            "textAlign": "left",
+            "padding": "0 8px",
+            "overflow": "hidden"
+          }
+        },
+        "position": {
+          "x": 32,
+          "y": 378,
+          "width": 160,
+          "height": 38
+        }
+      },
+      {
+        "type": "ia.display.label",
+        "meta": {
+          "name": "PartValue2"
+        },
+        "props": {
+          "text": "",
+          "alignVertical": "center",
+          "style": {
+            "fontSize": 20,
+            "color": "#2E2E2E",
+            "textAlign": "left",
+            "padding": "0 8px",
+            "overflow": "hidden"
+          }
+        },
+        "position": {
+          "x": 200,
+          "y": 378,
+          "width": 380,
+          "height": 38
+        },
+        "propConfig": {
+          "props.text": {
+            "binding": {
+              "type": "expr",
+              "config": {
+                "expression": "case({[default]faultcell/Part/nResult}, 0, \"-\", 1, \"Good\", 2, \"Rejected by camera\", 3, \"Label not readable\", \"?\")"
+              }
+            }
+          }
+        }
+      },
+      {
+        "type": "ia.display.label",
+        "meta": {
+          "name": "PartName3"
+        },
+        "props": {
+          "text": "Cycle time",
+          "alignVertical": "center",
+          "style": {
+            "fontSize": 16,
+            "color": "#5A5A5A",
+            "textAlign": "left",
+            "padding": "0 8px",
+            "overflow": "hidden"
+          }
+        },
+        "position": {
+          "x": 32,
+          "y": 420,
+          "width": 160,
+          "height": 38
+        }
+      },
+      {
+        "type": "ia.display.label",
+        "meta": {
+          "name": "PartValue3"
+        },
+        "props": {
+          "text": "",
+          "alignVertical": "center",
+          "style": {
+            "fontSize": 20,
+            "color": "#2E2E2E",
+            "textAlign": "left",
+            "padding": "0 8px",
+            "overflow": "hidden"
+          }
+        },
+        "position": {
+          "x": 200,
+          "y": 420,
+          "width": 380,
+          "height": 38
+        },
+        "propConfig": {
+          "props.text": {
+            "binding": {
+              "type": "expr",
+              "config": {
+                "expression": "numberFormat({[default]faultcell/Part/rCycle}, \"0.00\") + \" s\""
+              }
+            }
+          }
+        }
+      },
+      {
+        "type": "ia.display.label",
+        "meta": {
+          "name": "MovesPanel"
+        },
+        "props": {
+          "text": "",
+          "alignVertical": "center",
+          "style": {
+            "fontSize": 16,
+            "color": "#2E2E2E",
+            "textAlign": "left",
+            "padding": "0 8px",
+            "overflow": "hidden",
+            "backgroundColor": "#E8E8E8",
+            "border": "1px solid #9A9A9A"
+          }
+        },
+        "position": {
+          "x": 608,
+          "y": 256,
+          "width": 568,
+          "height": 220
+        }
+      },
+      {
+        "type": "ia.display.label",
+        "meta": {
+          "name": "MovesTitle"
+        },
+        "props": {
+          "text": "Pallet moves since power-up",
+          "alignVertical": "center",
+          "style": {
+            "fontSize": 15,
+            "color": "#5A5A5A",
+            "textAlign": "left",
+            "padding": "0 8px",
+            "overflow": "hidden",
+            "fontWeight": "bold"
+          }
+        },
+        "position": {
+          "x": 616,
+          "y": 262,
+          "width": 552,
+          "height": 26
+        }
+      },
+      {
+        "type": "ia.display.label",
+        "meta": {
+          "name": "MovesValue"
+        },
+        "props": {
+          "text": "",
+          "alignVertical": "center",
+          "style": {
+            "fontSize": 40,
+            "color": "#2E2E2E",
+            "textAlign": "left",
+            "padding": "0 8px",
+            "overflow": "hidden",
+            "fontWeight": "bold"
+          }
+        },
+        "position": {
+          "x": 616,
+          "y": 296,
+          "width": 550,
+          "height": 80
+        },
+        "propConfig": {
+          "props.text": {
+            "binding": {
+              "type": "expr",
+              "config": {
+                "expression": "\"\" + {[default]faultcell/Hmi/nMoves}"
+              }
+            }
+          }
+        }
+      }
+    ]
+  }
+}

@@ -1,0 +1,63 @@
+{
+ "split": "tune",
+ "accepted": true,
+ "checks": {
+  "false accepts": true,
+  "false rejects": true,
+  "wrong codes": true,
+  "position": true,
+  "angle": true,
+  "hole size": true,
+  "reason": true,
+  "repeat": true,
+  "calibration": true
+ },
+ "measured": {
+  "good parts": 150,
+  "bad parts": 220,
+  "false accepts": 0,
+  "false rejects": 0,
+  "wrong codes": 0,
+  "position max mm": 0.0108,
+  "angle max deg": 0.0253,
+  "hole max mm": 0.0306,
+  "right reason rate": 0.9955,
+  "repeat shots": 30,
+  "repeat verdicts": [
+   "OK"
+  ],
+  "repeat 3s mm": 0.0038,
+  "repeat 3s deg": 0.0104,
+  "calibration max mm": 0.002
+ },
+ "answers": {
+  "good": {
+   "OK": 150
+  },
+  "missing_hole": {
+   "MISSING_HOLE": 30
+  },
+  "hole_size": {
+   "HOLE_SIZE": 30
+  },
+  "missing_notch": {
+   "MISSING_NOTCH": 30
+  },
+  "scratch": {
+   "SCRATCH": 30
+  },
+  "occluded": {
+   "OCCLUDED": 29,
+   "SCRATCH": 1
+  },
+  "code_damaged": {
+   "NO_READ": 30
+  },
+  "wrong_part": {
+   "HOLE_SIZE": 30
+  },
+  "empty": {
+   "NO_PART": 10
+  }
+ }
+}

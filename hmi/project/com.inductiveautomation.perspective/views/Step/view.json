@@ -1,0 +1,180 @@
+{
+  "custom": {},
+  "params": {
+    "nr": 1,
+    "code": "",
+    "text": "",
+    "place": ""
+  },
+  "props": {
+    "defaultSize": {
+      "width": 758,
+      "height": 31
+    }
+  },
+  "root": {
+    "type": "ia.container.coord",
+    "meta": {
+      "name": "root"
+    },
+    "props": {
+      "style": {
+        "backgroundColor": "#E8E8E8"
+      }
+    },
+    "children": [
+      {
+        "type": "ia.display.label",
+        "meta": {
+          "name": "Nr"
+        },
+        "props": {
+          "text": "",
+          "alignVertical": "center",
+          "style": {
+            "fontSize": 16,
+            "color": "#2E2E2E",
+            "textAlign": "right",
+            "padding": "0 8px",
+            "overflow": "hidden",
+            "fontWeight": "bold"
+          }
+        },
+        "position": {
+          "x": 0,
+          "y": 0,
+          "width": 40,
+          "height": 29
+        },
+        "propConfig": {
+          "props.text": {
+            "binding": {
+              "type": "expr",
+              "config": {
+                "expression": "\"\" + {view.params.nr}"
+              }
+            }
+          }
+        }
+      },
+      {
+        "type": "ia.display.label",
+        "meta": {
+          "name": "Text"
+        },
+        "props": {
+          "text": "",
+          "alignVertical": "center",
+          "style": {
+            "fontSize": 14,
+            "color": "#2E2E2E",
+            "textAlign": "left",
+            "padding": "0 8px",
+            "overflow": "hidden"
+          }
+        },
+        "position": {
+          "x": 44,
+          "y": 0,
+          "width": 494,
+          "height": 29
+        },
+        "propConfig": {
+          "props.text": {
+            "binding": {
+              "type": "expr",
+              "config": {
+                "expression": "{view.params.text}"
+              }
+            }
+          }
+        }
+      },
+      {
+        "type": "ia.display.label",
+        "meta": {
+          "name": "Place"
+        },
+        "props": {
+          "text": "",
+          "alignVertical": "center",
+          "style": {
+            "fontSize": 13,
+            "color": "#5A5A5A",
+            "textAlign": "left",
+            "padding": "0 8px",
+            "overflow": "hidden"
+          }
+        },
+        "position": {
+          "x": 540,
+          "y": 0,
+          "width": 104,
+          "height": 29
+        },
+        "propConfig": {
+          "props.text": {
+            "binding": {
+              "type": "expr",
+              "config": {
+                "expression": "{view.params.place}"
+              }
+            }
+          }
+        }
+      },
+      {
+        "type": "ia.display.label",
+        "meta": {
+          "name": "Now"
+        },
+        "props": {
+          "text": "",
+          "alignVertical": "center",
+          "style": {
+            "fontSize": 13,
+            "color": "#5A5A5A",
+            "textAlign": "left",
+            "padding": "0 8px",
+            "overflow": "hidden",
+            "fontWeight": "bold"
+          }
+        },
+        "position": {
+          "x": 644,
+          "y": 0,
+          "width": 112,
+          "height": 29
+        },
+        "propConfig": {
+          "props.text": {
+            "binding": {
+              "type": "expr",
+              "config": {
+                "expression": "case({view.params.code}, \"RELEASE_ESTOP\", if({[default]faultcell/Di/xEStopOk}, \"released\", \"still pressed\"), \"CLOSE_GATE\", if({[default]faultcell/Di/xGateClosed}, \"gate closed\", \"gate open\"), \"RESET_BREAKER\", if({[default]faultcell/Di/xBreakerOk}, \"breaker on\", \"breaker off\"), \"RESTART_CAMERA\", if({[default]faultcell/VisionSts/xReady}, \"camera ready\", \"not ready\"), \"PRESS_RELAY_RESET\", if({[default]faultcell/Di/xRelayOn}, \"relay on\", \"relay off\"), \"JOG_OFF_LIMIT\", if(!{[default]faultcell/Hmi/xLimitPos} && !{[default]faultcell/Hmi/xLimitNeg}, \"limits clear\", \"on a limit\"), \"HMI_CLEAR\", if({[default]faultcell/Hmi/nFirstOut} = 0, \"cleared\", \"not cleared\"), \"HMI_HOME\", if({[default]faultcell/Hmi/xHomed}, \"homed\", \"not homed\"), \"HMI_ROBOT_RESET\", if({[default]faultcell/RobotSts/xFault}, \"robot fault\", \"no robot fault\"), \"HMI_ROBOT_HOME\", if({[default]faultcell/Hmi/xRobotHomed}, \"at home\", \"not confirmed\"), \"HMI_RESET\", if({[default]faultcell/Hmi/nState} = 4 || {[default]faultcell/Hmi/nState} = 6, \"ready\", \"not ready\"), \"HMI_START\", if({[default]faultcell/Hmi/nState} = 6, \"running\", \"not running\"), \"\")"
+              }
+            }
+          }
+        }
+      }
+    ]
+  },
+  "propConfig": {
+    "params.nr": {
+      "paramDirection": "input",
+      "persistent": true
+    },
+    "params.code": {
+      "paramDirection": "input",
+      "persistent": true
+    },
+    "params.text": {
+      "paramDirection": "input",
+      "persistent": true
+    },
+    "params.place": {
+      "paramDirection": "input",
+      "persistent": true
+    }
+  }
+}

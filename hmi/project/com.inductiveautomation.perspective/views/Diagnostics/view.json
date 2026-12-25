@@ -1,0 +1,2429 @@
+{
+  "custom": {},
+  "params": {},
+  "props": {
+    "defaultSize": {
+      "width": 1200,
+      "height": 726
+    }
+  },
+  "root": {
+    "type": "ia.container.coord",
+    "meta": {
+      "name": "root"
+    },
+    "props": {
+      "style": {
+        "backgroundColor": "#D6D6D6"
+      }
+    },
+    "children": [
+      {
+        "type": "ia.display.view",
+        "meta": {
+          "name": "Header"
+        },
+        "props": {
+          "path": "Header"
+        },
+        "position": {
+          "x": 0,
+          "y": 0,
+          "width": 1200,
+          "height": 90
+        }
+      },
+      {
+        "type": "ia.display.label",
+        "meta": {
+          "name": "InputsPanel"
+        },
+        "props": {
+          "text": "",
+          "alignVertical": "center",
+          "style": {
+            "fontSize": 16,
+            "color": "#2E2E2E",
+            "textAlign": "left",
+            "padding": "0 8px",
+            "overflow": "hidden",
+            "backgroundColor": "#E8E8E8",
+            "border": "1px solid #9A9A9A"
+          }
+        },
+        "position": {
+          "x": 24,
+          "y": 106,
+          "width": 560,
+          "height": 316
+        }
+      },
+      {
+        "type": "ia.display.label",
+        "meta": {
+          "name": "InputsTitle"
+        },
+        "props": {
+          "text": "Inputs, as wired. A broken wire reads as a fault",
+          "alignVertical": "center",
+          "style": {
+            "fontSize": 15,
+            "color": "#5A5A5A",
+            "textAlign": "left",
+            "padding": "0 8px",
+            "overflow": "hidden",
+            "fontWeight": "bold"
+          }
+        },
+        "position": {
+          "x": 32,
+          "y": 112,
+          "width": 544,
+          "height": 26
+        }
+      },
+      {
+        "type": "ia.display.label",
+        "meta": {
+          "name": "InNamexEStopOk"
+        },
+        "props": {
+          "text": "E-stop circuit",
+          "alignVertical": "center",
+          "style": {
+            "fontSize": 16,
+            "color": "#2E2E2E",
+            "textAlign": "left",
+            "padding": "0 8px",
+            "overflow": "hidden"
+          }
+        },
+        "position": {
+          "x": 32,
+          "y": 140,
+          "width": 240,
+          "height": 30
+        }
+      },
+      {
+        "type": "ia.display.label",
+        "meta": {
+          "name": "InValuexEStopOk"
+        },
+        "props": {
+          "text": "",
+          "alignVertical": "center",
+          "style": {
+            "fontSize": 16,
+            "color": "#2E2E2E",
+            "textAlign": "left",
+            "padding": "0 8px",
+            "overflow": "hidden"
+          }
+        },
+        "position": {
+          "x": 280,
+          "y": 140,
+          "width": 220,
+          "height": 30
+        },
+        "propConfig": {
+          "props.text": {
+            "binding": {
+              "type": "expr",
+              "config": {
+                "expression": "if({[default]faultcell/Di/xEStopOk}, \"Healthy\", \"Pressed or wire broken\")"
+              }
+            }
+          },
+          "props.style.backgroundColor": {
+            "binding": {
+              "type": "expr",
+              "config": {
+                "expression": "if({[default]faultcell/Di/xEStopOk}, \"#E8E8E8\", \"#F2C230\")"
+              }
+            }
+          }
+        }
+      },
+      {
+        "type": "ia.display.label",
+        "meta": {
+          "name": "InTagxEStopOk"
+        },
+        "props": {
+          "text": "EStopOk",
+          "alignVertical": "center",
+          "style": {
+            "fontSize": 11,
+            "color": "#5A5A5A",
+            "textAlign": "left",
+            "padding": "0 8px",
+            "overflow": "hidden"
+          }
+        },
+        "position": {
+          "x": 504,
+          "y": 140,
+          "width": 76,
+          "height": 30
+        }
+      },
+      {
+        "type": "ia.display.label",
+        "meta": {
+          "name": "InNamexGateClosed"
+        },
+        "props": {
+          "text": "Guard gate",
+          "alignVertical": "center",
+          "style": {
+            "fontSize": 16,
+            "color": "#2E2E2E",
+            "textAlign": "left",
+            "padding": "0 8px",
+            "overflow": "hidden"
+          }
+        },
+        "position": {
+          "x": 32,
+          "y": 174,
+          "width": 240,
+          "height": 30
+        }
+      },
+      {
+        "type": "ia.display.label",
+        "meta": {
+          "name": "InValuexGateClosed"
+        },
+        "props": {
+          "text": "",
+          "alignVertical": "center",
+          "style": {
+            "fontSize": 16,
+            "color": "#2E2E2E",
+            "textAlign": "left",
+            "padding": "0 8px",
+            "overflow": "hidden"
+          }
+        },
+        "position": {
+          "x": 280,
+          "y": 174,
+          "width": 220,
+          "height": 30
+        },
+        "propConfig": {
+          "props.text": {
+            "binding": {
+              "type": "expr",
+              "config": {
+                "expression": "if({[default]faultcell/Di/xGateClosed}, \"Closed\", \"Open or wire broken\")"
+              }
+            }
+          },
+          "props.style.backgroundColor": {
+            "binding": {
+              "type": "expr",
+              "config": {
+                "expression": "if({[default]faultcell/Di/xGateClosed}, \"#E8E8E8\", \"#F2C230\")"
+              }
+            }
+          }
+        }
+      },
+      {
+        "type": "ia.display.label",
+        "meta": {
+          "name": "InTagxGateClosed"
+        },
+        "props": {
+          "text": "GateClosed",
+          "alignVertical": "center",
+          "style": {
+            "fontSize": 11,
+            "color": "#5A5A5A",
+            "textAlign": "left",
+            "padding": "0 8px",
+            "overflow": "hidden"
+          }
+        },
+        "position": {
+          "x": 504,
+          "y": 174,
+          "width": 76,
+          "height": 30
+        }
+      },
+      {
+        "type": "ia.display.label",
+        "meta": {
+          "name": "InNamexRelayOn"
+        },
+        "props": {
+          "text": "Safety relay",
+          "alignVertical": "center",
+          "style": {
+            "fontSize": 16,
+            "color": "#2E2E2E",
+            "textAlign": "left",
+            "padding": "0 8px",
+            "overflow": "hidden"
+          }
+        },
+        "position": {
+          "x": 32,
+          "y": 208,
+          "width": 240,
+          "height": 30
+        }
+      },
+      {
+        "type": "ia.display.label",
+        "meta": {
+          "name": "InValuexRelayOn"
+        },
+        "props": {
+          "text": "",
+          "alignVertical": "center",
+          "style": {
+            "fontSize": 16,
+            "color": "#2E2E2E",
+            "textAlign": "left",
+            "padding": "0 8px",
+            "overflow": "hidden"
+          }
+        },
+        "position": {
+          "x": 280,
+          "y": 208,
+          "width": 220,
+          "height": 30
+        },
+        "propConfig": {
+          "props.text": {
+            "binding": {
+              "type": "expr",
+              "config": {
+                "expression": "if({[default]faultcell/Di/xRelayOn}, \"On\", \"Off: needs reset\")"
+              }
+            }
+          },
+          "props.style.backgroundColor": {
+            "binding": {
+              "type": "expr",
+              "config": {
+                "expression": "if({[default]faultcell/Di/xRelayOn}, \"#E8E8E8\", \"#F2C230\")"
+              }
+            }
+          }
+        }
+      },
+      {
+        "type": "ia.display.label",
+        "meta": {
+          "name": "InTagxRelayOn"
+        },
+        "props": {
+          "text": "RelayOn",
+          "alignVertical": "center",
+          "style": {
+            "fontSize": 11,
+            "color": "#5A5A5A",
+            "textAlign": "left",
+            "padding": "0 8px",
+            "overflow": "hidden"
+          }
+        },
+        "position": {
+          "x": 504,
+          "y": 208,
+          "width": 76,
+          "height": 30
+        }
+      },
+      {
+        "type": "ia.display.label",
+        "meta": {
+          "name": "InNamexBreakerOk"
+        },
+        "props": {
+          "text": "Motor breaker",
+          "alignVertical": "center",
+          "style": {
+            "fontSize": 16,
+            "color": "#2E2E2E",
+            "textAlign": "left",
+            "padding": "0 8px",
+            "overflow": "hidden"
+          }
+        },
+        "position": {
+          "x": 32,
+          "y": 242,
+          "width": 240,
+          "height": 30
+        }
+      },
+      {
+        "type": "ia.display.label",
+        "meta": {
+          "name": "InValuexBreakerOk"
+        },
+        "props": {
+          "text": "",
+          "alignVertical": "center",
+          "style": {
+            "fontSize": 16,
+            "color": "#2E2E2E",
+            "textAlign": "left",
+            "padding": "0 8px",
+            "overflow": "hidden"
+          }
+        },
+        "position": {
+          "x": 280,
+          "y": 242,
+          "width": 220,
+          "height": 30
+        },
+        "propConfig": {
+          "props.text": {
+            "binding": {
+              "type": "expr",
+              "config": {
+                "expression": "if({[default]faultcell/Di/xBreakerOk}, \"On\", \"Tripped\")"
+              }
+            }
+          },
+          "props.style.backgroundColor": {
+            "binding": {
+              "type": "expr",
+              "config": {
+                "expression": "if({[default]faultcell/Di/xBreakerOk}, \"#E8E8E8\", \"#F2C230\")"
+              }
+            }
+          }
+        }
+      },
+      {
+        "type": "ia.display.label",
+        "meta": {
+          "name": "InTagxBreakerOk"
+        },
+        "props": {
+          "text": "BreakerOk",
+          "alignVertical": "center",
+          "style": {
+            "fontSize": 11,
+            "color": "#5A5A5A",
+            "textAlign": "left",
+            "padding": "0 8px",
+            "overflow": "hidden"
+          }
+        },
+        "position": {
+          "x": 504,
+          "y": 242,
+          "width": 76,
+          "height": 30
+        }
+      },
+      {
+        "type": "ia.display.label",
+        "meta": {
+          "name": "InNamexLimitPosOk"
+        },
+        "props": {
+          "text": "Limit, far end",
+          "alignVertical": "center",
+          "style": {
+            "fontSize": 16,
+            "color": "#2E2E2E",
+            "textAlign": "left",
+            "padding": "0 8px",
+            "overflow": "hidden"
+          }
+        },
+        "position": {
+          "x": 32,
+          "y": 276,
+          "width": 240,
+          "height": 30
+        }
+      },
+      {
+        "type": "ia.display.label",
+        "meta": {
+          "name": "InValuexLimitPosOk"
+        },
+        "props": {
+          "text": "",
+          "alignVertical": "center",
+          "style": {
+            "fontSize": 16,
+            "color": "#2E2E2E",
+            "textAlign": "left",
+            "padding": "0 8px",
+            "overflow": "hidden"
+          }
+        },
+        "position": {
+          "x": 280,
+          "y": 276,
+          "width": 220,
+          "height": 30
+        },
+        "propConfig": {
+          "props.text": {
+            "binding": {
+              "type": "expr",
+              "config": {
+                "expression": "if({[default]faultcell/Di/xLimitPosOk}, \"Clear\", \"Reached\")"
+              }
+            }
+          },
+          "props.style.backgroundColor": {
+            "binding": {
+              "type": "expr",
+              "config": {
+                "expression": "if({[default]faultcell/Di/xLimitPosOk}, \"#E8E8E8\", \"#F2C230\")"
+              }
+            }
+          }
+        }
+      },
+      {
+        "type": "ia.display.label",
+        "meta": {
+          "name": "InTagxLimitPosOk"
+        },
+        "props": {
+          "text": "LimitPosOk",
+          "alignVertical": "center",
+          "style": {
+            "fontSize": 11,
+            "color": "#5A5A5A",
+            "textAlign": "left",
+            "padding": "0 8px",
+            "overflow": "hidden"
+          }
+        },
+        "position": {
+          "x": 504,
+          "y": 276,
+          "width": 76,
+          "height": 30
+        }
+      },
+      {
+        "type": "ia.display.label",
+        "meta": {
+          "name": "InNamexLimitNegOk"
+        },
+        "props": {
+          "text": "Limit, home end",
+          "alignVertical": "center",
+          "style": {
+            "fontSize": 16,
+            "color": "#2E2E2E",
+            "textAlign": "left",
+            "padding": "0 8px",
+            "overflow": "hidden"
+          }
+        },
+        "position": {
+          "x": 32,
+          "y": 310,
+          "width": 240,
+          "height": 30
+        }
+      },
+      {
+        "type": "ia.display.label",
+        "meta": {
+          "name": "InValuexLimitNegOk"
+        },
+        "props": {
+          "text": "",
+          "alignVertical": "center",
+          "style": {
+            "fontSize": 16,
+            "color": "#2E2E2E",
+            "textAlign": "left",
+            "padding": "0 8px",
+            "overflow": "hidden"
+          }
+        },
+        "position": {
+          "x": 280,
+          "y": 310,
+          "width": 220,
+          "height": 30
+        },
+        "propConfig": {
+          "props.text": {
+            "binding": {
+              "type": "expr",
+              "config": {
+                "expression": "if({[default]faultcell/Di/xLimitNegOk}, \"Clear\", \"Reached\")"
+              }
+            }
+          },
+          "props.style.backgroundColor": {
+            "binding": {
+              "type": "expr",
+              "config": {
+                "expression": "if({[default]faultcell/Di/xLimitNegOk}, \"#E8E8E8\", \"#F2C230\")"
+              }
+            }
+          }
+        }
+      },
+      {
+        "type": "ia.display.label",
+        "meta": {
+          "name": "InTagxLimitNegOk"
+        },
+        "props": {
+          "text": "LimitNegOk",
+          "alignVertical": "center",
+          "style": {
+            "fontSize": 11,
+            "color": "#5A5A5A",
+            "textAlign": "left",
+            "padding": "0 8px",
+            "overflow": "hidden"
+          }
+        },
+        "position": {
+          "x": 504,
+          "y": 310,
+          "width": 76,
+          "height": 30
+        }
+      },
+      {
+        "type": "ia.display.label",
+        "meta": {
+          "name": "InNamexHomeSwitch"
+        },
+        "props": {
+          "text": "Home switch",
+          "alignVertical": "center",
+          "style": {
+            "fontSize": 16,
+            "color": "#2E2E2E",
+            "textAlign": "left",
+            "padding": "0 8px",
+            "overflow": "hidden"
+          }
+        },
+        "position": {
+          "x": 32,
+          "y": 344,
+          "width": 240,
+          "height": 30
+        }
+      },
+      {
+        "type": "ia.display.label",
+        "meta": {
+          "name": "InValuexHomeSwitch"
+        },
+        "props": {
+          "text": "",
+          "alignVertical": "center",
+          "style": {
+            "fontSize": 16,
+            "color": "#2E2E2E",
+            "textAlign": "left",
+            "padding": "0 8px",
+            "overflow": "hidden"
+          }
+        },
+        "position": {
+          "x": 280,
+          "y": 344,
+          "width": 220,
+          "height": 30
+        },
+        "propConfig": {
+          "props.text": {
+            "binding": {
+              "type": "expr",
+              "config": {
+                "expression": "if({[default]faultcell/Di/xHomeSwitch}, \"On\", \"Off\")"
+              }
+            }
+          }
+        }
+      },
+      {
+        "type": "ia.display.label",
+        "meta": {
+          "name": "InTagxHomeSwitch"
+        },
+        "props": {
+          "text": "HomeSwitch",
+          "alignVertical": "center",
+          "style": {
+            "fontSize": 11,
+            "color": "#5A5A5A",
+            "textAlign": "left",
+            "padding": "0 8px",
+            "overflow": "hidden"
+          }
+        },
+        "position": {
+          "x": 504,
+          "y": 344,
+          "width": 76,
+          "height": 30
+        }
+      },
+      {
+        "type": "ia.display.label",
+        "meta": {
+          "name": "InNamexResetBtn"
+        },
+        "props": {
+          "text": "Reset button",
+          "alignVertical": "center",
+          "style": {
+            "fontSize": 16,
+            "color": "#2E2E2E",
+            "textAlign": "left",
+            "padding": "0 8px",
+            "overflow": "hidden"
+          }
+        },
+        "position": {
+          "x": 32,
+          "y": 378,
+          "width": 240,
+          "height": 30
+        }
+      },
+      {
+        "type": "ia.display.label",
+        "meta": {
+          "name": "InValuexResetBtn"
+        },
+        "props": {
+          "text": "",
+          "alignVertical": "center",
+          "style": {
+            "fontSize": 16,
+            "color": "#2E2E2E",
+            "textAlign": "left",
+            "padding": "0 8px",
+            "overflow": "hidden"
+          }
+        },
+        "position": {
+          "x": 280,
+          "y": 378,
+          "width": 220,
+          "height": 30
+        },
+        "propConfig": {
+          "props.text": {
+            "binding": {
+              "type": "expr",
+              "config": {
+                "expression": "if({[default]faultcell/Di/xResetBtn}, \"Pressed\", \"Released\")"
+              }
+            }
+          }
+        }
+      },
+      {
+        "type": "ia.display.label",
+        "meta": {
+          "name": "InTagxResetBtn"
+        },
+        "props": {
+          "text": "ResetBtn",
+          "alignVertical": "center",
+          "style": {
+            "fontSize": 11,
+            "color": "#5A5A5A",
+            "textAlign": "left",
+            "padding": "0 8px",
+            "overflow": "hidden"
+          }
+        },
+        "position": {
+          "x": 504,
+          "y": 378,
+          "width": 76,
+          "height": 30
+        }
+      },
+      {
+        "type": "ia.display.label",
+        "meta": {
+          "name": "AxisStsPanel"
+        },
+        "props": {
+          "text": "",
+          "alignVertical": "center",
+          "style": {
+            "fontSize": 16,
+            "color": "#2E2E2E",
+            "textAlign": "left",
+            "padding": "0 8px",
+            "overflow": "hidden",
+            "backgroundColor": "#E8E8E8",
+            "border": "1px solid #9A9A9A"
+          }
+        },
+        "position": {
+          "x": 610,
+          "y": 106,
+          "width": 566,
+          "height": 110
+        }
+      },
+      {
+        "type": "ia.display.label",
+        "meta": {
+          "name": "AxisStsTitle"
+        },
+        "props": {
+          "text": "Servo axis",
+          "alignVertical": "center",
+          "style": {
+            "fontSize": 15,
+            "color": "#5A5A5A",
+            "textAlign": "left",
+            "padding": "0 8px",
+            "overflow": "hidden",
+            "fontWeight": "bold"
+          }
+        },
+        "position": {
+          "x": 618,
+          "y": 112,
+          "width": 550,
+          "height": 26
+        }
+      },
+      {
+        "type": "ia.display.label",
+        "meta": {
+          "name": "AxisStsxEnabled"
+        },
+        "props": {
+          "text": "",
+          "alignVertical": "center",
+          "style": {
+            "fontSize": 14,
+            "color": "#2E2E2E",
+            "textAlign": "left",
+            "padding": "0 8px",
+            "overflow": "hidden"
+          }
+        },
+        "position": {
+          "x": 618,
+          "y": 138,
+          "width": 272,
+          "height": 24
+        },
+        "propConfig": {
+          "props.text": {
+            "binding": {
+              "type": "expr",
+              "config": {
+                "expression": "\"Enabled: \" + if({[default]faultcell/AxisSts/xEnabled}, \"on\", \"off\")"
+              }
+            }
+          }
+        }
+      },
+      {
+        "type": "ia.display.label",
+        "meta": {
+          "name": "AxisStsxInPos"
+        },
+        "props": {
+          "text": "",
+          "alignVertical": "center",
+          "style": {
+            "fontSize": 14,
+            "color": "#2E2E2E",
+            "textAlign": "left",
+            "padding": "0 8px",
+            "overflow": "hidden"
+          }
+        },
+        "position": {
+          "x": 894,
+          "y": 138,
+          "width": 272,
+          "height": 24
+        },
+        "propConfig": {
+          "props.text": {
+            "binding": {
+              "type": "expr",
+              "config": {
+                "expression": "\"InPos: \" + if({[default]faultcell/AxisSts/xInPos}, \"on\", \"off\")"
+              }
+            }
+          }
+        }
+      },
+      {
+        "type": "ia.display.label",
+        "meta": {
+          "name": "AxisStsrPos"
+        },
+        "props": {
+          "text": "",
+          "alignVertical": "center",
+          "style": {
+            "fontSize": 14,
+            "color": "#2E2E2E",
+            "textAlign": "left",
+            "padding": "0 8px",
+            "overflow": "hidden"
+          }
+        },
+        "position": {
+          "x": 618,
+          "y": 162,
+          "width": 272,
+          "height": 24
+        },
+        "propConfig": {
+          "props.text": {
+            "binding": {
+              "type": "expr",
+              "config": {
+                "expression": "\"Pos: \" + numberFormat({[default]faultcell/AxisSts/rPos}, \"0.0\")"
+              }
+            }
+          }
+        }
+      },
+      {
+        "type": "ia.display.label",
+        "meta": {
+          "name": "AxisStsrVel"
+        },
+        "props": {
+          "text": "",
+          "alignVertical": "center",
+          "style": {
+            "fontSize": 14,
+            "color": "#2E2E2E",
+            "textAlign": "left",
+            "padding": "0 8px",
+            "overflow": "hidden"
+          }
+        },
+        "position": {
+          "x": 894,
+          "y": 162,
+          "width": 272,
+          "height": 24
+        },
+        "propConfig": {
+          "props.text": {
+            "binding": {
+              "type": "expr",
+              "config": {
+                "expression": "\"Vel: \" + numberFormat({[default]faultcell/AxisSts/rVel}, \"0.0\")"
+              }
+            }
+          }
+        }
+      },
+      {
+        "type": "ia.display.label",
+        "meta": {
+          "name": "AxisStsrFollowErr"
+        },
+        "props": {
+          "text": "",
+          "alignVertical": "center",
+          "style": {
+            "fontSize": 14,
+            "color": "#2E2E2E",
+            "textAlign": "left",
+            "padding": "0 8px",
+            "overflow": "hidden"
+          }
+        },
+        "position": {
+          "x": 618,
+          "y": 186,
+          "width": 272,
+          "height": 24
+        },
+        "propConfig": {
+          "props.text": {
+            "binding": {
+              "type": "expr",
+              "config": {
+                "expression": "\"FollowErr: \" + numberFormat({[default]faultcell/AxisSts/rFollowErr}, \"0.0\")"
+              }
+            }
+          }
+        }
+      },
+      {
+        "type": "ia.display.label",
+        "meta": {
+          "name": "MonPanel"
+        },
+        "props": {
+          "text": "",
+          "alignVertical": "center",
+          "style": {
+            "fontSize": 16,
+            "color": "#2E2E2E",
+            "textAlign": "left",
+            "padding": "0 8px",
+            "overflow": "hidden",
+            "backgroundColor": "#E8E8E8",
+            "border": "1px solid #9A9A9A"
+          }
+        },
+        "position": {
+          "x": 610,
+          "y": 228,
+          "width": 566,
+          "height": 86
+        }
+      },
+      {
+        "type": "ia.display.label",
+        "meta": {
+          "name": "MonTitle"
+        },
+        "props": {
+          "text": "Unexpected-motion monitor",
+          "alignVertical": "center",
+          "style": {
+            "fontSize": 15,
+            "color": "#5A5A5A",
+            "textAlign": "left",
+            "padding": "0 8px",
+            "overflow": "hidden",
+            "fontWeight": "bold"
+          }
+        },
+        "position": {
+          "x": 618,
+          "y": 234,
+          "width": 550,
+          "height": 26
+        }
+      },
+      {
+        "type": "ia.display.label",
+        "meta": {
+          "name": "MonxViolation"
+        },
+        "props": {
+          "text": "",
+          "alignVertical": "center",
+          "style": {
+            "fontSize": 14,
+            "color": "#2E2E2E",
+            "textAlign": "left",
+            "padding": "0 8px",
+            "overflow": "hidden"
+          }
+        },
+        "position": {
+          "x": 618,
+          "y": 260,
+          "width": 272,
+          "height": 24
+        },
+        "propConfig": {
+          "props.text": {
+            "binding": {
+              "type": "expr",
+              "config": {
+                "expression": "\"Violation: \" + if({[default]faultcell/Mon/xViolation}, \"on\", \"off\")"
+              }
+            }
+          },
+          "props.style.color": {
+            "binding": {
+              "type": "expr",
+              "config": {
+                "expression": "if({[default]faultcell/Mon/xViolation}, \"#FFFFFF\", \"#2E2E2E\")"
+              }
+            }
+          },
+          "props.style.backgroundColor": {
+            "binding": {
+              "type": "expr",
+              "config": {
+                "expression": "if({[default]faultcell/Mon/xViolation}, \"#B00020\", \"#E8E8E8\")"
+              }
+            }
+          }
+        }
+      },
+      {
+        "type": "ia.display.label",
+        "meta": {
+          "name": "MonnState"
+        },
+        "props": {
+          "text": "",
+          "alignVertical": "center",
+          "style": {
+            "fontSize": 14,
+            "color": "#2E2E2E",
+            "textAlign": "left",
+            "padding": "0 8px",
+            "overflow": "hidden"
+          }
+        },
+        "position": {
+          "x": 894,
+          "y": 260,
+          "width": 272,
+          "height": 24
+        },
+        "propConfig": {
+          "props.text": {
+            "binding": {
+              "type": "expr",
+              "config": {
+                "expression": "\"State: \" + \"\" + {[default]faultcell/Mon/nState}"
+              }
+            }
+          }
+        }
+      },
+      {
+        "type": "ia.display.label",
+        "meta": {
+          "name": "MonrVel"
+        },
+        "props": {
+          "text": "",
+          "alignVertical": "center",
+          "style": {
+            "fontSize": 14,
+            "color": "#2E2E2E",
+            "textAlign": "left",
+            "padding": "0 8px",
+            "overflow": "hidden"
+          }
+        },
+        "position": {
+          "x": 618,
+          "y": 284,
+          "width": 272,
+          "height": 24
+        },
+        "propConfig": {
+          "props.text": {
+            "binding": {
+              "type": "expr",
+              "config": {
+                "expression": "\"Vel: \" + numberFormat({[default]faultcell/Mon/rVel}, \"0.0\")"
+              }
+            }
+          }
+        }
+      },
+      {
+        "type": "ia.display.label",
+        "meta": {
+          "name": "MonnCause"
+        },
+        "props": {
+          "text": "",
+          "alignVertical": "center",
+          "style": {
+            "fontSize": 14,
+            "color": "#2E2E2E",
+            "textAlign": "left",
+            "padding": "0 8px",
+            "overflow": "hidden"
+          }
+        },
+        "position": {
+          "x": 894,
+          "y": 284,
+          "width": 272,
+          "height": 24
+        },
+        "propConfig": {
+          "props.text": {
+            "binding": {
+              "type": "expr",
+              "config": {
+                "expression": "\"Cause: \" + \"\" + {[default]faultcell/Mon/nCause}"
+              }
+            }
+          }
+        }
+      },
+      {
+        "type": "ia.display.label",
+        "meta": {
+          "name": "RobotCmdPanel"
+        },
+        "props": {
+          "text": "",
+          "alignVertical": "center",
+          "style": {
+            "fontSize": 16,
+            "color": "#2E2E2E",
+            "textAlign": "left",
+            "padding": "0 8px",
+            "overflow": "hidden",
+            "backgroundColor": "#E8E8E8",
+            "border": "1px solid #9A9A9A"
+          }
+        },
+        "position": {
+          "x": 610,
+          "y": 326,
+          "width": 566,
+          "height": 110
+        }
+      },
+      {
+        "type": "ia.display.label",
+        "meta": {
+          "name": "RobotCmdTitle"
+        },
+        "props": {
+          "text": "PLC to robot",
+          "alignVertical": "center",
+          "style": {
+            "fontSize": 15,
+            "color": "#5A5A5A",
+            "textAlign": "left",
+            "padding": "0 8px",
+            "overflow": "hidden",
+            "fontWeight": "bold"
+          }
+        },
+        "position": {
+          "x": 618,
+          "y": 332,
+          "width": 550,
+          "height": 26
+        }
+      },
+      {
+        "type": "ia.display.label",
+        "meta": {
+          "name": "RobotCmdxEnable"
+        },
+        "props": {
+          "text": "",
+          "alignVertical": "center",
+          "style": {
+            "fontSize": 14,
+            "color": "#2E2E2E",
+            "textAlign": "left",
+            "padding": "0 8px",
+            "overflow": "hidden"
+          }
+        },
+        "position": {
+          "x": 618,
+          "y": 358,
+          "width": 272,
+          "height": 24
+        },
+        "propConfig": {
+          "props.text": {
+            "binding": {
+              "type": "expr",
+              "config": {
+                "expression": "\"Enable: \" + if({[default]faultcell/RobotCmd/xEnable}, \"on\", \"off\")"
+              }
+            }
+          }
+        }
+      },
+      {
+        "type": "ia.display.label",
+        "meta": {
+          "name": "RobotCmdxHold"
+        },
+        "props": {
+          "text": "",
+          "alignVertical": "center",
+          "style": {
+            "fontSize": 14,
+            "color": "#2E2E2E",
+            "textAlign": "left",
+            "padding": "0 8px",
+            "overflow": "hidden"
+          }
+        },
+        "position": {
+          "x": 894,
+          "y": 358,
+          "width": 272,
+          "height": 24
+        },
+        "propConfig": {
+          "props.text": {
+            "binding": {
+              "type": "expr",
+              "config": {
+                "expression": "\"Hold: \" + if({[default]faultcell/RobotCmd/xHold}, \"on\", \"off\")"
+              }
+            }
+          }
+        }
+      },
+      {
+        "type": "ia.display.label",
+        "meta": {
+          "name": "RobotCmdxFaultReset"
+        },
+        "props": {
+          "text": "",
+          "alignVertical": "center",
+          "style": {
+            "fontSize": 14,
+            "color": "#2E2E2E",
+            "textAlign": "left",
+            "padding": "0 8px",
+            "overflow": "hidden"
+          }
+        },
+        "position": {
+          "x": 618,
+          "y": 382,
+          "width": 272,
+          "height": 24
+        },
+        "propConfig": {
+          "props.text": {
+            "binding": {
+              "type": "expr",
+              "config": {
+                "expression": "\"FaultReset: \" + if({[default]faultcell/RobotCmd/xFaultReset}, \"on\", \"off\")"
+              }
+            }
+          }
+        }
+      },
+      {
+        "type": "ia.display.label",
+        "meta": {
+          "name": "RobotCmdxStart"
+        },
+        "props": {
+          "text": "",
+          "alignVertical": "center",
+          "style": {
+            "fontSize": 14,
+            "color": "#2E2E2E",
+            "textAlign": "left",
+            "padding": "0 8px",
+            "overflow": "hidden"
+          }
+        },
+        "position": {
+          "x": 894,
+          "y": 382,
+          "width": 272,
+          "height": 24
+        },
+        "propConfig": {
+          "props.text": {
+            "binding": {
+              "type": "expr",
+              "config": {
+                "expression": "\"Start: \" + if({[default]faultcell/RobotCmd/xStart}, \"on\", \"off\")"
+              }
+            }
+          }
+        }
+      },
+      {
+        "type": "ia.display.label",
+        "meta": {
+          "name": "RobotCmdnProgram"
+        },
+        "props": {
+          "text": "",
+          "alignVertical": "center",
+          "style": {
+            "fontSize": 14,
+            "color": "#2E2E2E",
+            "textAlign": "left",
+            "padding": "0 8px",
+            "overflow": "hidden"
+          }
+        },
+        "position": {
+          "x": 618,
+          "y": 406,
+          "width": 272,
+          "height": 24
+        },
+        "propConfig": {
+          "props.text": {
+            "binding": {
+              "type": "expr",
+              "config": {
+                "expression": "\"Program: \" + \"\" + {[default]faultcell/RobotCmd/nProgram}"
+              }
+            }
+          }
+        }
+      },
+      {
+        "type": "ia.display.label",
+        "meta": {
+          "name": "RobotStsPanel"
+        },
+        "props": {
+          "text": "",
+          "alignVertical": "center",
+          "style": {
+            "fontSize": 16,
+            "color": "#2E2E2E",
+            "textAlign": "left",
+            "padding": "0 8px",
+            "overflow": "hidden",
+            "backgroundColor": "#E8E8E8",
+            "border": "1px solid #9A9A9A"
+          }
+        },
+        "position": {
+          "x": 24,
+          "y": 432,
+          "width": 560,
+          "height": 134
+        }
+      },
+      {
+        "type": "ia.display.label",
+        "meta": {
+          "name": "RobotStsTitle"
+        },
+        "props": {
+          "text": "Robot to PLC",
+          "alignVertical": "center",
+          "style": {
+            "fontSize": 15,
+            "color": "#5A5A5A",
+            "textAlign": "left",
+            "padding": "0 8px",
+            "overflow": "hidden",
+            "fontWeight": "bold"
+          }
+        },
+        "position": {
+          "x": 32,
+          "y": 438,
+          "width": 544,
+          "height": 26
+        }
+      },
+      {
+        "type": "ia.display.label",
+        "meta": {
+          "name": "RobotStsxReady"
+        },
+        "props": {
+          "text": "",
+          "alignVertical": "center",
+          "style": {
+            "fontSize": 14,
+            "color": "#2E2E2E",
+            "textAlign": "left",
+            "padding": "0 8px",
+            "overflow": "hidden"
+          }
+        },
+        "position": {
+          "x": 32,
+          "y": 464,
+          "width": 272,
+          "height": 24
+        },
+        "propConfig": {
+          "props.text": {
+            "binding": {
+              "type": "expr",
+              "config": {
+                "expression": "\"Ready: \" + if({[default]faultcell/RobotSts/xReady}, \"on\", \"off\")"
+              }
+            }
+          }
+        }
+      },
+      {
+        "type": "ia.display.label",
+        "meta": {
+          "name": "RobotStsxRunning"
+        },
+        "props": {
+          "text": "",
+          "alignVertical": "center",
+          "style": {
+            "fontSize": 14,
+            "color": "#2E2E2E",
+            "textAlign": "left",
+            "padding": "0 8px",
+            "overflow": "hidden"
+          }
+        },
+        "position": {
+          "x": 308,
+          "y": 464,
+          "width": 272,
+          "height": 24
+        },
+        "propConfig": {
+          "props.text": {
+            "binding": {
+              "type": "expr",
+              "config": {
+                "expression": "\"Running: \" + if({[default]faultcell/RobotSts/xRunning}, \"on\", \"off\")"
+              }
+            }
+          }
+        }
+      },
+      {
+        "type": "ia.display.label",
+        "meta": {
+          "name": "RobotStsxFault"
+        },
+        "props": {
+          "text": "",
+          "alignVertical": "center",
+          "style": {
+            "fontSize": 14,
+            "color": "#2E2E2E",
+            "textAlign": "left",
+            "padding": "0 8px",
+            "overflow": "hidden"
+          }
+        },
+        "position": {
+          "x": 32,
+          "y": 488,
+          "width": 272,
+          "height": 24
+        },
+        "propConfig": {
+          "props.text": {
+            "binding": {
+              "type": "expr",
+              "config": {
+                "expression": "\"Fault: \" + if({[default]faultcell/RobotSts/xFault}, \"on\", \"off\")"
+              }
+            }
+          },
+          "props.style.color": {
+            "binding": {
+              "type": "expr",
+              "config": {
+                "expression": "if({[default]faultcell/RobotSts/xFault}, \"#FFFFFF\", \"#2E2E2E\")"
+              }
+            }
+          },
+          "props.style.backgroundColor": {
+            "binding": {
+              "type": "expr",
+              "config": {
+                "expression": "if({[default]faultcell/RobotSts/xFault}, \"#B00020\", \"#E8E8E8\")"
+              }
+            }
+          }
+        }
+      },
+      {
+        "type": "ia.display.label",
+        "meta": {
+          "name": "RobotStsxAtHome"
+        },
+        "props": {
+          "text": "",
+          "alignVertical": "center",
+          "style": {
+            "fontSize": 14,
+            "color": "#2E2E2E",
+            "textAlign": "left",
+            "padding": "0 8px",
+            "overflow": "hidden"
+          }
+        },
+        "position": {
+          "x": 308,
+          "y": 488,
+          "width": 272,
+          "height": 24
+        },
+        "propConfig": {
+          "props.text": {
+            "binding": {
+              "type": "expr",
+              "config": {
+                "expression": "\"AtHome: \" + if({[default]faultcell/RobotSts/xAtHome}, \"on\", \"off\")"
+              }
+            }
+          }
+        }
+      },
+      {
+        "type": "ia.display.label",
+        "meta": {
+          "name": "RobotStsxDone"
+        },
+        "props": {
+          "text": "",
+          "alignVertical": "center",
+          "style": {
+            "fontSize": 14,
+            "color": "#2E2E2E",
+            "textAlign": "left",
+            "padding": "0 8px",
+            "overflow": "hidden"
+          }
+        },
+        "position": {
+          "x": 32,
+          "y": 512,
+          "width": 272,
+          "height": 24
+        },
+        "propConfig": {
+          "props.text": {
+            "binding": {
+              "type": "expr",
+              "config": {
+                "expression": "\"Done: \" + if({[default]faultcell/RobotSts/xDone}, \"on\", \"off\")"
+              }
+            }
+          }
+        }
+      },
+      {
+        "type": "ia.display.label",
+        "meta": {
+          "name": "RobotStsxGripOk"
+        },
+        "props": {
+          "text": "",
+          "alignVertical": "center",
+          "style": {
+            "fontSize": 14,
+            "color": "#2E2E2E",
+            "textAlign": "left",
+            "padding": "0 8px",
+            "overflow": "hidden"
+          }
+        },
+        "position": {
+          "x": 308,
+          "y": 512,
+          "width": 272,
+          "height": 24
+        },
+        "propConfig": {
+          "props.text": {
+            "binding": {
+              "type": "expr",
+              "config": {
+                "expression": "\"GripOk: \" + if({[default]faultcell/RobotSts/xGripOk}, \"on\", \"off\")"
+              }
+            }
+          }
+        }
+      },
+      {
+        "type": "ia.display.label",
+        "meta": {
+          "name": "RobotStsnProgramEcho"
+        },
+        "props": {
+          "text": "",
+          "alignVertical": "center",
+          "style": {
+            "fontSize": 14,
+            "color": "#2E2E2E",
+            "textAlign": "left",
+            "padding": "0 8px",
+            "overflow": "hidden"
+          }
+        },
+        "position": {
+          "x": 32,
+          "y": 536,
+          "width": 272,
+          "height": 24
+        },
+        "propConfig": {
+          "props.text": {
+            "binding": {
+              "type": "expr",
+              "config": {
+                "expression": "\"ProgramEcho: \" + \"\" + {[default]faultcell/RobotSts/nProgramEcho}"
+              }
+            }
+          }
+        }
+      },
+      {
+        "type": "ia.display.label",
+        "meta": {
+          "name": "VisionCmdPanel"
+        },
+        "props": {
+          "text": "",
+          "alignVertical": "center",
+          "style": {
+            "fontSize": 16,
+            "color": "#2E2E2E",
+            "textAlign": "left",
+            "padding": "0 8px",
+            "overflow": "hidden",
+            "backgroundColor": "#E8E8E8",
+            "border": "1px solid #9A9A9A"
+          }
+        },
+        "position": {
+          "x": 610,
+          "y": 448,
+          "width": 566,
+          "height": 86
+        }
+      },
+      {
+        "type": "ia.display.label",
+        "meta": {
+          "name": "VisionCmdTitle"
+        },
+        "props": {
+          "text": "PLC to camera",
+          "alignVertical": "center",
+          "style": {
+            "fontSize": 15,
+            "color": "#5A5A5A",
+            "textAlign": "left",
+            "padding": "0 8px",
+            "overflow": "hidden",
+            "fontWeight": "bold"
+          }
+        },
+        "position": {
+          "x": 618,
+          "y": 454,
+          "width": 550,
+          "height": 26
+        }
+      },
+      {
+        "type": "ia.display.label",
+        "meta": {
+          "name": "VisionCmdxTrigger"
+        },
+        "props": {
+          "text": "",
+          "alignVertical": "center",
+          "style": {
+            "fontSize": 14,
+            "color": "#2E2E2E",
+            "textAlign": "left",
+            "padding": "0 8px",
+            "overflow": "hidden"
+          }
+        },
+        "position": {
+          "x": 618,
+          "y": 480,
+          "width": 272,
+          "height": 24
+        },
+        "propConfig": {
+          "props.text": {
+            "binding": {
+              "type": "expr",
+              "config": {
+                "expression": "\"Trigger: \" + if({[default]faultcell/VisionCmd/xTrigger}, \"on\", \"off\")"
+              }
+            }
+          }
+        }
+      },
+      {
+        "type": "ia.display.label",
+        "meta": {
+          "name": "VisionCmdnJob"
+        },
+        "props": {
+          "text": "",
+          "alignVertical": "center",
+          "style": {
+            "fontSize": 14,
+            "color": "#2E2E2E",
+            "textAlign": "left",
+            "padding": "0 8px",
+            "overflow": "hidden"
+          }
+        },
+        "position": {
+          "x": 894,
+          "y": 480,
+          "width": 272,
+          "height": 24
+        },
+        "propConfig": {
+          "props.text": {
+            "binding": {
+              "type": "expr",
+              "config": {
+                "expression": "\"Job: \" + \"\" + {[default]faultcell/VisionCmd/nJob}"
+              }
+            }
+          }
+        }
+      },
+      {
+        "type": "ia.display.label",
+        "meta": {
+          "name": "VisionCmdnRequest"
+        },
+        "props": {
+          "text": "",
+          "alignVertical": "center",
+          "style": {
+            "fontSize": 14,
+            "color": "#2E2E2E",
+            "textAlign": "left",
+            "padding": "0 8px",
+            "overflow": "hidden"
+          }
+        },
+        "position": {
+          "x": 618,
+          "y": 504,
+          "width": 272,
+          "height": 24
+        },
+        "propConfig": {
+          "props.text": {
+            "binding": {
+              "type": "expr",
+              "config": {
+                "expression": "\"Request: \" + \"\" + {[default]faultcell/VisionCmd/nRequest}"
+              }
+            }
+          }
+        }
+      },
+      {
+        "type": "ia.display.label",
+        "meta": {
+          "name": "VisionStsPanel"
+        },
+        "props": {
+          "text": "",
+          "alignVertical": "center",
+          "style": {
+            "fontSize": 16,
+            "color": "#2E2E2E",
+            "textAlign": "left",
+            "padding": "0 8px",
+            "overflow": "hidden",
+            "backgroundColor": "#E8E8E8",
+            "border": "1px solid #9A9A9A"
+          }
+        },
+        "position": {
+          "x": 610,
+          "y": 546,
+          "width": 566,
+          "height": 158
+        }
+      },
+      {
+        "type": "ia.display.label",
+        "meta": {
+          "name": "VisionStsTitle"
+        },
+        "props": {
+          "text": "Camera to PLC",
+          "alignVertical": "center",
+          "style": {
+            "fontSize": 15,
+            "color": "#5A5A5A",
+            "textAlign": "left",
+            "padding": "0 8px",
+            "overflow": "hidden",
+            "fontWeight": "bold"
+          }
+        },
+        "position": {
+          "x": 618,
+          "y": 552,
+          "width": 550,
+          "height": 26
+        }
+      },
+      {
+        "type": "ia.display.label",
+        "meta": {
+          "name": "VisionStsxReady"
+        },
+        "props": {
+          "text": "",
+          "alignVertical": "center",
+          "style": {
+            "fontSize": 14,
+            "color": "#2E2E2E",
+            "textAlign": "left",
+            "padding": "0 8px",
+            "overflow": "hidden"
+          }
+        },
+        "position": {
+          "x": 618,
+          "y": 578,
+          "width": 272,
+          "height": 24
+        },
+        "propConfig": {
+          "props.text": {
+            "binding": {
+              "type": "expr",
+              "config": {
+                "expression": "\"Ready: \" + if({[default]faultcell/VisionSts/xReady}, \"on\", \"off\")"
+              }
+            }
+          }
+        }
+      },
+      {
+        "type": "ia.display.label",
+        "meta": {
+          "name": "VisionStsxBusy"
+        },
+        "props": {
+          "text": "",
+          "alignVertical": "center",
+          "style": {
+            "fontSize": 14,
+            "color": "#2E2E2E",
+            "textAlign": "left",
+            "padding": "0 8px",
+            "overflow": "hidden"
+          }
+        },
+        "position": {
+          "x": 894,
+          "y": 578,
+          "width": 272,
+          "height": 24
+        },
+        "propConfig": {
+          "props.text": {
+            "binding": {
+              "type": "expr",
+              "config": {
+                "expression": "\"Busy: \" + if({[default]faultcell/VisionSts/xBusy}, \"on\", \"off\")"
+              }
+            }
+          }
+        }
+      },
+      {
+        "type": "ia.display.label",
+        "meta": {
+          "name": "VisionStsxDone"
+        },
+        "props": {
+          "text": "",
+          "alignVertical": "center",
+          "style": {
+            "fontSize": 14,
+            "color": "#2E2E2E",
+            "textAlign": "left",
+            "padding": "0 8px",
+            "overflow": "hidden"
+          }
+        },
+        "position": {
+          "x": 618,
+          "y": 602,
+          "width": 272,
+          "height": 24
+        },
+        "propConfig": {
+          "props.text": {
+            "binding": {
+              "type": "expr",
+              "config": {
+                "expression": "\"Done: \" + if({[default]faultcell/VisionSts/xDone}, \"on\", \"off\")"
+              }
+            }
+          }
+        }
+      },
+      {
+        "type": "ia.display.label",
+        "meta": {
+          "name": "VisionStsxPass"
+        },
+        "props": {
+          "text": "",
+          "alignVertical": "center",
+          "style": {
+            "fontSize": 14,
+            "color": "#2E2E2E",
+            "textAlign": "left",
+            "padding": "0 8px",
+            "overflow": "hidden"
+          }
+        },
+        "position": {
+          "x": 894,
+          "y": 602,
+          "width": 272,
+          "height": 24
+        },
+        "propConfig": {
+          "props.text": {
+            "binding": {
+              "type": "expr",
+              "config": {
+                "expression": "\"Pass: \" + if({[default]faultcell/VisionSts/xPass}, \"on\", \"off\")"
+              }
+            }
+          }
+        }
+      },
+      {
+        "type": "ia.display.label",
+        "meta": {
+          "name": "VisionStsnCode"
+        },
+        "props": {
+          "text": "",
+          "alignVertical": "center",
+          "style": {
+            "fontSize": 14,
+            "color": "#2E2E2E",
+            "textAlign": "left",
+            "padding": "0 8px",
+            "overflow": "hidden"
+          }
+        },
+        "position": {
+          "x": 618,
+          "y": 626,
+          "width": 272,
+          "height": 24
+        },
+        "propConfig": {
+          "props.text": {
+            "binding": {
+              "type": "expr",
+              "config": {
+                "expression": "\"Code: \" + \"\" + {[default]faultcell/VisionSts/nCode}"
+              }
+            }
+          }
+        }
+      },
+      {
+        "type": "ia.display.label",
+        "meta": {
+          "name": "VisionStsrX"
+        },
+        "props": {
+          "text": "",
+          "alignVertical": "center",
+          "style": {
+            "fontSize": 14,
+            "color": "#2E2E2E",
+            "textAlign": "left",
+            "padding": "0 8px",
+            "overflow": "hidden"
+          }
+        },
+        "position": {
+          "x": 894,
+          "y": 626,
+          "width": 272,
+          "height": 24
+        },
+        "propConfig": {
+          "props.text": {
+            "binding": {
+              "type": "expr",
+              "config": {
+                "expression": "\"X: \" + numberFormat({[default]faultcell/VisionSts/rX}, \"0.0\")"
+              }
+            }
+          }
+        }
+      },
+      {
+        "type": "ia.display.label",
+        "meta": {
+          "name": "VisionStsrY"
+        },
+        "props": {
+          "text": "",
+          "alignVertical": "center",
+          "style": {
+            "fontSize": 14,
+            "color": "#2E2E2E",
+            "textAlign": "left",
+            "padding": "0 8px",
+            "overflow": "hidden"
+          }
+        },
+        "position": {
+          "x": 618,
+          "y": 650,
+          "width": 272,
+          "height": 24
+        },
+        "propConfig": {
+          "props.text": {
+            "binding": {
+              "type": "expr",
+              "config": {
+                "expression": "\"Y: \" + numberFormat({[default]faultcell/VisionSts/rY}, \"0.0\")"
+              }
+            }
+          }
+        }
+      },
+      {
+        "type": "ia.display.label",
+        "meta": {
+          "name": "VisionStsrAngle"
+        },
+        "props": {
+          "text": "",
+          "alignVertical": "center",
+          "style": {
+            "fontSize": 14,
+            "color": "#2E2E2E",
+            "textAlign": "left",
+            "padding": "0 8px",
+            "overflow": "hidden"
+          }
+        },
+        "position": {
+          "x": 894,
+          "y": 650,
+          "width": 272,
+          "height": 24
+        },
+        "propConfig": {
+          "props.text": {
+            "binding": {
+              "type": "expr",
+              "config": {
+                "expression": "\"Angle: \" + numberFormat({[default]faultcell/VisionSts/rAngle}, \"0.0\")"
+              }
+            }
+          }
+        }
+      },
+      {
+        "type": "ia.display.label",
+        "meta": {
+          "name": "VisionStsnError"
+        },
+        "props": {
+          "text": "",
+          "alignVertical": "center",
+          "style": {
+            "fontSize": 14,
+            "color": "#2E2E2E",
+            "textAlign": "left",
+            "padding": "0 8px",
+            "overflow": "hidden"
+          }
+        },
+        "position": {
+          "x": 618,
+          "y": 674,
+          "width": 272,
+          "height": 24
+        },
+        "propConfig": {
+          "props.text": {
+            "binding": {
+              "type": "expr",
+              "config": {
+                "expression": "\"Error: \" + \"\" + {[default]faultcell/VisionSts/nError}"
+              }
+            }
+          }
+        }
+      },
+      {
+        "type": "ia.display.label",
+        "meta": {
+          "name": "VisionStsnRequest"
+        },
+        "props": {
+          "text": "",
+          "alignVertical": "center",
+          "style": {
+            "fontSize": 14,
+            "color": "#2E2E2E",
+            "textAlign": "left",
+            "padding": "0 8px",
+            "overflow": "hidden"
+          }
+        },
+        "position": {
+          "x": 894,
+          "y": 674,
+          "width": 272,
+          "height": 24
+        },
+        "propConfig": {
+          "props.text": {
+            "binding": {
+              "type": "expr",
+              "config": {
+                "expression": "\"Request: \" + \"\" + {[default]faultcell/VisionSts/nRequest}"
+              }
+            }
+          }
+        }
+      },
+      {
+        "type": "ia.display.label",
+        "meta": {
+          "name": "PartPanel"
+        },
+        "props": {
+          "text": "",
+          "alignVertical": "center",
+          "style": {
+            "fontSize": 16,
+            "color": "#2E2E2E",
+            "textAlign": "left",
+            "padding": "0 8px",
+            "overflow": "hidden",
+            "backgroundColor": "#E8E8E8",
+            "border": "1px solid #9A9A9A"
+          }
+        },
+        "position": {
+          "x": 24,
+          "y": 578,
+          "width": 560,
+          "height": 110
+        }
+      },
+      {
+        "type": "ia.display.label",
+        "meta": {
+          "name": "PartTitle"
+        },
+        "props": {
+          "text": "Last part",
+          "alignVertical": "center",
+          "style": {
+            "fontSize": 15,
+            "color": "#5A5A5A",
+            "textAlign": "left",
+            "padding": "0 8px",
+            "overflow": "hidden",
+            "fontWeight": "bold"
+          }
+        },
+        "position": {
+          "x": 32,
+          "y": 584,
+          "width": 544,
+          "height": 26
+        }
+      },
+      {
+        "type": "ia.display.label",
+        "meta": {
+          "name": "PartnSerial"
+        },
+        "props": {
+          "text": "",
+          "alignVertical": "center",
+          "style": {
+            "fontSize": 14,
+            "color": "#2E2E2E",
+            "textAlign": "left",
+            "padding": "0 8px",
+            "overflow": "hidden"
+          }
+        },
+        "position": {
+          "x": 32,
+          "y": 610,
+          "width": 272,
+          "height": 24
+        },
+        "propConfig": {
+          "props.text": {
+            "binding": {
+              "type": "expr",
+              "config": {
+                "expression": "\"Serial: \" + \"\" + {[default]faultcell/Part/nSerial}"
+              }
+            }
+          }
+        }
+      },
+      {
+        "type": "ia.display.label",
+        "meta": {
+          "name": "PartnCode"
+        },
+        "props": {
+          "text": "",
+          "alignVertical": "center",
+          "style": {
+            "fontSize": 14,
+            "color": "#2E2E2E",
+            "textAlign": "left",
+            "padding": "0 8px",
+            "overflow": "hidden"
+          }
+        },
+        "position": {
+          "x": 308,
+          "y": 610,
+          "width": 272,
+          "height": 24
+        },
+        "propConfig": {
+          "props.text": {
+            "binding": {
+              "type": "expr",
+              "config": {
+                "expression": "\"Code: \" + \"\" + {[default]faultcell/Part/nCode}"
+              }
+            }
+          }
+        }
+      },
+      {
+        "type": "ia.display.label",
+        "meta": {
+          "name": "PartnResult"
+        },
+        "props": {
+          "text": "",
+          "alignVertical": "center",
+          "style": {
+            "fontSize": 14,
+            "color": "#2E2E2E",
+            "textAlign": "left",
+            "padding": "0 8px",
+            "overflow": "hidden"
+          }
+        },
+        "position": {
+          "x": 32,
+          "y": 634,
+          "width": 272,
+          "height": 24
+        },
+        "propConfig": {
+          "props.text": {
+            "binding": {
+              "type": "expr",
+              "config": {
+                "expression": "\"Result: \" + \"\" + {[default]faultcell/Part/nResult}"
+              }
+            }
+          }
+        }
+      },
+      {
+        "type": "ia.display.label",
+        "meta": {
+          "name": "PartrCycle"
+        },
+        "props": {
+          "text": "",
+          "alignVertical": "center",
+          "style": {
+            "fontSize": 14,
+            "color": "#2E2E2E",
+            "textAlign": "left",
+            "padding": "0 8px",
+            "overflow": "hidden"
+          }
+        },
+        "position": {
+          "x": 308,
+          "y": 634,
+          "width": 272,
+          "height": 24
+        },
+        "propConfig": {
+          "props.text": {
+            "binding": {
+              "type": "expr",
+              "config": {
+                "expression": "\"Cycle: \" + numberFormat({[default]faultcell/Part/rCycle}, \"0.0\")"
+              }
+            }
+          }
+        }
+      },
+      {
+        "type": "ia.display.label",
+        "meta": {
+          "name": "PartxNew"
+        },
+        "props": {
+          "text": "",
+          "alignVertical": "center",
+          "style": {
+            "fontSize": 14,
+            "color": "#2E2E2E",
+            "textAlign": "left",
+            "padding": "0 8px",
+            "overflow": "hidden"
+          }
+        },
+        "position": {
+          "x": 32,
+          "y": 658,
+          "width": 272,
+          "height": 24
+        },
+        "propConfig": {
+          "props.text": {
+            "binding": {
+              "type": "expr",
+              "config": {
+                "expression": "\"New: \" + if({[default]faultcell/Part/xNew}, \"on\", \"off\")"
+              }
+            }
+          }
+        }
+      }
+    ]
+  }
+}

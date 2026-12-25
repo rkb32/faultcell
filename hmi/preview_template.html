@@ -1,0 +1,65 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><title>faultcell screens (preview)</title>
+<style>
+ body{margin:0;background:#fff;font-family:"Noto Sans",Arial,sans-serif;color:#2e2e2e}
+ #bar{padding:8px 12px;font-size:14px;background:#f3f3f3;border-bottom:1px solid #bbb;display:flex;gap:14px;flex-wrap:wrap;align-items:center}
+ #screen{position:relative;margin:0}
+ .v{position:absolute;overflow:hidden} .i{position:absolute;box-sizing:border-box;display:flex;align-items:center}
+ .i>span{width:100%} button.i{justify-content:center;font-family:inherit;border-radius:3px;cursor:pointer}
+ button.i:disabled{opacity:.4;cursor:default} a.i{cursor:pointer;text-decoration:underline}
+</style></head><body>
+<div id="bar"><b>Preview only, not Ignition.</b>
+ <label>Situation <select id="case"></select></label><span id="toggles"></span><span id="log"></span></div>
+<div id="screen"></div>
+<script>
+const D=/*DATA*/null;
+const tags={...D.zero}; D.panel.forEach(n=>tags["Panel/"+n]=false); tags["Recovery/nFault"]=0;
+const if_=(a,b,c)=>a?b:c, isGood=v=>v!==undefined&&v!==null, max=Math.max, min=Math.min;
+const case_=(v,...a)=>{for(let i=0;i+1<a.length;i+=2)if(a[i]===v)return a[i+1];return a[a.length-1]};
+const numberFormat=(v,f)=>Number(v).toFixed((f.split(".")[1]||"").length);
+const t=n=>{if(!(n in tags))throw Error("no tag "+n);return tags[n]};
+const run=(e,p)=>new Function("t","p","if_","case_","numberFormat","isGood","max","min","return "+e)(t,p,if_,case_,numberFormat,isGood,max,min);
+const problems=[]; let page=location.hash.slice(1)||"/", fault=0;
+function steps(f){ if(!f)return []; const a=D.alarms.find(a=>a.setpointA===f);
+  return a.recoverySteps.split(",").concat(D.last).map((c,i)=>({nr:i+1,code:c,text:D.steps[c][0],place:D.steps[c][1]})); }
+function draw(name,p,x,y){ const v=D.views[name], box=document.createElement("div"); box.className="v";
+  Object.assign(box.style,{left:x+"px",top:y+"px",width:v.w+"px",height:v.h+"px",background:v.back});
+  for(const it of v.items){ const props=JSON.parse(JSON.stringify(it.props)); let [l,tp,w,h]=it.box, show=true;
+    for(const [k,e] of Object.entries(it.expr)){ let val; try{val=run(e,p)}catch(x){problems.push(name+"/"+it.name+" "+k+": "+x.message);continue}
+      if(k==="props.text")props.text=val; else if(k==="props.enabled")props.enabled=val; else if(k==="meta.visible")show=val;
+      else if(k==="position.x")l=val; else if(k==="steps")props.instances=steps(val); else props.style[k.split(".").pop()]=val; }
+    if(!show)continue;
+    if(it.kind==="ia.display.view"){box.append(draw(props.path,{},l,tp));continue}
+    const el=document.createElement(it.kind==="ia.input.button"?"button":it.kind==="ia.navigation.link"?"a":"div"); el.className="i";
+    const s=props.style||{}; for(const [k,x] of Object.entries(s)) el.style[k]=typeof x==="number"?x+"px":x;
+    Object.assign(el.style,{left:l+"px",top:tp+"px",width:w+"px",height:h+"px"});
+    if(it.kind==="ia.display.flex-repeater"){ el.style.display="block"; props.instances.forEach((q,i)=>el.append(draw(props.path,q,0,4+i*31))); }
+    else { const sp=document.createElement("span"); sp.textContent=props.text??""; el.append(sp);
+      if(it.kind==="ia.display.label"&&sp.textContent) el.dataset.fit=name+"/"+it.name; }
+    if(it.kind==="ia.input.button"){ el.disabled=!props.enabled; el.onclick=()=>{document.getElementById("log").textContent="would write "+it.name} }
+    if(it.kind==="ia.navigation.link") el.onclick=()=>{page=props.url;location.hash=page;show_()};
+    box.append(el);} return box; }
+function show_(){ problems.length=0; const s=document.getElementById("screen"); s.replaceChildren(draw(D.pages[page],{},0,0));
+  s.style.height=D.views[D.pages[page]].h+"px";
+  s.querySelectorAll("[data-fit]").forEach(e=>{ if(e.firstChild.scrollWidth>e.clientWidth||e.firstChild.offsetHeight>e.clientHeight+2) problems.push("text does not fit: "+e.dataset.fit+" '"+e.textContent+"'") });
+  document.body.dataset.problems=JSON.stringify(problems); if(problems.length)console.error(problems.join("\n")); }
+function lamp(){ const st=tags["Hmi/nState"], ok=tags["Di/xEStopOk"]&&tags["Di/xGateClosed"]&&tags["Di/xRelayOn"], f=tags["Hmi/nFirstOut"]!==0;
+  Object.assign(tags,{"Panel/xSafetyOk":ok,"Panel/xAxisPermit":tags["Di/xRelayOn"]&&tags["Di/xBreakerOk"],"Panel/xRed":f||!ok,"Panel/xGreen":st===6&&ok&&!f,
+   "Panel/xAmber":st===4||(tags["Di/xEStopOk"]&&tags["Di/xGateClosed"]&&!tags["Di/xRelayOn"]),"Panel/xHorn":f});
+  tags["Panel/xMovePermit"]=tags["Panel/xAxisPermit"]&&!!tags["RobotSts/xAtHome"]; tags["Panel/xRobotPermit"]=ok&&Math.abs(tags["AxisSts/rPos"]-100)<1; }
+function situation(n){ fault=n; Object.assign(tags,D.zero); for(const k in tags) if(k.startsWith("Di/")) tags[k]=true; tags["Di/xHomeSwitch"]=false;
+  Object.assign(tags,{"Hmi/nState":n?D.states.ABORTED:D.states.EXECUTE,"Hmi/nFirstOut":n,"Recovery/nFault":n,"Hmi/xHomed":![4,5,6].includes(n),"Hmi/xRobotHomed":!n,
+   "Hmi/nGood":41,"Hmi/nReject":3,"Hmi/nNoRead":1,"Hmi/nMoves":92,"AxisSts/rPos":n===5?1004.2:n?441.5:612.8,"AxisSts/xEnabled":!n,"RobotSts/xReady":!n,"RobotSts/xAtHome":n!==9,
+   "VisionSts/xReady":n!==11,"Part/nSerial":45,"Part/nCode":7301,"Part/nResult":1,"Part/rCycle":9.84});
+  if(n===1)tags["Di/xEStopOk"]=false; if(n===2)tags["Di/xGateClosed"]=false; if(n===3)tags["Di/xBreakerOk"]=false;
+  if(n===5){tags["Di/xLimitPosOk"]=false;tags["Hmi/xLimitPos"]=true} if(n===8)tags["RobotSts/xFault"]=true;
+  if([1,2,7].includes(n))tags["Di/xRelayOn"]=false;
+  if(n===1){tags["Hmi/nBlock"]=D.blocks.SAFETY_NOT_RESET} if(n===3){tags["Hmi/nBlock"]=D.blocks.FAULT_STILL_PRESENT;tags["Hmi/nBlockFault"]=3}
+  toggles(); }
+function toggles(){ const box=document.getElementById("toggles"); box.replaceChildren(); for(const [k,text] of [["Di/xGateClosed","gate closed"],["Di/xEStopOk","E-stop released"],["Di/xRelayOn","safety relay on"],["Di/xBreakerOk","breaker on"]]){
+   const l=document.createElement("label"), c=document.createElement("input"); c.type="checkbox"; c.checked=tags[k]; c.onchange=()=>{tags[k]=c.checked;lamp();show_()}; l.append(c," "+text+"  "); box.append(l);} lamp(); show_(); }
+const sel=document.getElementById("case"); sel.add(new Option("Running",0)); D.alarms.forEach(a=>sel.add(new Option(a.name,a.setpointA)));
+sel.onchange=()=>situation(+sel.value); const q=new URLSearchParams(location.search); sel.value=q.get("fault")||0; situation(+sel.value);
+if(q.has("all")){ const all=new Set(); let n=0; for(const f of [0,...D.alarms.map(a=>a.setpointA)]) for(const u in D.pages){ page=u; situation(f); n++; problems.forEach(x=>all.add(x)); }
+  document.body.dataset.screens=n; document.body.dataset.problems=JSON.stringify([...all]); }
+</script></body></html>

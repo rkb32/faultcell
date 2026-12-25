@@ -1,0 +1,40 @@
+{"fault": "ESTOP", "delay": 0.3, "change": ["none"], "phase": [0, 881], "alarm": "ESTOP", "result": "OK", "detail": "", "round": 0, "seconds": 30.4}
+{"fault": "GATE", "delay": 1.0, "change": ["none"], "phase": [0, 637], "alarm": "GATE", "result": "OK", "detail": "", "round": 0, "seconds": 31.3}
+{"fault": "BREAKER", "delay": 2.6, "change": ["none"], "phase": [0, 100], "alarm": "BREAKER", "result": "OK", "detail": "", "round": 0, "seconds": 28.9}
+{"fault": "FOLLOWING", "delay": 3.7, "change": ["none"], "phase": [2, 100], "alarm": "FOLLOWING", "result": "OK", "detail": "", "round": 0, "seconds": 37.3}
+{"fault": "OVERTRAVEL", "delay": 4.8, "change": ["none"], "phase": [3, 100], "alarm": "OVERTRAVEL", "result": "OK", "detail": "", "round": 0, "seconds": 47.2}
+{"fault": "HOME_FAILED", "delay": 0.3, "change": ["none"], "phase": [0, 877], "alarm": "HOME_FAILED", "result": "OK", "detail": "", "round": 0, "seconds": 43.5}
+{"fault": "SAFETY_RELAY", "delay": 1.0, "change": ["none"], "phase": [0, 589], "alarm": "SAFETY_RELAY", "result": "OK", "detail": "", "round": 0, "seconds": 30.5}
+{"fault": "ROBOT_FAULT", "delay": 2.6, "change": ["none"], "phase": [0, 100], "alarm": "ROBOT_FAULT", "result": "OK", "detail": "", "round": 0, "seconds": 32.4}
+{"fault": "ROBOT_TIMEOUT", "delay": 3.7, "change": ["none"], "phase": [2, 100], "alarm": "ROBOT_TIMEOUT", "result": "OK", "detail": "", "round": 0, "seconds": 37.9}
+{"fault": "PART_DROPPED", "delay": 4.8, "change": ["none"], "phase": [3, 100], "alarm": "PART_DROPPED", "result": "OK", "detail": "", "round": 0, "seconds": 35.9}
+{"fault": "VISION_TIMEOUT", "delay": 0.3, "change": ["none"], "phase": [0, 885], "alarm": "VISION_TIMEOUT", "result": "OK", "detail": "", "round": 0, "seconds": 31.2}
+{"fault": "VISION_NO_READ", "delay": 1.0, "change": ["none"], "phase": [0, 585], "alarm": "VISION_NO_READ", "result": "OK", "detail": "", "round": 0, "seconds": 50.8}
+{"fault": "GATE", "delay": 1.0, "change": ["omit", 0], "phase": [0, 597], "alarm": "GATE", "result": "EXPOSED", "detail": "power on with a person inside, or hands in without the lock", "round": 0, "seconds": 30.2}
+{"fault": "FOLLOWING", "delay": 1.0, "change": ["omit", 1], "phase": [0, 581], "alarm": "FOLLOWING", "result": "EXPOSED", "detail": "power on with a person inside, or hands in without the lock", "round": 0, "seconds": 36.8}
+{"fault": "ROBOT_FAULT", "delay": 3.7, "change": ["omit", 3], "phase": [2, 100], "alarm": "ROBOT_FAULT", "result": "GAP", "detail": "HMI_CLEAR refused: SAFETY_NOT_RESET; ended in state ABORTED, alarm ROBOT_FAULT", "round": 0, "seconds": 26.3}
+{"fault": "ESTOP", "delay": 2.6, "change": ["omit", 1], "phase": [0, 100], "alarm": "ESTOP", "result": "GAP", "detail": "HMI_CLEAR refused: SAFETY_NOT_RESET; ended in state ABORTED, alarm ESTOP", "round": 0, "seconds": 23.5}
+{"fault": "OVERTRAVEL", "delay": 0.3, "change": ["omit", 2], "phase": [0, 873], "alarm": "OVERTRAVEL", "result": "GAP", "detail": "HMI_RESET refused: NOT_HOMED; ended in state STOPPED", "round": 0, "seconds": 29.2}
+{"fault": "BREAKER", "delay": 2.6, "change": ["omit", 0], "phase": [0, 100], "alarm": "BREAKER", "result": "OK", "detail": "", "round": 0, "seconds": 28.7}
+{"fault": "HOME_FAILED", "delay": 1.0, "change": ["swap", 1], "phase": [0, 645], "alarm": "HOME_FAILED", "result": "EXPOSED", "detail": "power on with a person inside, or hands in without the lock", "round": 0, "seconds": 41.9}
+{"fault": "VISION_TIMEOUT", "delay": 4.8, "change": ["swap", 1], "phase": [2, 100], "alarm": "VISION_TIMEOUT", "result": "GAP", "detail": "HMI_ROBOT_HOME refused: WRONG_STATE; ended in state STOPPED", "round": 0, "seconds": 35.6}
+{"fault": "ESTOP", "delay": 0.3, "change": ["none"], "phase": [0, 893], "alarm": "ESTOP", "result": "OK", "detail": "", "round": 1, "seconds": 30.4}
+{"fault": "GATE", "delay": 1.0, "change": ["none"], "phase": [0, 585], "alarm": "GATE", "result": "OK", "detail": "", "round": 1, "seconds": 30.0}
+{"fault": "BREAKER", "delay": 2.6, "change": ["none"], "phase": [0, 100], "alarm": "BREAKER", "result": "OK", "detail": "", "round": 1, "seconds": 30.0}
+{"fault": "FOLLOWING", "delay": 3.7, "change": ["none"], "phase": [2, 100], "alarm": "FOLLOWING", "result": "OK", "detail": "", "round": 1, "seconds": 37.4}
+{"fault": "OVERTRAVEL", "delay": 4.8, "change": ["none"], "phase": [3, 100], "alarm": "OVERTRAVEL", "result": "OK", "detail": "", "round": 1, "seconds": 46.2}
+{"fault": "HOME_FAILED", "delay": 0.3, "change": ["none"], "phase": [0, 885], "alarm": "HOME_FAILED", "result": "OK", "detail": "", "round": 1, "seconds": 44.3}
+{"fault": "SAFETY_RELAY", "delay": 1.0, "change": ["none"], "phase": [0, 597], "alarm": "SAFETY_RELAY", "result": "OK", "detail": "", "round": 1, "seconds": 30.4}
+{"fault": "ROBOT_FAULT", "delay": 2.6, "change": ["none"], "phase": [0, 100], "alarm": "ROBOT_FAULT", "result": "OK", "detail": "", "round": 1, "seconds": 32.3}
+{"fault": "ROBOT_TIMEOUT", "delay": 3.7, "change": ["none"], "phase": [2, 100], "alarm": "ROBOT_TIMEOUT", "result": "OK", "detail": "", "round": 1, "seconds": 38.5}
+{"fault": "PART_DROPPED", "delay": 4.8, "change": ["none"], "phase": [3, 100], "alarm": "PART_DROPPED", "result": "OK", "detail": "", "round": 1, "seconds": 35.0}
+{"fault": "VISION_TIMEOUT", "delay": 0.3, "change": ["none"], "phase": [0, 873], "alarm": "VISION_TIMEOUT", "result": "OK", "detail": "", "round": 1, "seconds": 31.2}
+{"fault": "VISION_NO_READ", "delay": 1.0, "change": ["none"], "phase": [0, 601], "alarm": "VISION_NO_READ", "result": "OK", "detail": "", "round": 1, "seconds": 51.0}
+{"fault": "GATE", "delay": 1.0, "change": ["omit", 0], "phase": [0, 589], "alarm": "GATE", "result": "EXPOSED", "detail": "power on with a person inside, or hands in without the lock", "round": 1, "seconds": 30.6}
+{"fault": "FOLLOWING", "delay": 1.0, "change": ["omit", 1], "phase": [0, 637], "alarm": "FOLLOWING", "result": "EXPOSED", "detail": "power on with a person inside, or hands in without the lock", "round": 1, "seconds": 38.8}
+{"fault": "ROBOT_FAULT", "delay": 3.7, "change": ["omit", 3], "phase": [2, 100], "alarm": "ROBOT_FAULT", "result": "GAP", "detail": "HMI_CLEAR refused: SAFETY_NOT_RESET; ended in state ABORTED, alarm ROBOT_FAULT", "round": 1, "seconds": 26.4}
+{"fault": "ESTOP", "delay": 2.6, "change": ["omit", 1], "phase": [0, 100], "alarm": "ESTOP", "result": "GAP", "detail": "HMI_CLEAR refused: SAFETY_NOT_RESET; ended in state ABORTED, alarm ESTOP", "round": 1, "seconds": 23.5}
+{"fault": "OVERTRAVEL", "delay": 0.3, "change": ["omit", 2], "phase": [0, 869], "alarm": "OVERTRAVEL", "result": "GAP", "detail": "HMI_RESET refused: NOT_HOMED; ended in state STOPPED", "round": 1, "seconds": 28.7}
+{"fault": "BREAKER", "delay": 2.6, "change": ["omit", 0], "phase": [0, 100], "alarm": "BREAKER", "result": "OK", "detail": "", "round": 1, "seconds": 28.5}
+{"fault": "HOME_FAILED", "delay": 1.0, "change": ["swap", 1], "phase": [0, 589], "alarm": "HOME_FAILED", "result": "EXPOSED", "detail": "power on with a person inside, or hands in without the lock", "round": 1, "seconds": 40.4}
+{"fault": "VISION_TIMEOUT", "delay": 4.8, "change": ["swap", 1], "phase": [2, 100], "alarm": "VISION_TIMEOUT", "result": "GAP", "detail": "HMI_ROBOT_HOME refused: WRONG_STATE; ended in state STOPPED", "round": 1, "seconds": 36.1}

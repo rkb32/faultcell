@@ -1,0 +1,183 @@
+<?xml version="1.0" encoding="UTF-8" standalone="yes"?>
+<RSLogix5000Content SchemaRevision="1.0" SoftwareRevision="33.00" TargetName="FB_PanelLogic" TargetType="AddOnInstructionDefinition" TargetRevision="1.0" ContainsContext="true" ExportDate="Thu Dec 24 00:00:00 2026" ExportOptions="References NoRawData L5KData DecoratedData Context Dependencies ForceProtectedEncoding AllProjDocTrans">
+<Controller Use="Context" Name="faultcell">
+<AddOnInstructionDefinitions Use="Context">
+<AddOnInstructionDefinition Use="Target" Name="FB_PanelLogic" Revision="1.0" ExecutePrescan="false" ExecutePostscan="false" ExecuteEnableInFalse="true" CreatedDate="2026-12-24T00:00:00.000Z" CreatedBy="faultcell" EditedDate="2026-12-24T00:00:00.000Z" EditedBy="faultcell" SoftwareRevision="v33.00">
+<Description><![CDATA[Permits, reset lamp, horn and stack light. Call it on an unconditional rung. Generated from panel.rungs]]></Description>
+<Parameters>
+<Parameter Name="EnableIn" TagType="Base" DataType="BOOL" Usage="Input" Radix="Decimal" Required="false" Visible="false" ExternalAccess="Read Only">
+<Description><![CDATA[Enable Input - System Defined Parameter]]></Description>
+</Parameter>
+<Parameter Name="EnableOut" TagType="Base" DataType="BOOL" Usage="Output" Radix="Decimal" Required="false" Visible="false" ExternalAccess="Read Only">
+<Description><![CDATA[Enable Output - System Defined Parameter]]></Description>
+</Parameter>
+<Parameter Name="xEStopOk" TagType="Base" DataType="BOOL" Usage="Input" Radix="Decimal" Required="true" Visible="true" ExternalAccess="Read/Write">
+<Description><![CDATA[E-stop circuit healthy]]></Description>
+<DefaultData Format="L5K"><![CDATA[0]]></DefaultData><DefaultData Format="Decorated"><DataValue DataType="BOOL" Radix="Decimal" Value="0"/></DefaultData>
+</Parameter>
+<Parameter Name="xGateClosed" TagType="Base" DataType="BOOL" Usage="Input" Radix="Decimal" Required="true" Visible="true" ExternalAccess="Read/Write">
+<Description><![CDATA[Guard gate closed]]></Description>
+<DefaultData Format="L5K"><![CDATA[0]]></DefaultData><DefaultData Format="Decorated"><DataValue DataType="BOOL" Radix="Decimal" Value="0"/></DefaultData>
+</Parameter>
+<Parameter Name="xRelayOn" TagType="Base" DataType="BOOL" Usage="Input" Radix="Decimal" Required="true" Visible="true" ExternalAccess="Read/Write">
+<Description><![CDATA[Safety relay contacts closed]]></Description>
+<DefaultData Format="L5K"><![CDATA[0]]></DefaultData><DefaultData Format="Decorated"><DataValue DataType="BOOL" Radix="Decimal" Value="0"/></DefaultData>
+</Parameter>
+<Parameter Name="xBreakerOk" TagType="Base" DataType="BOOL" Usage="Input" Radix="Decimal" Required="true" Visible="true" ExternalAccess="Read/Write">
+<Description><![CDATA[Drive breaker closed]]></Description>
+<DefaultData Format="L5K"><![CDATA[0]]></DefaultData><DefaultData Format="Decorated"><DataValue DataType="BOOL" Radix="Decimal" Value="0"/></DefaultData>
+</Parameter>
+<Parameter Name="xResetBtn" TagType="Base" DataType="BOOL" Usage="Input" Radix="Decimal" Required="true" Visible="true" ExternalAccess="Read/Write">
+<Description><![CDATA[Safety relay reset button (extra contact to the PLC)]]></Description>
+<DefaultData Format="L5K"><![CDATA[0]]></DefaultData><DefaultData Format="Decorated"><DataValue DataType="BOOL" Radix="Decimal" Value="0"/></DefaultData>
+</Parameter>
+<Parameter Name="xFault" TagType="Base" DataType="BOOL" Usage="Input" Radix="Decimal" Required="true" Visible="true" ExternalAccess="Read/Write">
+<Description><![CDATA[A fault is latched]]></Description>
+<DefaultData Format="L5K"><![CDATA[0]]></DefaultData><DefaultData Format="Decorated"><DataValue DataType="BOOL" Radix="Decimal" Value="0"/></DefaultData>
+</Parameter>
+<Parameter Name="xExecute" TagType="Base" DataType="BOOL" Usage="Input" Radix="Decimal" Required="true" Visible="true" ExternalAccess="Read/Write">
+<Description><![CDATA[Machine is running]]></Description>
+<DefaultData Format="L5K"><![CDATA[0]]></DefaultData><DefaultData Format="Decorated"><DataValue DataType="BOOL" Radix="Decimal" Value="0"/></DefaultData>
+</Parameter>
+<Parameter Name="xIdle" TagType="Base" DataType="BOOL" Usage="Input" Radix="Decimal" Required="true" Visible="true" ExternalAccess="Read/Write">
+<Description><![CDATA[Machine is ready to start]]></Description>
+<DefaultData Format="L5K"><![CDATA[0]]></DefaultData><DefaultData Format="Decorated"><DataValue DataType="BOOL" Radix="Decimal" Value="0"/></DefaultData>
+</Parameter>
+<Parameter Name="xHornAck" TagType="Base" DataType="BOOL" Usage="Input" Radix="Decimal" Required="true" Visible="true" ExternalAccess="Read/Write">
+<Description><![CDATA[Operator acknowledged the horn]]></Description>
+<DefaultData Format="L5K"><![CDATA[0]]></DefaultData><DefaultData Format="Decorated"><DataValue DataType="BOOL" Radix="Decimal" Value="0"/></DefaultData>
+</Parameter>
+<Parameter Name="xRobotHome" TagType="Base" DataType="BOOL" Usage="Input" Radix="Decimal" Required="true" Visible="true" ExternalAccess="Read/Write">
+<Description><![CDATA[Robot is outside the pallet area]]></Description>
+<DefaultData Format="L5K"><![CDATA[0]]></DefaultData><DefaultData Format="Decorated"><DataValue DataType="BOOL" Radix="Decimal" Value="0"/></DefaultData>
+</Parameter>
+<Parameter Name="xAxisAtPick" TagType="Base" DataType="BOOL" Usage="Input" Radix="Decimal" Required="true" Visible="true" ExternalAccess="Read/Write">
+<Description><![CDATA[Pallet is at rest at the pick position]]></Description>
+<DefaultData Format="L5K"><![CDATA[0]]></DefaultData><DefaultData Format="Decorated"><DataValue DataType="BOOL" Radix="Decimal" Value="0"/></DefaultData>
+</Parameter>
+<Parameter Name="xSafetyOk" TagType="Base" DataType="BOOL" Usage="Output" Radix="Decimal" Required="false" Visible="true" ExternalAccess="Read Only">
+<Description><![CDATA[All safety conditions healthy]]></Description>
+<DefaultData Format="L5K"><![CDATA[0]]></DefaultData><DefaultData Format="Decorated"><DataValue DataType="BOOL" Radix="Decimal" Value="0"/></DefaultData>
+</Parameter>
+<Parameter Name="xAxisPermit" TagType="Base" DataType="BOOL" Usage="Output" Radix="Decimal" Required="false" Visible="true" ExternalAccess="Read Only">
+<Description><![CDATA[Servo drive may have power]]></Description>
+<DefaultData Format="L5K"><![CDATA[0]]></DefaultData><DefaultData Format="Decorated"><DataValue DataType="BOOL" Radix="Decimal" Value="0"/></DefaultData>
+</Parameter>
+<Parameter Name="xMovePermit" TagType="Base" DataType="BOOL" Usage="Output" Radix="Decimal" Required="false" Visible="true" ExternalAccess="Read Only">
+<Description><![CDATA[Pallet may move]]></Description>
+<DefaultData Format="L5K"><![CDATA[0]]></DefaultData><DefaultData Format="Decorated"><DataValue DataType="BOOL" Radix="Decimal" Value="0"/></DefaultData>
+</Parameter>
+<Parameter Name="xRobotPermit" TagType="Base" DataType="BOOL" Usage="Output" Radix="Decimal" Required="false" Visible="true" ExternalAccess="Read Only">
+<Description><![CDATA[Robot may enter the pallet area]]></Description>
+<DefaultData Format="L5K"><![CDATA[0]]></DefaultData><DefaultData Format="Decorated"><DataValue DataType="BOOL" Radix="Decimal" Value="0"/></DefaultData>
+</Parameter>
+<Parameter Name="xResetLamp" TagType="Base" DataType="BOOL" Usage="Output" Radix="Decimal" Required="false" Visible="true" ExternalAccess="Read Only">
+<Description><![CDATA[Press the safety relay reset button]]></Description>
+<DefaultData Format="L5K"><![CDATA[0]]></DefaultData><DefaultData Format="Decorated"><DataValue DataType="BOOL" Radix="Decimal" Value="0"/></DefaultData>
+</Parameter>
+<Parameter Name="xBtnStuck" TagType="Base" DataType="BOOL" Usage="Output" Radix="Decimal" Required="false" Visible="true" ExternalAccess="Read Only">
+<Description><![CDATA[Reset button held longer than 3 s]]></Description>
+<DefaultData Format="L5K"><![CDATA[0]]></DefaultData><DefaultData Format="Decorated"><DataValue DataType="BOOL" Radix="Decimal" Value="0"/></DefaultData>
+</Parameter>
+<Parameter Name="xHorn" TagType="Base" DataType="BOOL" Usage="Output" Radix="Decimal" Required="false" Visible="true" ExternalAccess="Read Only">
+<Description><![CDATA[Horn]]></Description>
+<DefaultData Format="L5K"><![CDATA[0]]></DefaultData><DefaultData Format="Decorated"><DataValue DataType="BOOL" Radix="Decimal" Value="0"/></DefaultData>
+</Parameter>
+<Parameter Name="xRed" TagType="Base" DataType="BOOL" Usage="Output" Radix="Decimal" Required="false" Visible="true" ExternalAccess="Read Only">
+<Description><![CDATA[Stack light red]]></Description>
+<DefaultData Format="L5K"><![CDATA[0]]></DefaultData><DefaultData Format="Decorated"><DataValue DataType="BOOL" Radix="Decimal" Value="0"/></DefaultData>
+</Parameter>
+<Parameter Name="xAmber" TagType="Base" DataType="BOOL" Usage="Output" Radix="Decimal" Required="false" Visible="true" ExternalAccess="Read Only">
+<Description><![CDATA[Stack light amber]]></Description>
+<DefaultData Format="L5K"><![CDATA[0]]></DefaultData><DefaultData Format="Decorated"><DataValue DataType="BOOL" Radix="Decimal" Value="0"/></DefaultData>
+</Parameter>
+<Parameter Name="xGreen" TagType="Base" DataType="BOOL" Usage="Output" Radix="Decimal" Required="false" Visible="true" ExternalAccess="Read Only">
+<Description><![CDATA[Stack light green]]></Description>
+<DefaultData Format="L5K"><![CDATA[0]]></DefaultData><DefaultData Format="Decorated"><DataValue DataType="BOOL" Radix="Decimal" Value="0"/></DefaultData>
+</Parameter>
+</Parameters>
+<LocalTags>
+<LocalTag Name="xFaultOld" DataType="BOOL" Radix="Decimal" ExternalAccess="None">
+<Description><![CDATA[Fault in the previous scan]]></Description>
+<DefaultData Format="L5K"><![CDATA[0]]></DefaultData><DefaultData Format="Decorated"><DataValue DataType="BOOL" Radix="Decimal" Value="0"/></DefaultData>
+</LocalTag>
+<LocalTag Name="xFaultRise" DataType="BOOL" Radix="Decimal" ExternalAccess="None">
+<Description><![CDATA[One scan when a fault appears]]></Description>
+<DefaultData Format="L5K"><![CDATA[0]]></DefaultData><DefaultData Format="Decorated"><DataValue DataType="BOOL" Radix="Decimal" Value="0"/></DefaultData>
+</LocalTag>
+<LocalTag Name="fbStuck" DataType="TIMER" ExternalAccess="None">
+<Description><![CDATA[Stuck button timer]]></Description>
+<DefaultData Format="L5K"><![CDATA[[0,3000,0]]]></DefaultData>
+<DefaultData Format="Decorated"><Structure DataType="TIMER"><DataValueMember Name="PRE" DataType="DINT" Radix="Decimal" Value="3000"/><DataValueMember Name="ACC" DataType="DINT" Radix="Decimal" Value="0"/><DataValueMember Name="EN" DataType="BOOL" Value="0"/><DataValueMember Name="TT" DataType="BOOL" Value="0"/><DataValueMember Name="DN" DataType="BOOL" Value="0"/></Structure></DefaultData>
+</LocalTag>
+</LocalTags>
+<Routines>
+<Routine Name="Logic" Type="RLL">
+<RLLContent>
+<Rung Number="0" Type="N">
+<Comment><![CDATA[Timer presets in ms. Written here because a changed default value does not reach existing instances]]></Comment>
+<Text><![CDATA[MOV(3000,fbStuck.PRE);]]></Text>
+</Rung>
+<Rung Number="1" Type="N">
+<Comment><![CDATA[Safety chain, monitoring only. The relay itself stops the machine]]></Comment>
+<Text><![CDATA[XIC(xEStopOk)XIC(xGateClosed)XIC(xRelayOn)OTE(xSafetyOk);]]></Text>
+</Rung>
+<Rung Number="2" Type="N">
+<Comment><![CDATA[Servo drive power permit]]></Comment>
+<Text><![CDATA[XIC(xRelayOn)XIC(xBreakerOk)OTE(xAxisPermit);]]></Text>
+</Rung>
+<Rung Number="3" Type="N">
+<Comment><![CDATA[Pallet may move only while the robot is out of the way]]></Comment>
+<Text><![CDATA[XIC(xAxisPermit)XIC(xRobotHome)OTE(xMovePermit);]]></Text>
+</Rung>
+<Rung Number="4" Type="N">
+<Comment><![CDATA[Robot may enter only while the pallet is at rest at the pick position]]></Comment>
+<Text><![CDATA[XIC(xSafetyOk)XIC(xAxisAtPick)OTE(xRobotPermit);]]></Text>
+</Rung>
+<Rung Number="5" Type="N">
+<Comment><![CDATA[Lamp asks for a reset only when a reset can work]]></Comment>
+<Text><![CDATA[XIC(xEStopOk)XIC(xGateClosed)XIO(xRelayOn)XIO(xBtnStuck)OTE(xResetLamp);]]></Text>
+</Rung>
+<Rung Number="6" Type="N">
+<Comment><![CDATA[Reset button stuck or taped down]]></Comment>
+<Text><![CDATA[XIC(xResetBtn)[TON(fbStuck,?,?),XIC(fbStuck.DN)OTE(xBtnStuck)];]]></Text>
+</Rung>
+<Rung Number="7" Type="N">
+<Comment><![CDATA[One-shot when a fault appears]]></Comment>
+<Text><![CDATA[XIC(xFault)XIO(xFaultOld)OTE(xFaultRise);]]></Text>
+</Rung>
+<Rung Number="8" Type="N">
+<Comment><![CDATA[Remember the fault for the next scan]]></Comment>
+<Text><![CDATA[XIC(xFault)OTE(xFaultOld);]]></Text>
+</Rung>
+<Rung Number="9" Type="N">
+<Comment><![CDATA[Horn seals in until acknowledged]]></Comment>
+<Text><![CDATA[[XIC(xFaultRise),XIC(xHorn)]XIO(xHornAck)OTE(xHorn);]]></Text>
+</Rung>
+<Rung Number="10" Type="N">
+<Comment><![CDATA[Red: fault or safety chain open]]></Comment>
+<Text><![CDATA[[XIC(xFault),XIO(xSafetyOk)]OTE(xRed);]]></Text>
+</Rung>
+<Rung Number="11" Type="N">
+<Comment><![CDATA[Amber: waiting for the operator]]></Comment>
+<Text><![CDATA[[XIC(xIdle),XIC(xResetLamp),XIC(xBtnStuck)]XIO(xExecute)OTE(xAmber);]]></Text>
+</Rung>
+<Rung Number="12" Type="N">
+<Comment><![CDATA[Green: running without a fault]]></Comment>
+<Text><![CDATA[XIC(xExecute)XIC(xSafetyOk)XIO(xFault)OTE(xGreen);]]></Text>
+</Rung>
+</RLLContent>
+</Routine>
+<Routine Name="EnableInFalse" Type="RLL">
+<RLLContent>
+<Rung Number="0" Type="N">
+<Comment><![CDATA[Not called: every permit and lamp goes off instead of keeping its last value]]></Comment>
+<Text><![CDATA[OTU(xSafetyOk)OTU(xAxisPermit)OTU(xMovePermit)OTU(xRobotPermit)OTU(xResetLamp)OTU(xBtnStuck)OTU(xHorn)OTU(xRed)OTU(xAmber)OTU(xGreen)OTU(xFaultOld)OTU(xFaultRise)RES(fbStuck);]]></Text>
+</Rung>
+</RLLContent>
+</Routine>
+</Routines>
+</AddOnInstructionDefinition>
+</AddOnInstructionDefinitions>
+</Controller>
+</RSLogix5000Content>

@@ -1,0 +1,175 @@
+{
+ "parts per level": 37,
+ "levels": [
+  {
+   "noise": 10,
+   "failed": [],
+   "good parts": 16,
+   "bad parts": 21,
+   "false accepts": 0,
+   "false rejects": 0,
+   "wrong codes": 0,
+   "position max mm": 0.0145,
+   "angle max deg": 0.0312,
+   "hole max mm": 0.0413,
+   "right reason rate": 1.0
+  },
+  {
+   "noise": 20,
+   "failed": [
+    "false rejects",
+    "position",
+    "angle",
+    "hole size",
+    "reason"
+   ],
+   "good parts": 16,
+   "bad parts": 21,
+   "false accepts": 0,
+   "false rejects": 16,
+   "wrong codes": 0,
+   "position max mm": 999.0,
+   "angle max deg": 999.0,
+   "hole max mm": 999.0,
+   "right reason rate": 0.0
+  },
+  {
+   "noise": 30,
+   "failed": [
+    "false rejects",
+    "position",
+    "angle",
+    "hole size",
+    "reason"
+   ],
+   "good parts": 16,
+   "bad parts": 21,
+   "false accepts": 0,
+   "false rejects": 16,
+   "wrong codes": 0,
+   "position max mm": 999.0,
+   "angle max deg": 999.0,
+   "hole max mm": 999.0,
+   "right reason rate": 0.0
+  },
+  {
+   "noise": 40,
+   "failed": [
+    "false rejects",
+    "position",
+    "angle",
+    "hole size",
+    "reason"
+   ],
+   "good parts": 16,
+   "bad parts": 21,
+   "false accepts": 0,
+   "false rejects": 16,
+   "wrong codes": 0,
+   "position max mm": 999.0,
+   "angle max deg": 999.0,
+   "hole max mm": 999.0,
+   "right reason rate": 0.0
+  },
+  {
+   "noise": 60,
+   "failed": [
+    "false rejects",
+    "position",
+    "angle",
+    "hole size",
+    "reason"
+   ],
+   "good parts": 16,
+   "bad parts": 21,
+   "false accepts": 0,
+   "false rejects": 16,
+   "wrong codes": 0,
+   "position max mm": 999.0,
+   "angle max deg": 999.0,
+   "hole max mm": 999.0,
+   "right reason rate": 0.0
+  },
+  {
+   "blur": 2,
+   "failed": [],
+   "good parts": 16,
+   "bad parts": 21,
+   "false accepts": 0,
+   "false rejects": 0,
+   "wrong codes": 0,
+   "position max mm": 0.0146,
+   "angle max deg": 0.031,
+   "hole max mm": 0.0563,
+   "right reason rate": 1.0
+  },
+  {
+   "blur": 2.5,
+   "failed": [
+    "false rejects",
+    "hole size",
+    "reason"
+   ],
+   "good parts": 16,
+   "bad parts": 21,
+   "false accepts": 0,
+   "false rejects": 16,
+   "wrong codes": 0,
+   "position max mm": 0.017,
+   "angle max deg": 0.0476,
+   "hole max mm": 999.0,
+   "right reason rate": 0.0952
+  },
+  {
+   "blur": 3,
+   "failed": [
+    "false rejects",
+    "hole size",
+    "reason"
+   ],
+   "good parts": 16,
+   "bad parts": 21,
+   "false accepts": 0,
+   "false rejects": 16,
+   "wrong codes": 0,
+   "position max mm": 0.0214,
+   "angle max deg": 0.0705,
+   "hole max mm": 999.0,
+   "right reason rate": 0.0952
+  },
+  {
+   "blur": 4,
+   "failed": [
+    "false rejects",
+    "hole size",
+    "reason"
+   ],
+   "good parts": 16,
+   "bad parts": 21,
+   "false accepts": 0,
+   "false rejects": 16,
+   "wrong codes": 0,
+   "position max mm": 0.0465,
+   "angle max deg": 0.0683,
+   "hole max mm": 999.0,
+   "right reason rate": 0.0952
+  },
+  {
+   "blur": 5,
+   "failed": [
+    "false rejects",
+    "hole size",
+    "reason"
+   ],
+   "good parts": 16,
+   "bad parts": 21,
+   "false accepts": 0,
+   "false rejects": 16,
+   "wrong codes": 0,
+   "position max mm": 0.1714,
+   "angle max deg": 0.2408,
+   "hole max mm": 999.0,
+   "right reason rate": 0.1429
+  }
+ ]
+}

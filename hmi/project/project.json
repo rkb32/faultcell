@@ -1,0 +1,7 @@
+{
+  "title": "faultcell",
+  "description": "Servo transfer cell with recovery instructions",
+  "parent": "",
+  "enabled": true,
+  "inheritable": false
+}

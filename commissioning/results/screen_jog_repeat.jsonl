@@ -1,0 +1,5 @@
+{"fault": "OVERTRAVEL", "steps": ["JOG_OFF_LIMIT", "HMI_CLEAR", "HMI_HOME", "HMI_ROBOT_HOME", "HMI_RESET", "HMI_START"], "seconds": 33.6, "result": "OK", "detail": ""}
+{"fault": "OVERTRAVEL", "steps": ["JOG_OFF_LIMIT", "HMI_CLEAR", "HMI_HOME", "HMI_ROBOT_HOME", "HMI_RESET", "HMI_START"], "seconds": 35.1, "result": "OK", "detail": ""}
+{"fault": "OVERTRAVEL", "steps": ["JOG_OFF_LIMIT", "HMI_CLEAR", "HMI_HOME", "HMI_ROBOT_HOME", "HMI_RESET", "HMI_START"], "seconds": 33.5, "result": "OK", "detail": ""}
+{"fault": "OVERTRAVEL", "steps": ["JOG_OFF_LIMIT", "HMI_CLEAR", "HMI_HOME", "HMI_ROBOT_HOME", "HMI_RESET", "HMI_START"], "seconds": 35.0, "result": "OK", "detail": ""}
+{"fault": "OVERTRAVEL", "steps": ["JOG_OFF_LIMIT", "HMI_CLEAR", "HMI_HOME", "HMI_ROBOT_HOME", "HMI_RESET", "HMI_START"], "seconds": 36.1, "result": "OK", "detail": ""}

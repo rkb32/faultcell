@@ -1,0 +1,63 @@
+# Operator panel, permits and stack light, in ladder. One rung = title line, then  logic -> coil
+# & series contact   | parallel branch   ! normally closed contact   name(seconds) on-delay block FB_Delay
+block FB_PanelLogic
+in xEStopOk      E-stop circuit healthy
+in xGateClosed   Guard gate closed
+in xRelayOn      Safety relay contacts closed
+in xBreakerOk    Drive breaker closed
+in xResetBtn     Safety relay reset button (extra contact to the PLC)
+in xFault        A fault is latched
+in xExecute      Machine is running
+in xIdle         Machine is ready to start
+in xHornAck      Operator acknowledged the horn
+in xRobotHome    Robot is outside the pallet area
+in xAxisAtPick   Pallet is at rest at the pick position
+out xSafetyOk    All safety conditions healthy
+out xAxisPermit  Servo drive may have power
+out xMovePermit  Pallet may move
+out xRobotPermit Robot may enter the pallet area
+out xResetLamp   Press the safety relay reset button
+out xBtnStuck    Reset button held longer than 3 s
+out xHorn        Horn
+out xRed         Stack light red
+out xAmber       Stack light amber
+out xGreen       Stack light green
+var xFaultOld    Fault in the previous scan
+var xFaultRise   One scan when a fault appears
+delay fbStuck    Stuck button timer
+
+rung Safety chain, monitoring only. The relay itself stops the machine
+xEStopOk & xGateClosed & xRelayOn -> xSafetyOk
+
+rung Servo drive power permit
+xRelayOn & xBreakerOk -> xAxisPermit
+
+rung Pallet may move only while the robot is out of the way
+xAxisPermit & xRobotHome -> xMovePermit
+
+rung Robot may enter only while the pallet is at rest at the pick position
+xSafetyOk & xAxisAtPick -> xRobotPermit
+
+rung Lamp asks for a reset only when a reset can work
+xEStopOk & xGateClosed & !xRelayOn & !xBtnStuck -> xResetLamp
+
+rung Reset button stuck or taped down
+xResetBtn & fbStuck(3.0) -> xBtnStuck
+
+rung One-shot when a fault appears
+xFault & !xFaultOld -> xFaultRise
+
+rung Remember the fault for the next scan
+xFault -> xFaultOld
+
+rung Horn seals in until acknowledged
+(xFaultRise | xHorn) & !xHornAck -> xHorn
+
+rung Red: fault or safety chain open
+xFault | !xSafetyOk -> xRed
+
+rung Amber: waiting for the operator
+(xIdle | xResetLamp | xBtnStuck) & !xExecute -> xAmber
+
+rung Green: running without a fault
+xExecute & xSafetyOk & !xFault -> xGreen
