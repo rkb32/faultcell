@@ -32,7 +32,7 @@ PLC_DEFECTS = {
         "    xRobotReset := FALSE; xRobotHomeReq := TRUE;\n    IF RobotSts.xFault", "UNSAFE", "ESTOP"),
     "axis leaves while the arm is still out": (
         "control.st", "    E_Seq.PLACE:\n        IF fbRobot.xDone THEN",
-        "    E_Seq.PLACE:\n        IF RobotSts.xRunning AND NOT RobotSts.xAtHome THEN xRobotClear := TRUE; eSeq := E_Seq.MOVE_B;"
+        "    E_Seq.PLACE:\n        IF RobotSts.xRunning AND NOT RobotSts.xAtHome THEN xRobotClear := TRUE; xMovePermit := TRUE; eSeq := E_Seq.MOVE_B;"
         "\n        ELSIF fbRobot.xDone THEN", "UNSAFE", "GATE"),
     "robot fault input not wired": (
         "control.st", ":= RobotSts.xFault AND NOT xRobotFaultOld AND Di.xRelayOn;", ":= FALSE;", "GAP", "ROBOT_FAULT"),

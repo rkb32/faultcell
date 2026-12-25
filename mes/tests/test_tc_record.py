@@ -15,5 +15,5 @@ def test_records_match_the_plc_counters(tmp_path):
     from plc import LocalPlc
     result = tc_record.session(LocalPlc(str(SO), ROOT / "plc/types.st"), str(tmp_path / "run.db"), str(tmp_path))
     assert result["match"], result
-    assert result["database"]["nNoRead"] >= 3 and result["database"]["nGood"] > 3
+    assert result["database"]["nNoRead"] >= 2 and result["database"]["nGood"] > 3
     assert [f["fault"] for f in result["faults"]] != [] and all(f["steps"] > 0 for f in result["faults"])

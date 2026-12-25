@@ -1,0 +1,1 @@
+{"fault": "HOME_FAILED", "steps": ["OPEN_GATE", "LOCK_GATE", "REPAIR_HOME_SWITCH", "UNLOCK_GATE", "CHECK_AREA_CLEAR", "CLOSE_GATE", "PRESS_RELAY_RESET", "JOG_OFF_LIMIT", "HMI_CLEAR", "HMI_HOME", "HMI_ROBOT_RESET", "HMI_ROBOT_HOME", "HMI_RESET", "HMI_START"], "jogs": [{"end": "home", "button": "Jog away from home", "mm": 26.0}], "seconds": 30.1, "result": "OK", "detail": ""}

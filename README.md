@@ -14,23 +14,28 @@ where TwinCAT NC generates every move.
 | Camera picture to PLC part record, including the pass limits and a stopped camera link | 13 parts recorded correctly; stopped link raises VISION_TIMEOUT | TwinCAT |
 | Each of the 12 faults recovered using only the Ignition screens: steps read from the Recovery page, screen buttons clicked in a browser, hands-on steps done on the simulated hardware | 12 of 12 after one screen bug was fixed (the jog button moved only briefly when held) | Ignition 8.3 + TwinCAT |
 | Part and fault records written from a live run, then compared with the PLC's counters | counts match, none missing; recovery time and every step stored for both faults | TwinCAT |
-| 12 faults detected, stopped and recovered by following `alarms.json` | 12 of 12, one run each | TwinCAT |
-| Ladder block against its text version | 188,800 steps, 0 differences | TwinCAT |
+| 12 faults detected, stopped and recovered by following `alarms.json`, ten times each | 120 of 120 | TwinCAT |
+| Factory acceptance test run by script (`commissioning/FAT.md`) | 27 rows passed, 0 failed, 9 need hardware or a person (or have a skipped test). The first run found a jam in the last 2 mm raising no alarm; fixed | TwinCAT |
+| Fanuc ARC Mate arm in RoboDK doing the robot side of the handshake; fault and lost link | parts made, both recovered; Fanuc `.LS` programs exported | RoboDK 6.2.6 + TwinCAT |
+| C++ program timing each fault over ADS | 12 of 12 logged as recovered | TwinCAT |
+| Stop button (moving and idle) and jog off a limit, on the screens | passed | Ignition 8.3 + TwinCAT |
+| Recovery time in the Ignition alarm journal against the C++ log | all 12 recorded; 10 within 1 s, the other 2 within 1.8 s | Ignition 8.3 + TwinCAT |
+| Both ladder blocks against their text versions | 194,200 and 200,200 steps, 0 differences | TwinCAT |
 | Ignition screens reading the running PLC over OPC UA | pallet position, part counts and a gate fault seen live | Ignition 8.3 |
 | Inspection camera (synthetic pictures) | 0 of 220 bad parts passed, 0 of 150 good rejected | PC only |
 
-Not done: every variant at all five moments on TwinCAT (done on the PC), recovery time in the Ignition alarm journal (the
-production database does store it), the
-Stop button and the far-end jog on screen, importing the Rockwell file in Studio 5000, a LabVIEW VI, and a blind test
-by a person. The screen run was made by a script, not a person. The load (lag, jam, slip) is our own model and does
-not feed back into NC. This is not a validated safety function.
+Not done: every variant at all five moments on TwinCAT (done on the PC), importing the Rockwell file in Studio 5000, a LabVIEW
+VI, and a blind test by a person. The screen runs were made by a script, not a person. The robot targets are placeholders,
+with no pallet, gripper or collision check, and no real Fanuc controller has run the programs. The load (lag, jam, slip) is
+our own model and does not feed back into NC. This is not a validated safety function.
 
 | Folder | Content |
 |---|---|
 | `plc/`, `drill/`, `alarms.json` | control code, the drill, the recovery steps |
 | `ladder/`, `rockwell/` | interlock logic as ladder, and an Allen-Bradley version |
 | `hmi/` | Ignition Perspective screens and tags, built from the PLC types |
-| `vision/`, `robot/` | simulated inspection camera and robot |
+| `vision/`, `robot/` | simulated inspection camera, robot bridge and RoboDK station |
+| `cpp/` | fault timing logger over ADS |
 | `electrical/` | schematics, panel layout, CAD, calculations, safety notes |
 | `mes/` | orders, part records, SQL reports |
 | `commissioning/` | plan, start-up, I/O checkout, acceptance test, logs |

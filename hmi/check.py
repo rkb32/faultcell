@@ -118,6 +118,13 @@ def check(d):
     if not any(a["priority"] == "Critical" for a in tags["Mon/xViolation"].get("alarms", [])):
         bad.append("unexpected motion has no critical alarm")
 
+    # recovery time: one low alarm per fault on the tag that holds the fault until the machine runs again
+    recovery = tags["Recovery/nFault"].get("alarms", [])
+    if (sorted(a["setpointA"] for a in recovery) != sorted(faults.values())
+            or any(a["priority"] != "Low" or a["mode"] != "Equality" or ":" in a["name"] for a in recovery)
+            or len({a["name"] for a in recovery}) != len(recovery)):
+        bad.append("Recovery/nFault needs one low-priority alarm per fault, with unique names without a colon")
+
     # 4. screens: tags exist, names are unique, nothing writes except the command functions
     for view_name, view in d["views"].items():
         names = [c["meta"]["name"] for c in components(view)]

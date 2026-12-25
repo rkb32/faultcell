@@ -48,7 +48,7 @@ def test_fat_has_no_result_without_evidence():
     ids = [r[0] for r in rows(text)]
     assert len(ids) == len(set(ids)) >= 36 and all(len(r) == 7 for r in rows(text))
     assert without_evidence(text) == []
-    assert {e for r in rows(text) for e in re.findall(r"E\d", r[5])} == {"E1", "E2", "E3"}
+    assert {e for r in rows(text) for e in re.findall(r"E\d", r[5])} == {"E4"}
 
 
 def test_planted_result_without_evidence_is_caught():

@@ -131,6 +131,8 @@ xMoving := ABS(rVel) > 0.01;
 xAway := rPath > 0.01;
 RobotSts.xRunning := nProg <> 0;
 RobotSts.xAtHome := NOT xAway;
+RobotSts.xMoving := xMoving;
+RobotSts.xAway := xAway;
 RobotSts.nProgramEcho := RobotCmd.nProgram;
 IF NOT RobotSts.xReady THEN RobotSts.nProgramEcho := 0; END_IF
 END_FUNCTION_BLOCK
@@ -215,6 +217,7 @@ VAR
     fbMon   : FB_MotionMonitor;
     xStartBtn, xHomeBtn : BOOL;
     fbRobotSim : FB_SimRobot;
+    fbRobotLink : FB_RobotLink;
     fbCamera   : FB_SimVision;
     fbPanel    : FB_PanelLogic;   (* made from ladder/panel.rungs; real ladder in TwinCAT *)
     xJogBtn    : BOOL;
@@ -233,6 +236,9 @@ Di.xLimitNegOk := fbAxis.rPhys > -30.0;
 Di.xHomeSwitch := fbAxis.rPhys <= 0.0 AND NOT Sim.xHomeSwitchBroken;
 Di.xResetBtn   := Sim.xRelayResetBtn;
 
+(* Before anything reads RobotSts: a silent external robot is faulted and not at home *)
+fbRobotLink(xExternal := Sim.xRobotExternal);
+
 (* Drive permit, stack light, horn and reset lamp. Uses the machine state of the previous scan *)
 fbPanel(xEStopOk := Di.xEStopOk, xGateClosed := Di.xGateClosed, xRelayOn := Di.xRelayOn, xBreakerOk := Di.xBreakerOk,
         xResetBtn := Di.xResetBtn, xFault := Hmi.nFirstOut <> 0, xExecute := Hmi.nState = E_State.EXECUTE,
@@ -247,12 +253,14 @@ Light.xResetLamp := fbPanel.xResetLamp;
 xStartBtn := Hmi.xCmdStart;
 xHomeBtn := Hmi.xCmdRobotHome;
 xJogBtn := Hmi.xJogPos OR Hmi.xJogNeg;
-fbCell();
+fbCell(xMovePermit := fbPanel.xMovePermit, xRobotPermit := fbPanel.xRobotPermit);
 fbAxis(xPower := fbPanel.xAxisPermit, xJam := Sim.xJam, xSlip := Sim.xSlip);
-fbRobotSim(xSafetyOk := Di.xRelayOn, xFaultCause := Sim.xRobotFault, xStall := Sim.xRobotStall,
-           xDropPart := Sim.xPartDrop);
+IF NOT Sim.xRobotExternal THEN
+    fbRobotSim(xSafetyOk := Di.xRelayOn, xFaultCause := Sim.xRobotFault, xStall := Sim.xRobotStall,
+               xDropPart := Sim.xPartDrop);
+END_IF
 IF NOT Sim.xVisionExternal THEN
     fbCamera(xDead := Sim.xVisionDead, xNoRead := Sim.xVisionNoRead, xReject := Sim.xVisionReject);
 END_IF
-fbMon(xStartBtn := xStartBtn, xHomeBtn := xHomeBtn, xJogBtn := xJogBtn, xRobotMoving := fbRobotSim.xMoving, xRobotAway := fbRobotSim.xAway);
+fbMon(xStartBtn := xStartBtn, xHomeBtn := xHomeBtn, xJogBtn := xJogBtn, xRobotMoving := RobotSts.xMoving, xRobotAway := RobotSts.xAway);
 END_PROGRAM

@@ -13,6 +13,7 @@ ROOT = HERE.parent
 NODE = "ns=4;s={path}"            # OPC UA node id pattern. UNVERIFIED: read the real one from the TwinCAT server first
 SERVER = "TwinCAT"                # name of the OPC UA connection in Ignition
 PROVIDER, FOLDER = "[default]", "faultcell"
+JOURNAL = "faultcell"             # name of the Internal alarm journal in the gateway, made by hand
 STRUCTS = ["Hmi", "Di", "AxisSts", "Mon", "RobotCmd", "RobotSts", "VisionCmd", "VisionSts", "Part"]   # Sim, AxisCmd: private
 TYPES = {"BOOL": "Boolean", "DINT": "Int4", "LREAL": "Float8"}
 TRACK = (-30.0, 1000.0)           # travel limits, mm
@@ -418,6 +419,10 @@ SIGNAL_GROUPS = {"AxisSts": "Servo axis", "Mon": "Unexpected-motion monitor", "R
 
 
 # ---- output: tags ---------------------------------------------------------------------------------------------------
+def recovery_alarm(fault_name):
+    return "Recovery " + fault_name.replace(":", " -")
+
+
 def make_tags(tags, faults, panel, enums):
     def opc(name, type_, path, note=None, write=False):
         tag = {"name": name, "tagType": "AtomicTag", "valueSource": "opc", "dataType": TYPES[type_],
@@ -444,6 +449,11 @@ def make_tags(tags, faults, panel, enums):
     find["Hmi/nFirstOut"]["alarms"] = [
         alarm(f["name"], int(k), *PRIORITY[int(k)], recoverySteps=",".join(f["steps"])) for k, f in faults.items()]
     find["Mon/xViolation"]["alarms"] = [alarm("Unexpected motion", 1, *VIOLATION)]
+    # These run from the fault until the machine runs again, so active-to-clear in the journal is the recovery time.
+    # No colon in the name: it separates the parts of a source path
+    find["Recovery/nFault"]["alarms"] = [
+        {"name": recovery_alarm(f["name"]), "enabled": True, "mode": "Equality", "setpointA": int(k), "priority": "Low",
+         "displayPath": f"faultcell/recovery/{f['name'].replace(':', ' -')}"} for k, f in faults.items()]
     # Clear also clears nFirstOut, but steps such as Home are still open then: keep the fault until the machine runs
     keep = "[~]" + FOLDER + "/Recovery/nFault"
     find["Hmi/nFirstOut"]["eventScripts"] = [{"eventid": "valueChanged", "script":
@@ -460,6 +470,27 @@ COMMANDS = {commands}
 JOG = {jog}
 STEP_TEXT = {steps}
 LAST_STEPS = {last}
+JOURNAL = {journal}
+
+
+def recovery_times(hours=8):
+	"""Recoveries in the alarm journal, oldest first: from the fault until the machine ran again.
+
+	seconds is None while the machine is not running again. A recovery that began before the window is left out.
+	Script console: for r in faultcell.recovery_times(): print(r)
+	"""
+	end = system.date.now()
+	events = system.alarm.queryJournal(startDate=system.date.addHours(end, -hours), endDate=end, journalName=JOURNAL,
+		source=["*" + ROOT.split("]")[1] + "Recovery/nFault*"], includeData=True)
+	found = dict()  # event id -> [alarm name, active ms, clear ms]: going active and clearing are separate rows
+	for event in events:
+		row = found.setdefault(str(event.getId()), [event.getName(), None, None])
+		for i, data in ((1, event.getActiveData()), (2, event.getClearedData())):
+			if data is not None and data.getTimestamp():
+				row[i] = data.getTimestamp()
+	return [dict(alarm=name, started=system.date.fromMillis(began),
+			seconds=None if ended is None else round((ended - began) / 1000.0, 1))
+		for name, began, ended in sorted(found.values(), key=lambda r: r[1] or 0) if began is not None]
 
 
 def steps(fault):
@@ -556,7 +587,8 @@ def make_project(folder, screens, tags):
     literal = lambda value: json.dumps(value, indent=1).replace("\n", "\n\t") if isinstance(value, dict) else json.dumps(value)
     resource(folder / "ignition" / "script-python" / "faultcell", "code.py", LIBRARY.format(
         root=json.dumps(f"{PROVIDER}{FOLDER}/"), commands=literal([c for c in COMMANDS if c in tags["Hmi"]]),
-        jog=literal(list(JOG)), steps=literal({c: [s[0], s[1]] for c, s in STEPS.items()}), last=literal(LAST_STEPS)),
+        jog=literal(list(JOG)), steps=literal({c: [s[0], s[1]] for c, s in STEPS.items()}), last=literal(LAST_STEPS),
+        journal=json.dumps(JOURNAL)),
         scope="A", hintScope=2)
 
 

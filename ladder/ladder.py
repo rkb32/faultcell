@@ -1,6 +1,7 @@
 """Turns a .rungs file into a ladder block (PLCopen XML, for TwinCAT) and the same logic as structured text.
 
 python ladder/ladder.py xml > panel.xml     ladder block FB_PanelLogic
+python ladder/ladder.py xml ladder/interlock.rungs > locks.xml     ladder block FB_Interlocks
 python ladder/ladder.py st  > panel.st      same block in structured text (PC build)
 python ladder/ladder.py twin > twin.st      FB_PanelLogicST plus FB_LadderTest, which compares both on the PLC
 """
@@ -10,6 +11,8 @@ from pathlib import Path
 from xml.sax.saxutils import escape
 
 SOURCE = Path(__file__).with_name("panel.rungs")
+LOCKS = Path(__file__).with_name("interlock.rungs")
+TESTS = {"FB_PanelLogic": "FB_LadderTest", "FB_Interlocks": "FB_InterlockTest"}   # the block that compares on the PLC
 
 
 def parse(text):
@@ -187,7 +190,7 @@ def to_twin(block, names, rungs):
     return to_st(block + "ST", names, rungs) + f"""
 (* Feeds the ladder block and its text twin the same inputs, {2 ** len(ins)} combinations first, then random ones,
    and counts any difference. xPlant spoils one text output, to prove a difference is seen. *)
-FUNCTION_BLOCK FB_LadderTest
+FUNCTION_BLOCK {TESTS[block]}
 VAR_INPUT xRun, xPlant : BOOL; END_VAR
 VAR_OUTPUT nSteps, nBad : DINT; END_VAR
 VAR
@@ -225,4 +228,5 @@ END_FUNCTION_BLOCK
 
 if __name__ == "__main__":
     sys.stdout.reconfigure(encoding="utf-8", newline="\n")
-    print({"xml": to_xml, "st": to_st, "twin": to_twin}[sys.argv[1]](*parse(SOURCE.read_text(encoding="utf-8"))), end="")
+    source = Path(sys.argv[2]) if len(sys.argv) > 2 else SOURCE
+    print({"xml": to_xml, "st": to_st, "twin": to_twin}[sys.argv[1]](*parse(source.read_text(encoding="utf-8"))), end="")

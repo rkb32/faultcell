@@ -4,7 +4,7 @@
   "props": {
     "defaultSize": {
       "width": 1200,
-      "height": 726
+      "height": 734
     }
   },
   "root": {
@@ -1409,7 +1409,7 @@
           "x": 24,
           "y": 432,
           "width": 560,
-          "height": 134
+          "height": 158
         }
       },
       {
@@ -1653,7 +1653,7 @@
       {
         "type": "ia.display.label",
         "meta": {
-          "name": "RobotStsnProgramEcho"
+          "name": "RobotStsxMoving"
         },
         "props": {
           "text": "",
@@ -1677,7 +1677,106 @@
             "binding": {
               "type": "expr",
               "config": {
+                "expression": "\"Moving: \" + if({[default]faultcell/RobotSts/xMoving}, \"on\", \"off\")"
+              }
+            }
+          }
+        }
+      },
+      {
+        "type": "ia.display.label",
+        "meta": {
+          "name": "RobotStsxAway"
+        },
+        "props": {
+          "text": "",
+          "alignVertical": "center",
+          "style": {
+            "fontSize": 14,
+            "color": "#2E2E2E",
+            "textAlign": "left",
+            "padding": "0 8px",
+            "overflow": "hidden"
+          }
+        },
+        "position": {
+          "x": 308,
+          "y": 536,
+          "width": 272,
+          "height": 24
+        },
+        "propConfig": {
+          "props.text": {
+            "binding": {
+              "type": "expr",
+              "config": {
+                "expression": "\"Away: \" + if({[default]faultcell/RobotSts/xAway}, \"on\", \"off\")"
+              }
+            }
+          }
+        }
+      },
+      {
+        "type": "ia.display.label",
+        "meta": {
+          "name": "RobotStsnProgramEcho"
+        },
+        "props": {
+          "text": "",
+          "alignVertical": "center",
+          "style": {
+            "fontSize": 14,
+            "color": "#2E2E2E",
+            "textAlign": "left",
+            "padding": "0 8px",
+            "overflow": "hidden"
+          }
+        },
+        "position": {
+          "x": 32,
+          "y": 560,
+          "width": 272,
+          "height": 24
+        },
+        "propConfig": {
+          "props.text": {
+            "binding": {
+              "type": "expr",
+              "config": {
                 "expression": "\"ProgramEcho: \" + \"\" + {[default]faultcell/RobotSts/nProgramEcho}"
+              }
+            }
+          }
+        }
+      },
+      {
+        "type": "ia.display.label",
+        "meta": {
+          "name": "RobotStsnBeat"
+        },
+        "props": {
+          "text": "",
+          "alignVertical": "center",
+          "style": {
+            "fontSize": 14,
+            "color": "#2E2E2E",
+            "textAlign": "left",
+            "padding": "0 8px",
+            "overflow": "hidden"
+          }
+        },
+        "position": {
+          "x": 308,
+          "y": 560,
+          "width": 272,
+          "height": 24
+        },
+        "propConfig": {
+          "props.text": {
+            "binding": {
+              "type": "expr",
+              "config": {
+                "expression": "\"Beat: \" + \"\" + {[default]faultcell/RobotSts/nBeat}"
               }
             }
           }
@@ -2230,7 +2329,7 @@
         },
         "position": {
           "x": 24,
-          "y": 578,
+          "y": 602,
           "width": 560,
           "height": 110
         }
@@ -2254,7 +2353,7 @@
         },
         "position": {
           "x": 32,
-          "y": 584,
+          "y": 608,
           "width": 544,
           "height": 26
         }
@@ -2277,7 +2376,7 @@
         },
         "position": {
           "x": 32,
-          "y": 610,
+          "y": 634,
           "width": 272,
           "height": 24
         },
@@ -2310,7 +2409,7 @@
         },
         "position": {
           "x": 308,
-          "y": 610,
+          "y": 634,
           "width": 272,
           "height": 24
         },
@@ -2343,7 +2442,7 @@
         },
         "position": {
           "x": 32,
-          "y": 634,
+          "y": 658,
           "width": 272,
           "height": 24
         },
@@ -2376,7 +2475,7 @@
         },
         "position": {
           "x": 308,
-          "y": 634,
+          "y": 658,
           "width": 272,
           "height": 24
         },
@@ -2409,7 +2508,7 @@
         },
         "position": {
           "x": 32,
-          "y": 658,
+          "y": 682,
           "width": 272,
           "height": 24
         },

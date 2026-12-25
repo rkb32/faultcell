@@ -24,7 +24,7 @@ Hours are estimates for one engineer, not measured.
 | 4 | TwinCAT runtime on a cloud PC | 2 | 12 | Done |
 | 5 | NC axis in TwinCAT | 4 | 16 | Done |
 | 6 | Ladder block, compared with its text version on the PLC | 5 | 12 | Done, 0 differences |
-| 7 | OPC UA and Ignition: tags, alarms, recovery screen | 5 | 40 | Screens done; Stop button, far-end jog and alarm journal time open |
+| 7 | OPC UA and Ignition: tags, alarms, recovery screen | 5 | 40 | Done, run by script |
 | 8 | Robot handshake, faults, recovery | 3 | 32 | PLC handshake done; no robot program or cell simulation |
 | 9 | Camera station | 3 | 32 | Done with synthetic pictures |
 | 10 | Panel drawings, calculations, safety package | 1 | 60 | In work |

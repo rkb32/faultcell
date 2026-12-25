@@ -14,6 +14,9 @@
 | 2026-12-24 | Camera picture to PLC part record | 13 parts, stopped link raises an alarm |
 | 2026-12-24 | All 12 faults recovered through the Ignition screens by a script; held jog button fixed | 12 of 12 after the fix |
 | 2026-12-25 | Production and fault records written from a live TwinCAT run | Counts match the PLC |
+| 2026-12-25 | Second ladder block (jog interlocks); move and robot permits now used by the control code | Both blocks on TwinCAT, 0 differences |
+| 2026-12-25 | Robot bridge and RoboDK station with a Fanuc arm; C++ fault logger; alarm journal | Each run against TwinCAT |
+| 2026-12-25 | A move that stops short now raises the following-error alarm (found by FAT row C4) | 10 new PC tests, FAT run again: 27 passed, 0 failed |
 
 ## Open points
 | No | Point | Needed from | By |
@@ -22,12 +25,8 @@
 | 8 | Ladder file not imported into Studio 5000 | A licence |  |
 | 10 | Safety design not validated | Qualified person |  |
 | 11 | No LabVIEW program built | LabVIEW installation |  |
-| 12 | Stop button and far-end jog not tested on screen |  |  |
-| 13 | Recovery time not in the Ignition alarm journal |  |  |
-| 14 | Ladder move and robot permits are computed but not used by the control code |  |  |
-| 15 | No robot program or robot cell simulation |  |  |
-| 16 | No C++ client |  |  |
-| 17 | FAT not run on the current software |  |  |
+| 17 | FAT rows that need hardware or a person are blank, and there is no witness | A person, hardware |  |
+| 18 | Robot targets are placeholders: no pallet, gripper, reach or collision check | RoboDK station work |  |
 
 ## Handover
 | Item | Where | Handed over |

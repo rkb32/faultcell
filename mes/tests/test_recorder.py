@@ -9,7 +9,7 @@ import pytest
 import db
 import recorder as rec_mod
 from recorder import Recorder
-from simshift import setup
+from simshift import setup as new_db
 
 CHILD = pathlib.Path(__file__).with_name("crash_child.py")
 W0 = 1_000_000_000
@@ -19,7 +19,7 @@ class Rig:
     """A fake PLC with its own clock and a recorder that can be stopped and started."""
     def __init__(self, tmp, cls=Recorder, schema=db.SCHEMA, **kw):
         self.path, self.cls, self.kw = tmp / "mes.db", cls, kw
-        self.c = setup(self.path, schema)
+        self.c = new_db(self.path, schema)
         self.mono, self.wall_shift, self.fail, self.torn = 0.0, 0.0, False, None
         self.tags = {"Hmi.nState": 6, "Hmi.nFirstOut": 0, "Hmi.nMoves": 0, "Part.nSerial": 0, "Part.nCode": 101,
                      "Part.nResult": 1, "Part.rCycle": 12.0, "Part.xNew": False}
@@ -141,7 +141,7 @@ def test_fault_open_across_restart(tmp_path):
 
 
 def check_crash(tmp, mode="normal"):
-    setup(tmp / "mes.db").close()
+    new_db(tmp / "mes.db").close()
     p = subprocess.run([sys.executable, str(CHILD), str(tmp / "mes.db"), mode], capture_output=True, text=True, timeout=30)
     assert p.returncode == 9, p.stderr
     c = db.connect(tmp / "mes.db")

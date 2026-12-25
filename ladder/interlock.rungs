@@ -1,0 +1,37 @@
+# Jog interlocks, in ladder. Called inside FB_Cell, after homing, so the machine state is that of this scan.
+# & series contact   | parallel branch   ! normally closed contact
+block FB_Interlocks
+in xRelayOn      Safety relay contacts closed
+in xHoming       Homing is running
+in xAborted      Machine state is ABORTED
+in xStopped      Machine state is STOPPED
+in xRobotClear   Robot is at home, not running and not being started
+in xRobotHoming  Robot home program has been asked for
+in xJogPosBtn    Jog positive button held
+in xJogNegBtn    Jog negative button held
+in xLimitPosOk   Positive limit switch not operated
+in xLimitNegOk   Negative limit switch not operated
+out xOneButton    Exactly one jog button is held
+out xJogAsked     Jog is asked for in a state that allows it
+out xRobotOut     Robot is out of the way and will stay there
+out xNeedRobot    Jog refused because the robot is not home
+out xIntoLimit    Jog refused because it would go further into a limit
+out xJog          Jog the axis
+
+rung Two buttons at once ask for nothing
+xJogPosBtn & !xJogNegBtn | !xJogPosBtn & xJogNegBtn -> xOneButton
+
+rung Jog only with safety healthy, stopped or aborted, and not while homing
+xOneButton & xRelayOn & !xHoming & (xAborted | xStopped) -> xJogAsked
+
+rung The axis may only move while the robot is out of the way
+xRobotClear & !xRobotHoming -> xRobotOut
+
+rung Say that the robot is the reason
+xJogAsked & !xRobotOut -> xNeedRobot
+
+rung Never further into a limit switch
+xJogAsked & xRobotOut & (xJogPosBtn & !xLimitPosOk | xJogNegBtn & !xLimitNegOk) -> xIntoLimit
+
+rung Jog
+xJogAsked & xRobotOut & !xIntoLimit -> xJog

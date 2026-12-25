@@ -143,12 +143,36 @@ xTrigger := nStep = 2;
 xBusy := nStep > 0;
 END_FUNCTION_BLOCK
 
+(* An external robot writes RobotSts with a counter. If the counter stops, its status is old: say faulted and
+   not at home. xAway keeps its last value, so the monitor does not invent an arm in the pallet area *)
+FUNCTION_BLOCK FB_RobotLink
+VAR_INPUT  xExternal : BOOL; END_VAR
+VAR_OUTPUT xLost : BOOL; END_VAR
+VAR nBeatOld : DINT; fbSilent : FB_Delay; END_VAR
+fbSilent(xIn := xExternal AND RobotSts.nBeat = nBeatOld, rTime := cRobotBeat);
+nBeatOld := RobotSts.nBeat;
+xLost := fbSilent.xQ;
+IF xLost THEN
+    RobotSts.xReady := FALSE;
+    RobotSts.xFault := TRUE;
+    RobotSts.xAtHome := FALSE;
+    RobotSts.xMoving := FALSE;
+    RobotSts.nProgramEcho := 0;
+END_IF
+END_FUNCTION_BLOCK
+
 FUNCTION_BLOCK FB_Cell
+VAR_INPUT
+    xMovePermit  : BOOL;   (* from the ladder: drive power and robot at home *)
+    xRobotPermit : BOOL;   (* from the ladder: safety healthy and pallet at the pick position *)
+END_VAR
 VAR
+    fbLocks    : FB_Interlocks;   (* made from ladder/interlock.rungs; real ladder in TwinCAT *)
     eState     : E_State := E_State.ABORTED;
     fbFaults   : FB_FirstOut;
     fbHoming   : FB_Homing;
     fbDwell    : FB_Delay;
+    fbStuckMove : FB_Delay;
     aCond      : ARRAY[1..cFaults] OF BOOL;
     xHomed, xHomeReq, xClearReq, xStandstill, xJog, xAnyCmd : BOOL;
     xJogArmed  : BOOL;
@@ -176,7 +200,8 @@ xClearReq := FALSE;
 aCond[E_Fault.ESTOP]       := NOT Di.xEStopOk;
 aCond[E_Fault.GATE]        := NOT Di.xGateClosed;
 aCond[E_Fault.BREAKER]     := NOT Di.xBreakerOk;
-aCond[E_Fault.FOLLOWING]   := AxisSts.xEnabled AND ABS(AxisSts.rFollowErr) > cFollowMax;
+(* A jam in the last millimetres leaves a lag too small to see, so a move that stops short is a jam too *)
+aCond[E_Fault.FOLLOWING]   := (AxisSts.xEnabled AND ABS(AxisSts.rFollowErr) > cFollowMax) OR fbStuckMove.xQ;
 aCond[E_Fault.OVERTRAVEL]  := (NOT Di.xLimitPosOk OR NOT Di.xLimitNegOk) AND NOT fbHoming.xBusy
                               AND NOT fbHoming.xFailed;
 aCond[E_Fault.HOME_FAILED] := fbHoming.xFailed;
@@ -315,17 +340,13 @@ ELSIF NOT Hmi.xJogPos AND NOT Hmi.xJogNeg THEN
 END_IF
 IF NOT xJogArmed THEN Hmi.xJogPos := FALSE; Hmi.xJogNeg := FALSE; END_IF
 
-xJog := FALSE;
-IF Hmi.xJogPos <> Hmi.xJogNeg AND Di.xRelayOn AND NOT fbHoming.xBusy
-   AND (eState = E_State.ABORTED OR eState = E_State.STOPPED) THEN
-    IF NOT xRobotClear OR xRobotHomeReq THEN
-        Hmi.nBlock := E_Block.ROBOT_NOT_HOME;
-    ELSIF (Hmi.xJogPos AND NOT Di.xLimitPosOk) OR (Hmi.xJogNeg AND NOT Di.xLimitNegOk) THEN
-        Hmi.nBlock := E_Block.JOG_INTO_LIMIT;
-    ELSE
-        xJog := TRUE;
-    END_IF
-END_IF
+fbLocks(xRelayOn := Di.xRelayOn, xHoming := fbHoming.xBusy, xAborted := eState = E_State.ABORTED,
+        xStopped := eState = E_State.STOPPED, xRobotClear := xRobotClear, xRobotHoming := xRobotHomeReq,
+        xJogPosBtn := Hmi.xJogPos, xJogNegBtn := Hmi.xJogNeg, xLimitPosOk := Di.xLimitPosOk,
+        xLimitNegOk := Di.xLimitNegOk);
+IF fbLocks.xNeedRobot THEN Hmi.nBlock := E_Block.ROBOT_NOT_HOME; END_IF
+IF fbLocks.xIntoLimit THEN Hmi.nBlock := E_Block.JOG_INTO_LIMIT; END_IF
+xJog := fbLocks.xJog;
 
 (* --- Robot fault reset: a fixed pulse, then say so if the cause is still there --- *)
 fbRobotRst(xIn := xRobotReset, rTime := cRobotReset);
@@ -345,7 +366,7 @@ ELSIF eState = E_State.EXECUTE AND eSeq = E_Seq.PLACE THEN
     IF nResult = E_PartResult.GOOD THEN nRobotProg := E_RobotProg.PLACE_GOOD; END_IF
 END_IF
 fbRobot(xExecute := nRobotProg <> E_RobotProg.NONE, nProgram := nRobotProg,
-        xPermit := xStandstill AND (xAxisParked OR nRobotProg <> E_RobotProg.PICK),   (* only PICK needs the pallet *)
+        xPermit := xStandstill AND ((xAxisParked AND xRobotPermit) OR nRobotProg <> E_RobotProg.PICK),   (* only PICK needs the pallet *)
         xAbort := xAborted, rTimeout := cRobotTimeout, Sts := RobotSts);
 fbVision(xExecute := eState = E_State.EXECUTE AND eSeq = E_Seq.INSPECT, xAbort := xAborted,
          rTimeout := cVisionTimeout, Sts := VisionSts);
@@ -435,7 +456,7 @@ CASE eState OF
         IF AxisSts.xEnabled THEN eState := E_State.IDLE; END_IF
 
     E_State.EXECUTE:
-        IF (eSeq = E_Seq.MOVE_A OR eSeq = E_Seq.MOVE_B) AND xRobotClear THEN
+        IF (eSeq = E_Seq.MOVE_A OR eSeq = E_Seq.MOVE_B) AND xRobotClear AND xMovePermit THEN
             AxisCmd.nMode := E_AxisMode.MOVE_ABS;
             AxisCmd.rVel := cVelAuto;
             AxisCmd.rTarget := SEL(eSeq = E_Seq.MOVE_B, cPosA, cPosB);
@@ -445,6 +466,9 @@ CASE eState OF
     E_State.STOPPING:
         IF xStandstill AND NOT fbRobot.xBusy AND NOT fbVision.xBusy THEN eState := E_State.STOPPED; END_IF
 END_CASE
+
+fbStuckMove(xIn := eState = E_State.EXECUTE AND AxisCmd.nMode = E_AxisMode.MOVE_ABS AND xStandstill
+            AND NOT xStepDone, rTime := cStuckTime);
 
 IF xJog THEN
     AxisCmd.nMode := E_AxisMode.VELOCITY;

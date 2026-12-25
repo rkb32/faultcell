@@ -109,6 +109,7 @@ TYPE ST_Sim : STRUCT
     xGateLocked      : BOOL;   (* personal lock on the open gate, it cannot be closed *)
     xVisionExternal  : BOOL;   (* a real camera program writes VisionSts, the simulated one is off *)
     xExposed         : BOOL;   (* latched: power on with a person inside, or reaching in without the lock *)
+    xRobotExternal   : BOOL;   (* a robot program outside the PLC writes RobotSts, the simulated one is off *)
 END_STRUCT END_TYPE
 
 (* Independent motion monitor, latched in the PLC so a short movement cannot be missed *)
@@ -144,7 +145,10 @@ TYPE ST_RobotSts : STRUCT
     xAtHome      : BOOL;   (* ATPERCH *)
     xDone        : BOOL;   (* set by the robot program, not a UOP signal *)
     xGripOk      : BOOL;   (* gripper sensor: part held *)
+    xMoving      : BOOL;   (* the arm is moving, read by the motion monitor *)
+    xAway        : BOOL;   (* the arm is away from home, read by the motion monitor *)
     nProgramEcho : DINT;   (* selected program number sent back *)
+    nBeat        : DINT;   (* an external robot adds 1 with every status it writes *)
 END_STRUCT END_TYPE
 
 TYPE ST_VisionCmd : STRUCT
@@ -200,6 +204,7 @@ VAR_GLOBAL CONSTANT
     cVelHome     : LREAL := 100.0;
     cVelJog      : LREAL := 50.0;
     cFollowMax   : LREAL := 10.0;   (* mm *)
+    cStuckTime   : LREAL := 2.0;    (* s standing still short of the target while a move is commanded *)
     cStandstill  : LREAL := 0.5;    (* mm/s *)
     cHomeTimeout : LREAL := 20.0;   (* s *)
     cStopGrace   : LREAL := 0.3;    (* s allowed to come to rest *)
@@ -208,6 +213,7 @@ VAR_GLOBAL CONSTANT
     cParkWindow    : LREAL := 1.0;  (* mm, pallet counts as parked at A *)
     cRobotTimeout  : LREAL := 5.0;  (* s, whole robot job *)
     cRobotReset    : LREAL := 0.2;  (* s, length of the fault reset signal *)
+    cRobotBeat     : LREAL := 0.5;  (* s without a new status from an external robot before it counts as lost *)
     cVisionTimeout : LREAL := 2.0;  (* s *)
     cVisionMaxOff  : LREAL := 5.0;  (* mm, largest pick offset the robot may use *)
     cVisionMaxAng  : LREAL := 10.0; (* deg *)

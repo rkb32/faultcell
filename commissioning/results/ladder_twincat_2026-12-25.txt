@@ -1,0 +1,22 @@
+fbLadTest: steps compared: 194200, differences: 0
+  xSafetyOk on in 24486 steps
+  xAxisPermit on in 48829 steps
+  xMovePermit on in 24654 steps
+  xRobotPermit on in 11989 steps
+  xResetLamp on in 14213 steps
+  xBtnStuck on in 82548 steps
+  xHorn on in 43582 steps
+  xRed on in 181549 steps
+  xAmber on in 72160 steps
+  xGreen on in 6462 steps
+planted difference seen: True (6400 steps)
+fbLockTest: steps compared: 200200, differences: 0
+  xOneButton on in 100710 steps
+  xJogAsked on in 18842 steps
+  xRobotOut on in 76283 steps
+  xNeedRobot on in 11769 steps
+  xIntoLimit on in 3617 steps
+  xJog on in 3456 steps
+planted difference seen: True (6200 steps)
+PASS
+

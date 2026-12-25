@@ -29,6 +29,16 @@
 - **Read only.** Every tag is read only except the command and jog bits. That is enforced in Ignition, not in the PLC: over
   OPC UA the whole `Hmi` struct is writable.
 
+## Recovery time
+`Hmi/nFirstOut` alarms end at Clear, before homing and restart. So `Recovery/nFault` has its own low alarm per fault,
+which stays active until the machine runs again. Active-to-clear in the alarm journal is the recovery time.
+1. Gateway: Services > Alarming > Journals > Create Alarm Journal, type **Internal**, name `faultcell`, minimum priority
+   Low. Turn data pruning on so it cannot fill the disk. Only events after this are stored.
+2. Designer script console: `for r in faultcell.recovery_times(): print(r)` (last 8 hours; `recovery_times(24)` for more).
+
+The same fault again before the machine ran is one recovery. Run against the journal on 2026-12-25: all 12 faults recorded. Compared with the C++ log, 10 agree within 1 s; OVERTRAVEL
+differs by 1.8 s and VISION_TIMEOUT by 1.1 s (likely the tag rate, not checked).
+
 ## Alarm priorities
 <!-- priorities -->
 | ID | Alarm | Priority | Why |

@@ -1,7 +1,7 @@
 """Split plc/*.st into TwinCAT objects (declaration + implementation). The .st files stay the only source.
-The TwinCAT build uses the NC axis (plc/nc) where the PC build uses FB_SimAxis, and real ladder for FB_PanelLogic
-(ladder/ladder.py xml, imported by create.ps1) where the PC build uses its structured text version. FB_LadderTest
-compares the two on the PLC.
+The TwinCAT build uses the NC axis (plc/nc) where the PC build uses FB_SimAxis, and real ladder for FB_PanelLogic and
+FB_Interlocks (ladder/ladder.py xml, imported by create.ps1) where the PC build uses structured text. FB_LadderTest
+and FB_InterlockTest compare the two on the PLC.
 
 Usage: python twincat/convert.py > objects.json
 """
@@ -71,18 +71,20 @@ def convert(text):
 def main():
     found = [o for f in ("types.st", "control.st", "sim.st", "nc/nc_axis.st")
              for o in convert((PLC / f).read_text(encoding="utf-8"))]
-    twin = subprocess.run([sys.executable, str(PLC.parent / "ladder" / "ladder.py"), "twin"], check=True,
-                          capture_output=True, text=True, encoding="utf-8").stdout
-    found += convert(twin)
+    ladder = PLC.parent / "ladder"
+    for source in ("panel.rungs", "interlock.rungs"):
+        twin = subprocess.run([sys.executable, str(ladder / "ladder.py"), "twin", str(ladder / source)], check=True,
+                              capture_output=True, text=True, encoding="utf-8").stdout
+        found += convert(twin)
     main_pou = next(o for o in found if o["name"] == "MAIN")
     if main_pou["decl"].count("FB_SimAxis") != 1:
         raise SystemExit("MAIN no longer declares exactly one FB_SimAxis")
     main_pou["decl"] = main_pou["decl"].replace("FB_SimAxis", "FB_NcAxis")
-    decl, n = re.subn(r"^(\s*)(fbPanel\s*:)", "\\1fbLadTest  : FB_LadderTest;\n"
+    decl, n = re.subn(r"^(\s*)(fbPanel\s*:)", "\\1fbLadTest  : FB_LadderTest;\n\\1fbLockTest : FB_InterlockTest;\n"
                       "\\1{attribute 'OPC.UA.DA' := '1'}\n\\1{attribute 'OPC.UA.DA.Access' := '1'}\n\\1\\2", main_pou["decl"], flags=re.M)
     if n != 1:
         raise SystemExit("MAIN no longer declares exactly one fbPanel")
-    main_pou["decl"], main_pou["impl"] = decl, main_pou["impl"] + "\nfbLadTest();"
+    main_pou["decl"], main_pou["impl"] = decl, main_pou["impl"] + "\nfbLadTest();\nfbLockTest();"
     found = [o for o in found if o["name"] != "FB_SimAxis"]
     order = [ENUM, STRUCT, GVL, FB, PROGRAM]
     json.dump(sorted(found, key=lambda o: order.index(o["kind"])), sys.stdout, indent=1)

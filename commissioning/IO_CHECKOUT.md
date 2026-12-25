@@ -46,29 +46,32 @@ Motion power off, robot in teach mode, camera offline. Terminal numbers come fro
 | 22 | `RobotSts.xAtHome` ATPERCH | Robot, PLC | Set, then clear | Follows both ways, nothing else changes |  |  |  |
 | 23 | `RobotSts.xDone` set by the robot program, not a UOP signal | Robot, PLC | Set, then clear | Follows both ways, nothing else changes |  |  |  |
 | 24 | `RobotSts.xGripOk` gripper sensor: part held | Robot, PLC | Set, then clear | Follows both ways, nothing else changes |  |  |  |
-| 25 | `RobotSts.nProgramEcho` selected program number sent back | Robot, PLC | Send 1, 4, 0 | Same number arrives |  |  |  |
+| 25 | `RobotSts.xMoving` the arm is moving, read by the motion monitor | Robot, PLC | Set, then clear | Follows both ways, nothing else changes |  |  |  |
+| 26 | `RobotSts.xAway` the arm is away from home, read by the motion monitor | Robot, PLC | Set, then clear | Follows both ways, nothing else changes |  |  |  |
+| 27 | `RobotSts.nProgramEcho` selected program number sent back | Robot, PLC | Send 1, 4, 0 | Same number arrives |  |  |  |
+| 28 | `RobotSts.nBeat` an external robot adds 1 with every status it writes | Robot, PLC | Send 1, 4, 0 | Same number arrives |  |  |  |
 
 ## PLC to Camera
 
 | No | Signal | From, to | Do | Expect | Terminal | Result | By, date |
 |---|---|---|---|---|---|---|---|
-| 26 | `VisionCmd.xTrigger` | PLC, Camera | Set, then clear | Follows both ways, nothing else changes |  |  |  |
-| 27 | `VisionCmd.nJob` | PLC, Camera | Send 1, 4, 0 | Same number arrives |  |  |  |
-| 28 | `VisionCmd.nRequest` goes up by one for every picture asked for | PLC, Camera | Send 1, 4, 0 | Same number arrives |  |  |  |
+| 29 | `VisionCmd.xTrigger` | PLC, Camera | Set, then clear | Follows both ways, nothing else changes |  |  |  |
+| 30 | `VisionCmd.nJob` | PLC, Camera | Send 1, 4, 0 | Same number arrives |  |  |  |
+| 31 | `VisionCmd.nRequest` goes up by one for every picture asked for | PLC, Camera | Send 1, 4, 0 | Same number arrives |  |  |  |
 
 ## Camera to PLC
 
 | No | Signal | From, to | Do | Expect | Terminal | Result | By, date |
 |---|---|---|---|---|---|---|---|
-| 29 | `VisionSts.xReady` | Camera, PLC | Set, then clear | Follows both ways, nothing else changes |  |  |  |
-| 30 | `VisionSts.xBusy` | Camera, PLC | Set, then clear | Follows both ways, nothing else changes |  |  |  |
-| 31 | `VisionSts.xDone` | Camera, PLC | Set, then clear | Follows both ways, nothing else changes |  |  |  |
-| 32 | `VisionSts.xPass` | Camera, PLC | Set, then clear | Follows both ways, nothing else changes |  |  |  |
-| 33 | `VisionSts.nCode` 0 = no read | Camera, PLC | Send 1, 4, 0 | Same number arrives |  |  |  |
-| 34 | `VisionSts.rX` mm | Camera, PLC | Send -12.5, then 0 | Same value and unit |  |  |  |
-| 35 | `VisionSts.rY` | Camera, PLC | Send -12.5, then 0 | Same value and unit |  |  |  |
-| 36 | `VisionSts.rAngle` deg | Camera, PLC | Send -12.5, then 0 | Same value and unit |  |  |  |
-| 37 | `VisionSts.nError` | Camera, PLC | Send 1, 4, 0 | Same number arrives |  |  |  |
-| 38 | `VisionSts.nRequest` the request this result answers | Camera, PLC | Send 1, 4, 0 | Same number arrives |  |  |  |
+| 32 | `VisionSts.xReady` | Camera, PLC | Set, then clear | Follows both ways, nothing else changes |  |  |  |
+| 33 | `VisionSts.xBusy` | Camera, PLC | Set, then clear | Follows both ways, nothing else changes |  |  |  |
+| 34 | `VisionSts.xDone` | Camera, PLC | Set, then clear | Follows both ways, nothing else changes |  |  |  |
+| 35 | `VisionSts.xPass` | Camera, PLC | Set, then clear | Follows both ways, nothing else changes |  |  |  |
+| 36 | `VisionSts.nCode` 0 = no read | Camera, PLC | Send 1, 4, 0 | Same number arrives |  |  |  |
+| 37 | `VisionSts.rX` mm | Camera, PLC | Send -12.5, then 0 | Same value and unit |  |  |  |
+| 38 | `VisionSts.rY` | Camera, PLC | Send -12.5, then 0 | Same value and unit |  |  |  |
+| 39 | `VisionSts.rAngle` deg | Camera, PLC | Send -12.5, then 0 | Same value and unit |  |  |  |
+| 40 | `VisionSts.nError` | Camera, PLC | Send 1, 4, 0 | Same number arrives |  |  |  |
+| 41 | `VisionSts.nRequest` the request this result answers | Camera, PLC | Send 1, 4, 0 | Same number arrives |  |  |  |
 
 Tested by: ____________  Checked by: ____________  Date: ____________

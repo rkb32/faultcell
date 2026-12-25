@@ -1,6 +1,6 @@
 # Creates the TwinCAT project from objects.json, builds it, links the NC axis and (with -Activate) loads it
 # into the local runtime. Run on the machine with TwinCAT. Use a new -Out folder each time.
-param([string]$Objects = 'C:\faultcell\objects.json', [string]$Out = 'C:\faultcell\tc_nc', [string]$Ladder = '', [switch]$Activate)
+param([string]$Objects = 'C:\faultcell\objects.json', [string]$Out = 'C:\faultcell\tc_nc', [string[]]$Ladder = @(), [switch]$Activate)
 $ErrorActionPreference = 'Stop'
 Add-Type @'
 using System; using System.Runtime.InteropServices;
@@ -61,7 +61,7 @@ try {
         if ($o.impl) { $item.ImplementationText = $o.impl }
     }
     if ($Ladder) {   # ladder blocks come in as PLCopen XML (ladder/ladder.py xml)
-        $sys.LookupTreeItem($root).PlcOpenImport($Ladder, 0, '', $true)
+        foreach ($xml in $Ladder) { $sys.LookupTreeItem($root).PlcOpenImport($xml, 0, '', $true) }
     }
     Log 'code added'
     $sln.SaveAs("$Out\FaultCell.sln"); $prj.Save()

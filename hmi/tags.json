@@ -659,12 +659,39 @@
           "readOnly": true
         },
         {
+          "name": "xMoving",
+          "tagType": "AtomicTag",
+          "valueSource": "opc",
+          "dataType": "Boolean",
+          "opcServer": "TwinCAT",
+          "opcItemPath": "ns=4;s=GVL.RobotSts.xMoving",
+          "readOnly": true
+        },
+        {
+          "name": "xAway",
+          "tagType": "AtomicTag",
+          "valueSource": "opc",
+          "dataType": "Boolean",
+          "opcServer": "TwinCAT",
+          "opcItemPath": "ns=4;s=GVL.RobotSts.xAway",
+          "readOnly": true
+        },
+        {
           "name": "nProgramEcho",
           "tagType": "AtomicTag",
           "valueSource": "opc",
           "dataType": "Int4",
           "opcServer": "TwinCAT",
           "opcItemPath": "ns=4;s=GVL.RobotSts.nProgramEcho",
+          "readOnly": true
+        },
+        {
+          "name": "nBeat",
+          "tagType": "AtomicTag",
+          "valueSource": "opc",
+          "dataType": "Int4",
+          "opcServer": "TwinCAT",
+          "opcItemPath": "ns=4;s=GVL.RobotSts.nBeat",
           "readOnly": true
         }
       ]
@@ -965,7 +992,105 @@
           "valueSource": "memory",
           "dataType": "Int4",
           "value": 0,
-          "documentation": "Fault being recovered from. Stays after Clear, until the machine runs again"
+          "documentation": "Fault being recovered from. Stays after Clear, until the machine runs again",
+          "alarms": [
+            {
+              "name": "Recovery E-stop pressed",
+              "enabled": true,
+              "mode": "Equality",
+              "setpointA": 1,
+              "priority": "Low",
+              "displayPath": "faultcell/recovery/E-stop pressed"
+            },
+            {
+              "name": "Recovery Guard gate open",
+              "enabled": true,
+              "mode": "Equality",
+              "setpointA": 2,
+              "priority": "Low",
+              "displayPath": "faultcell/recovery/Guard gate open"
+            },
+            {
+              "name": "Recovery Motor breaker tripped",
+              "enabled": true,
+              "mode": "Equality",
+              "setpointA": 3,
+              "priority": "Low",
+              "displayPath": "faultcell/recovery/Motor breaker tripped"
+            },
+            {
+              "name": "Recovery Following error - axis blocked",
+              "enabled": true,
+              "mode": "Equality",
+              "setpointA": 4,
+              "priority": "Low",
+              "displayPath": "faultcell/recovery/Following error - axis blocked"
+            },
+            {
+              "name": "Recovery Overtravel limit hit",
+              "enabled": true,
+              "mode": "Equality",
+              "setpointA": 5,
+              "priority": "Low",
+              "displayPath": "faultcell/recovery/Overtravel limit hit"
+            },
+            {
+              "name": "Recovery Homing failed",
+              "enabled": true,
+              "mode": "Equality",
+              "setpointA": 6,
+              "priority": "Low",
+              "displayPath": "faultcell/recovery/Homing failed"
+            },
+            {
+              "name": "Recovery Safety relay dropped",
+              "enabled": true,
+              "mode": "Equality",
+              "setpointA": 7,
+              "priority": "Low",
+              "displayPath": "faultcell/recovery/Safety relay dropped"
+            },
+            {
+              "name": "Recovery Robot fault",
+              "enabled": true,
+              "mode": "Equality",
+              "setpointA": 8,
+              "priority": "Low",
+              "displayPath": "faultcell/recovery/Robot fault"
+            },
+            {
+              "name": "Recovery Robot did not finish its program",
+              "enabled": true,
+              "mode": "Equality",
+              "setpointA": 9,
+              "priority": "Low",
+              "displayPath": "faultcell/recovery/Robot did not finish its program"
+            },
+            {
+              "name": "Recovery Robot lost the part",
+              "enabled": true,
+              "mode": "Equality",
+              "setpointA": 10,
+              "priority": "Low",
+              "displayPath": "faultcell/recovery/Robot lost the part"
+            },
+            {
+              "name": "Recovery Camera does not answer",
+              "enabled": true,
+              "mode": "Equality",
+              "setpointA": 11,
+              "priority": "Low",
+              "displayPath": "faultcell/recovery/Camera does not answer"
+            },
+            {
+              "name": "Recovery Three labels in a row not readable",
+              "enabled": true,
+              "mode": "Equality",
+              "setpointA": 12,
+              "priority": "Low",
+              "displayPath": "faultcell/recovery/Three labels in a row not readable"
+            }
+          ]
         }
       ]
     }

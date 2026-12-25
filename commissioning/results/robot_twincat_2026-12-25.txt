@@ -1,0 +1,17 @@
+External robot on TwinCAT 3.1 usermode, 2026-12-25: python -m robot.check_live
+--backend fake (a point, no arm)
+PASS  starts: external True
+PASS  makes parts: 3 in 30 s, no motion violation
+PASS  robot fault: alarm 8, recovered by its steps
+PASS  dead bridge: alarm 8, at home False
+PASS  bridge restarted: 3 parts after recovery
+DONE, 0 failed (fake)
+
+External robot on TwinCAT 3.1 usermode, 2026-12-25: python -m robot.check_live
+--backend robodk (Fanuc ARC Mate 120iB/10L in RoboDK 6.2.6, no window)
+PASS  starts: external True
+PASS  makes parts: 4 in 30 s, no motion violation
+PASS  robot fault: alarm 8, recovered by its steps
+PASS  dead bridge: alarm 8, at home False
+PASS  bridge restarted: 3 parts after recovery
+DONE, 0 failed (robodk)

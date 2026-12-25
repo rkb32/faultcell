@@ -1,6 +1,6 @@
 # Robot
 
-The PLC runs a pick-and-place robot and a camera at position A. **This is a behaviour model in structured text
+The PLC runs a pick-and-place robot and a camera at position A. **By default this is a behaviour model in structured text
 (`FB_SimRobot` in `plc/sim.st`), not RoboDK and not a real FANUC controller.** It models the handshake, the time a
 program takes, faults, and where the arm stops. It does not model joints, reach or a real path.
 
@@ -46,3 +46,20 @@ After any fault the robot stays where it stopped, and Reset is refused until it 
 2. **Robot reset**, if the relay dropped or the robot faulted. If the cause is still there, the HMI says `ROBOT_FAULTED`.
 3. **Robot home**. This also empties the gripper, so an interrupted part gets no record.
 4. Reset, then Start.
+
+## Robot outside the PLC
+
+With `Sim.xRobotExternal` on (default off), `FB_SimRobot` is skipped and `python -m robot.bridge --backend fake|robodk`
+on the TwinCAT machine writes `RobotSts`. `RobotSts.nBeat` must change within 0.5 s, or `FB_RobotLink` faults the
+robot and clears at-home. To recover: restart the bridge, then Clear, Robot reset, Robot home, Reset, Start.
+To go back to the simulated robot, stop the bridge and reset the PLC.
+
+A lost bridge leaves `xAway` at its last value and `xMoving` off: the motion monitor cannot see an arm nobody reports.
+
+RoboDK: `python -m robot.station --robot <Fanuc .robot file>` builds the station and exports the programs to
+`robot/programs/`, then run the bridge with `--backend robodk`. `python -m robot.check_live --backend robodk` checks it on the
+running PLC.
+
+Run on 2026-12-25 with RoboDK 6.2.6 and the Fanuc ARC Mate 120iB/10L from its library, started with `-NOUI` (the server has
+no graphics card): 5 of 5 checks passed (`commissioning/results/robot_twincat_2026-12-25.txt`). The joint targets are
+placeholders: no pallet, gripper, reach or collision check. The `.LS` programs have not run on a Fanuc controller.

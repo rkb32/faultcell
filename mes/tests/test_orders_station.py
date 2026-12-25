@@ -8,7 +8,7 @@ import pytest
 
 import db
 import orders
-from simshift import setup
+from simshift import setup as new_db
 from station import Client, Server, Station
 from test_recorder import Rig
 
@@ -20,7 +20,7 @@ def msg(c, mid, type_, no="WO-1", **kw):
 
 
 def check_idempotent(tmp, handle=orders.handle):
-    c = setup(tmp / "mes.db")
+    c = new_db(tmp / "mes.db")
     m = {"message_id": "m1", "type": "DOWNLOAD", "order_no": "WO-1", "part_code": 101, "qty": 5}
     first, second = handle(c, m, 1), handle(c, m, 2)
     assert first["ok"] and first == second
@@ -34,7 +34,7 @@ def test_same_message_twice(tmp_path):
 
 
 def test_order_refusals(tmp_path):
-    c = setup(tmp_path / "mes.db")
+    c = new_db(tmp_path / "mes.db")
     assert msg(c, "1", "DOWNLOAD", part_code=555, qty=5)["error"] == "UNKNOWN_PART_CODE"
     assert msg(c, "2", "DOWNLOAD", part_code=101, qty="5")["error"] == "BAD_MESSAGE"
     assert msg(c, "3", "DOWNLOAD", part_code=101, qty=0)["error"] == "REFUSED_BY_DATABASE"

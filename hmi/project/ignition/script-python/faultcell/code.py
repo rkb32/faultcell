@@ -101,6 +101,27 @@ STEP_TEXT = {
 	 ]
 	}
 LAST_STEPS = ["HMI_RESET", "HMI_START"]
+JOURNAL = "faultcell"
+
+
+def recovery_times(hours=8):
+	"""Recoveries in the alarm journal, oldest first: from the fault until the machine ran again.
+
+	seconds is None while the machine is not running again. A recovery that began before the window is left out.
+	Script console: for r in faultcell.recovery_times(): print(r)
+	"""
+	end = system.date.now()
+	events = system.alarm.queryJournal(startDate=system.date.addHours(end, -hours), endDate=end, journalName=JOURNAL,
+		source=["*" + ROOT.split("]")[1] + "Recovery/nFault*"], includeData=True)
+	found = dict()  # event id -> [alarm name, active ms, clear ms]: going active and clearing are separate rows
+	for event in events:
+		row = found.setdefault(str(event.getId()), [event.getName(), None, None])
+		for i, data in ((1, event.getActiveData()), (2, event.getClearedData())):
+			if data is not None and data.getTimestamp():
+				row[i] = data.getTimestamp()
+	return [dict(alarm=name, started=system.date.fromMillis(began),
+			seconds=None if ended is None else round((ended - began) / 1000.0, 1))
+		for name, began, ended in sorted(found.values(), key=lambda r: r[1] or 0) if began is not None]
 
 
 def steps(fault):

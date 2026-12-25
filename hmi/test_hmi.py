@@ -67,6 +67,11 @@ def test_finds_a_missing_and_a_double_alarm(good):
     expect(good, "has 2 alarms")
 
 
+def test_finds_a_missing_recovery_alarm(good):
+    check.flat(good["tags"])["Recovery/nFault"]["alarms"].pop()
+    expect(good, "one low-priority alarm per fault")
+
+
 def test_finds_a_writable_status_tag(good):
     check.flat(good["tags"])["Hmi/nState"]["readOnly"] = False
     expect(good, "Hmi/nState must be read only")
@@ -129,6 +134,25 @@ def test_library_writes_only_command_bits(good):
     for call in (lambda: space["command"]("nState"), lambda: space["jog"]("xCmdStart", True)):
         with pytest.raises(ValueError):
             call()
+
+
+def test_recovery_times_join_the_active_and_clear_rows(good):
+    """With a stand-in journal: what the real one returns has not been seen yet."""
+    space, _ = library(good["tags"])
+
+    def event(id_, name, active=None, cleared=None):
+        data = lambda ms: None if ms is None else types.SimpleNamespace(getTimestamp=lambda: ms)
+        return types.SimpleNamespace(getId=lambda: id_, getName=lambda: name, getActiveData=lambda: data(active),
+                                     getClearedData=lambda: data(cleared))
+    asked = {}
+    space["system"].alarm = types.SimpleNamespace(queryJournal=lambda **kw: asked.update(kw) or [
+        event("b", "still open", active=90000), event("a", "done", active=1000), event("a", "done", cleared=43500),
+        event("c", "began before the window", cleared=5000)])
+    space["system"].date = types.SimpleNamespace(now=lambda: 100000, addHours=lambda t, h: t + h * 3600000,
+                                                 fromMillis=lambda ms: ms)
+    assert space["recovery_times"]() == [{"alarm": "done", "started": 1000, "seconds": 42.5},
+                                         {"alarm": "still open", "started": 90000, "seconds": None}]
+    assert asked["journalName"] == build.JOURNAL and asked["source"] == ["*faultcell/Recovery/nFault*"]
 
 
 @pytest.mark.parametrize("stale_reads, released_after", [(5, 20), (0, 20)])
