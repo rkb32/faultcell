@@ -55,6 +55,10 @@ STEP_TEXT = {
 	  "Find and remove what stopped the robot",
 	  "At machine"
 	 ],
+	 "REPAIR_HOME_SIGNAL": [
+	  "Repair the robot's at-home signal: robot output, cable, PLC input",
+	  "At machine"
+	 ],
 	 "REMOVE_DROPPED_PART": [
 	  "Take out the dropped part and check the gripper",
 	  "At machine"

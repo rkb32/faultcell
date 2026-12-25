@@ -51,6 +51,7 @@ STEPS = {
     "CHECK_RELAY": ("Find out why the safety relay dropped: supply, wiring, contactor feedback", PANEL, None),
     "CLEAR_ROBOT_COLLISION": ("Remove what the robot hit and check the gripper", MACHINE, None),
     "FREE_ROBOT": ("Find and remove what stopped the robot", MACHINE, None),
+    "REPAIR_HOME_SIGNAL": ("Repair the robot's at-home signal: robot output, cable, PLC input", MACHINE, None),
     "REMOVE_DROPPED_PART": ("Take out the dropped part and check the gripper", MACHINE, None),
     "RESTART_CAMERA": ("Switch the camera off and on, then wait for its ready light", PANEL, ("VisionSts.xReady", "camera ready", "not ready")),
     "CLEAN_CAMERA_LENS": ("Clean the camera lens, then check the light and the labels", MACHINE, None),
@@ -80,6 +81,7 @@ PRIORITY = {
     10: ("Medium", "A loose part is lying in the machine"),
     11: ("Low", "Production waits; no danger and no damage"),
     12: ("Low", "Production waits; labels or lens need attention"),
+    13: ("Medium", "The robot may be over the pallet; the axis is held"),
 }
 VIOLATION = ("Critical", "The machine moved when it should not have. Do not run it. Call maintenance")
 

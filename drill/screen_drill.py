@@ -16,7 +16,8 @@ from tc_drill import TwinCatPlc
 
 URL = "http://localhost:8088/data/perspective/client/faultcell"
 FAULTS = ("ESTOP", "GATE", "BREAKER", "FOLLOWING", "OVERTRAVEL", "HOME_FAILED", "SAFETY_RELAY", "ROBOT_FAULT",
-          "ROBOT_TIMEOUT", "PART_DROPPED", "VISION_TIMEOUT", "VISION_NO_READ")
+          "ROBOT_TIMEOUT", "PART_DROPPED", "VISION_TIMEOUT", "VISION_NO_READ",
+          "ROBOT_NOT_AT_HOME")
 # The end limit each of these leaves the pallet on: a slip overshoots the exit, a dead home switch runs past home
 LIMIT_END = {"OVERTRAVEL": "far", "HOME_FAILED": "home"}
 BUTTONS = {"HMI_CLEAR": "Clear", "HMI_HOME": "Home", "HMI_ROBOT_RESET": "Robot reset",
@@ -36,6 +37,7 @@ WORDS = {
     "Find out why the safety relay dropped: supply, wiring, contactor feedback": "CHECK_RELAY",
     "Remove what the robot hit and check the gripper": "CLEAR_ROBOT_COLLISION",
     "Find and remove what stopped the robot": "FREE_ROBOT",
+    "Repair the robot's at-home signal: robot output, cable, PLC input": "REPAIR_HOME_SIGNAL",
     "Take out the dropped part and check the gripper": "REMOVE_DROPPED_PART",
     "Switch the camera off and on, then wait for its ready light": "RESTART_CAMERA",
     "Clean the camera lens, then check the light and the labels": "CLEAN_CAMERA_LENS",

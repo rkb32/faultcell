@@ -29,7 +29,9 @@ OUT = ROOT / "commissioning" / "results" / "fat.jsonl"
 ABORTED, STOPPED, IDLE, EXECUTE, STOPPING = 9, 2, 4, 6, 7
 STILL = 0.5     # mm/s, as in twincat/check_faults.ps1
 FAULTS = ("ESTOP", "GATE", "BREAKER", "FOLLOWING", "OVERTRAVEL", "HOME_FAILED", "SAFETY_RELAY", "ROBOT_FAULT",
-          "ROBOT_TIMEOUT", "PART_DROPPED", "VISION_TIMEOUT", "VISION_NO_READ")     # FAT C1 to C12, in order
+          "ROBOT_TIMEOUT", "PART_DROPPED", "VISION_TIMEOUT", "VISION_NO_READ",
+          "ROBOT_NOT_AT_HOME")                                             # FAT C1 to C12 and C15, in order
+C_ROWS = tuple(f"C{n}" for n in (*range(1, 13), 15))
 BLANK = {
     "A1": "a person writes the version in LOGS.md",
     "A2": "licence validity for the whole test day is not read by this script",
@@ -287,10 +289,10 @@ def fault_run(fresh, fault, delay, alarms):
 
 
 def c_rows(fresh, alarms, repeat, wanted):
-    """C1 to C12 from the fault runs, C14 from their repeats."""
+    """C1 to C12 and C15 from the fault runs, C14 from their repeats."""
     rows, all_runs = {}, []
     for i, fault in enumerate(FAULTS):
-        name = f"C{i + 1}"
+        name = C_ROWS[i]
         if name not in wanted and "C14" not in wanted:
             continue
         runs = []
@@ -484,7 +486,7 @@ def run(fresh, wanted, db_path, clock=None, repeat=1, record=lambda *row: None):
             save(name, guard(fn))
     for name, fn in (("B8", b8), ("B9", b9), ("B10", b10)):
         one(name, lambda: fn(fresh))
-    cs = wanted & {f"C{n}" for n in (*range(1, 13), 14)}
+    cs = wanted & {*C_ROWS, "C14"}
     if cs:
         alarms = json.loads((ROOT / "alarms.json").read_text(encoding="utf-8"))
         for name, result in c_rows(fresh, alarms, repeat, cs).items():

@@ -17,7 +17,7 @@ TAGS = ["Hmi.nState", "Hmi.nFirstOut", "Hmi.nMoves",
 PART_TAGS = TAGS[3:]
 UNKNOWN, EXECUTE = 0, 6
 STATES = {1, 2, 4, 6, 7, 8, 9, 15}
-FAULTS = set(range(1, 13))
+FAULTS = set(range(1, 14))
 CLOCK_STEP_MS = 2000
 
 

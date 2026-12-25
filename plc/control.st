@@ -173,6 +173,7 @@ VAR
     fbHoming   : FB_Homing;
     fbDwell    : FB_Delay;
     fbStuckMove : FB_Delay;
+    fbRobotAway : FB_Delay;
     aCond      : ARRAY[1..cFaults] OF BOOL;
     xHomed, xHomeReq, xClearReq, xStandstill, xJog, xAnyCmd : BOOL;
     xJogArmed  : BOOL;
@@ -214,6 +215,7 @@ aCond[E_Fault.ROBOT_TIMEOUT]  := fbRobot.xTimeout OR (fbRobot.xEndedEarly AND NO
 aCond[E_Fault.PART_DROPPED]   := xGripLost;
 aCond[E_Fault.VISION_TIMEOUT] := fbVision.xTimeout;
 aCond[E_Fault.VISION_NO_READ] := xNoReadStop;
+aCond[E_Fault.ROBOT_NOT_AT_HOME] := fbRobotAway.xQ;
 xRobotFaultOld := RobotSts.xFault;
 
 (* --- Operator commands: accepted, or refused with a reason --- *)
@@ -469,6 +471,9 @@ END_CASE
 
 fbStuckMove(xIn := eState = E_State.EXECUTE AND AxisCmd.nMode = E_AxisMode.MOVE_ABS AND xStandstill
             AND NOT xStepDone, rTime := cStuckTime);
+(* A move is only held while the robot is not home. Waiting that long would be a stop with no alarm *)
+fbRobotAway(xIn := eState = E_State.EXECUTE AND (eSeq = E_Seq.MOVE_A OR eSeq = E_Seq.MOVE_B) AND NOT xRobotClear,
+            rTime := cStuckTime);
 
 IF xJog THEN
     AxisCmd.nMode := E_AxisMode.VELOCITY;

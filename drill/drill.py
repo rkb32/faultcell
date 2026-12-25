@@ -98,6 +98,8 @@ class Operator:
 
     def do_free_robot(self): self.reach_in("Sim.xRobotStall")
 
+    def do_repair_home_signal(self): self.reach_in("Sim.xHomeSignalLost")
+
     def do_remove_dropped_part(self): self.reach_in("Sim.xPartDrop")
 
     def do_clean_camera_lens(self): self.reach_in("Sim.xVisionNoRead")
@@ -133,7 +135,8 @@ class Operator:
 
 CELL_FAULTS = {"ROBOT_FAULT": "Sim.xRobotFault", "ROBOT_TIMEOUT": "Sim.xRobotStall",
                "PART_DROPPED": "Sim.xPartDrop", "VISION_TIMEOUT": "Sim.xVisionDead",
-               "VISION_NO_READ": "Sim.xVisionNoRead"}
+               "VISION_NO_READ": "Sim.xVisionNoRead",
+               "ROBOT_NOT_AT_HOME": "Sim.xHomeSignalLost"}
 
 
 def inject(plc, fault):

@@ -12,10 +12,10 @@ where TwinCAT NC generates every move.
 | Recovery drill: all 184 variants in 401 runs, then each correct list 10 more times | same result, alarm and reason as the PC in every run; 120 of 120 repeats recover | TwinCAT, simulated axis |
 | Planted defect (machine restarts by itself after Clear) | reported UNSAFE | TwinCAT |
 | Camera picture to PLC part record, including the pass limits and a stopped camera link | 13 parts recorded correctly; stopped link raises VISION_TIMEOUT | TwinCAT |
-| Each of the 12 faults recovered using only the Ignition screens: steps read from the Recovery page, screen buttons clicked in a browser, hands-on steps done on the simulated hardware | 12 of 12 after one screen bug was fixed (the jog button moved only briefly when held) | Ignition 8.3 + TwinCAT |
+| Each of the 12 faults recovered using only the Ignition screens: steps read from the Recovery page, screen buttons clicked in a browser, hands-on steps done on the simulated hardware | 12 of 12 after screen problems were fixed (a held jog button moved only briefly; it was also greyed out in one homing fault) | Ignition 8.3 + TwinCAT |
 | Part and fault records written from a live run, then compared with the PLC's counters | counts match, none missing; recovery time and every step stored for both faults | TwinCAT |
 | 12 faults detected, stopped and recovered by following `alarms.json`, ten times each | 120 of 120 | TwinCAT |
-| Factory acceptance test run by script (`commissioning/FAT.md`) | 27 rows passed, 0 failed, 9 need hardware or a person (or have a skipped test). The first run found a jam in the last 2 mm raising no alarm; fixed | TwinCAT |
+| Factory acceptance test run by script (`commissioning/FAT.md`) | 27 rows passed, 0 failed, 9 need hardware or a person (or have a skipped test). The first run found a jam in the last 2 mm raising no alarm; the fix is tested on the PC only | TwinCAT |
 | Fanuc ARC Mate arm in RoboDK doing the robot side of the handshake; fault and lost link | parts made, both recovered; Fanuc `.LS` programs exported | RoboDK 6.2.6 + TwinCAT |
 | C++ program timing each fault over ADS | 12 of 12 logged as recovered | TwinCAT |
 | Stop button (moving and idle) and jog off a limit, on the screens | passed | Ignition 8.3 + TwinCAT |
@@ -24,10 +24,15 @@ where TwinCAT NC generates every move.
 | Ignition screens reading the running PLC over OPC UA | pallet position, part counts and a gate fault seen live | Ignition 8.3 |
 | Inspection camera (synthetic pictures) | 0 of 220 bad parts passed, 0 of 150 good rejected | PC only |
 
+Fault 13 (robot not at home, axis waiting) was added after the runs above. It has not been run on TwinCAT, in the Ignition
+screens or in the acceptance test.
+
+The TwinCAT drill runs predate the last control-code changes (jog interlocks, permits, stuck-move timers).
+
 Not done: every variant at all five moments on TwinCAT (done on the PC), importing the Rockwell file in Studio 5000, a LabVIEW
 VI, and a blind test by a person. The screen runs were made by a script, not a person. The robot targets are placeholders,
 with no pallet, gripper or collision check, and no real Fanuc controller has run the programs. The load (lag, jam, slip) is
-our own model and does not feed back into NC. This is not a validated safety function.
+our own model and does not feed back into NC. This is not a validated safety function. Not affiliated with or endorsed by any vendor named here.
 
 | Folder | Content |
 |---|---|
@@ -58,5 +63,7 @@ TwinCAT (on the TwinCAT machine, project in `C:\faultcell\tc_v2`; needs a TwinCA
 
 - `python twincat/convert.py > twincat/objects.json`: converts `plc/*.st`, which stays the only source
 - `twincat/create.ps1 -Activate`: creates and builds the project, links the NC axis and loads it
-- `twincat/check_cycle.ps1`: one cycle and a gate fault. `check_faults.ps1`: all 12 faults with recovery (about 2 minutes)
+- `twincat/check_cycle.ps1`: one cycle and a gate fault. `check_faults.ps1`: all 13 faults with recovery (about 2 minutes; not yet run with fault 13)
 - `plc/nc/nc_axis.st`: the NC axis block, used in place of `FB_SimAxis`
+
+Built with AI coding assistance; I set the requirements and reviewed the results. Licence: Apache-2.0 (`LICENSE`).

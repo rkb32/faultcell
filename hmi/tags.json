@@ -248,6 +248,16 @@
               "displayPath": "faultcell/Three labels in a row not readable",
               "priorityReason": "Production waits; labels or lens need attention",
               "recoverySteps": "OPEN_GATE,LOCK_GATE,CLEAN_CAMERA_LENS,UNLOCK_GATE,CHECK_AREA_CLEAR,CLOSE_GATE,PRESS_RELAY_RESET,HMI_CLEAR,HMI_ROBOT_RESET,HMI_ROBOT_HOME"
+            },
+            {
+              "name": "Robot not at home, axis waiting",
+              "enabled": true,
+              "mode": "Equality",
+              "setpointA": 13,
+              "priority": "Medium",
+              "displayPath": "faultcell/Robot not at home, axis waiting",
+              "priorityReason": "The robot may be over the pallet; the axis is held",
+              "recoverySteps": "OPEN_GATE,LOCK_GATE,REPAIR_HOME_SIGNAL,UNLOCK_GATE,CHECK_AREA_CLEAR,CLOSE_GATE,PRESS_RELAY_RESET,HMI_CLEAR,HMI_ROBOT_RESET,HMI_ROBOT_HOME"
             }
           ],
           "eventScripts": [
@@ -1089,6 +1099,14 @@
               "setpointA": 12,
               "priority": "Low",
               "displayPath": "faultcell/recovery/Three labels in a row not readable"
+            },
+            {
+              "name": "Recovery Robot not at home, axis waiting",
+              "enabled": true,
+              "mode": "Equality",
+              "setpointA": 13,
+              "priority": "Low",
+              "displayPath": "faultcell/recovery/Robot not at home, axis waiting"
             }
           ]
         }

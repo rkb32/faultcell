@@ -5,7 +5,7 @@ The results below are from the run of 2026-12-25 on TwinCAT 3.1 (usermode runtim
 They were run by script without a witness. The robot in these tests is a model inside the PLC, not a robot or a robot
 program. Repeat them after every software change.
 
-`python commissioning/fat.py --repeat 10` on the TwinCAT machine runs A4, B1 to B10, C1 to C14, D1, D6 and D7 and writes the
+`python commissioning/fat.py --repeat 10` on the TwinCAT machine runs A4, B1 to B10, C1 to C15, D1, D6 and D7 and writes the
 evidence to `results/fat.jsonl`, one line per row. It does not fill in this table: copy a result only where `pass` is true or
 false. A4 stays blank on the TwinCAT machine: run it in Linux or WSL with `python3 commissioning/fat.py --only A4`.
 A1 to A3, D2 to D5 and D8 need hardware or a person.
@@ -50,7 +50,8 @@ Expect for every row: right alarm first, machine stops, restarts by its own step
 | C11 | Camera dead | Alarm 11, see above | As expected, 10 run(s) | 2026-12-25 | E4 |  |
 | C12 | Three unreadable labels in a row | Alarm 12, see above | As expected, 10 run(s) | 2026-12-25 | E4 |  |
 | C13 | Following error while running without a jam | Below the 10 mm alarm limit | Worst 1.95 mm | 2026-12-25 | E4 |  |
-| C14 | Repeat C1 to C12 ten times | Same result every time | 120 of 120 runs as expected | 2026-12-25 | E4 |  |
+| C14 | Repeat C1 to C12 and C15 ten times | Same result every time | 120 of 120 runs as expected (C1 to C12; C15 added later) | 2026-12-25 | E4 |  |
+| C15 | Robot at-home signal lost | Alarm 13, see above |  |  |  |  |
 
 ## D. Interlocks, HMI and data
 | No | Do | Expect | Actual | Date | Evidence | Witness |
@@ -65,6 +66,7 @@ Expect for every row: right alarm first, machine stops, restarts by its own step
 | D8 | Power off while running, power on | ABORTED, no movement, no part lost or counted twice |  |  |  |  |
 
 Evidence: E4 `commissioning/fat.py --repeat 10` on TwinCAT, 2026-12-25, saved in `results/fat.jsonl`: 27 rows passed, 0 failed, 9 blank.
+C15 (alarm 13) was added after that run and has not been run.
 The first run that day failed C4: a jam in the last 2 mm of a move raised no alarm. It was fixed (`drill/test_late_jam.py`)
 and the whole test was run again. A4 is blank because one PC test is skipped (208 passed, 1 skipped, `results/fat_a4.jsonl`).
 

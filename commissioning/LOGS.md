@@ -27,6 +27,8 @@
 | 11 | No LabVIEW program built | LabVIEW installation |  |
 | 17 | FAT rows that need hardware or a person are blank, and there is no witness | A person, hardware |  |
 | 18 | Robot targets are placeholders: no pallet, gripper, reach or collision check | RoboDK station work |  |
+| 19 | A move held because the robot left home mid-move raised no alarm. Fixed in code (alarm 13, `drill/test_home_signal.py`, PC); TwinCAT test pending | Server time |  |
+| 20 | Jam just short of a target not tested on TwinCAT | Server time |  |
 
 ## Handover
 | Item | Where | Handed over |
