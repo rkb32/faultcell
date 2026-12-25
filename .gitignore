@@ -1,5 +1,5 @@
 __pycache__/
 .pytest_cache/
 # private notes, never published
-PLAN.md
-PROMPTS.md
+/PLAN.md
+/PROMPTS.md

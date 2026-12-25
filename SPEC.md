@@ -63,7 +63,7 @@ A step the machine does not need is listed separately. Inspection steps are expe
 - Same result in 10 runs.
 
 ## Known limits
-- Steps come from `alarms.json`, a stand-in until Ignition alarm data is connected.
+- Steps come from `alarms.json`, the same text the Ignition Recovery page is built from.
 - On the PC the axis is a simple model. On TwinCAT, TwinCAT NC moves a simulated axis. The code is structured text; the ladder part is built in TwinCAT.
 - The robot and camera are behaviour models. A part interrupted by a fault gets no record.
 - If the axis is on a limit while the arm is out, jog is refused: a person has to move the robot with its own pendant.

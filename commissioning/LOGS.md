@@ -10,21 +10,24 @@
 | 2026-12-23 | Ignition 8.3.11 installed on the second try | Service and web page answer |
 | 2026-12-24 | Project rebuilt after the restart problem (risk R3) | Cycle check, 7 of 7 faults once more |
 | 2026-12-24 | Allen-Bradley version of the ladder block | PC simulation, 43 of 43 planted errors caught, not imported |
+| 2026-12-24 | Recovery drill on TwinCAT, all 184 variants in 401 runs, repeats, one planted defect | 0 differences from the PC, raw results saved |
+| 2026-12-24 | Camera picture to PLC part record | 13 parts, stopped link raises an alarm |
+| 2026-12-24 | All 12 faults recovered through the Ignition screens by a script; held jog button fixed | 12 of 12 after the fix |
+| 2026-12-25 | Production and fault records written from a live TwinCAT run | Counts match the PLC |
 
 ## Open points
 | No | Point | Needed from | By |
 |---|---|---|---|
 | 1 | TwinCAT trial licence ends about 2026-12-31 | Owner types the code | 2026-12-30 |
-| 2 | OPC UA server needs one login user, Ignition needs its first user | Owner sets the passwords |  |
-| 3 | Alarm screen in Ignition with the recovery steps | Points 1 and 2 |  |
-| 4 | Ladder block compared with its text version on the PLC: result not known when this was written |  |  |
-| 5 | Full drill (steps left out, steps swapped) has only run on the PC |  |  |
-| 6 | One run per fault and date on TwinCAT, 10 are planned |  |  |
-| 7 | The ladder reads the reset button, but `ST_Inputs` has no input for it | PLC and drawings |  |
 | 8 | Ladder file not imported into Studio 5000 | A licence |  |
-| 9 | Test outputs of 2026-12-23 and 2026-12-24 are not saved | Rerun and save |  |
 | 10 | Safety design not validated | Qualified person |  |
 | 11 | No LabVIEW program built | LabVIEW installation |  |
+| 12 | Stop button and far-end jog not tested on screen |  |  |
+| 13 | Recovery time not in the Ignition alarm journal |  |  |
+| 14 | Ladder move and robot permits are computed but not used by the control code |  |  |
+| 15 | No robot program or robot cell simulation |  |  |
+| 16 | No C++ client |  |  |
+| 17 | FAT not run on the current software |  |  |
 
 ## Handover
 | Item | Where | Handed over |

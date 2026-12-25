@@ -65,7 +65,7 @@ The 28 missing parts were made during six simulated minutes without a PLC link.
 - The crash test kills the program. Nobody has pulled a power plug. `synchronous = FULL` is set for that case.
 - Something shorter than one poll can be missed, for example a fault that clears and returns. A PLC event counter would fix that.
 - The SQL and the second calculation have the same author, so a wrong definition would be wrong in both.
-- The PLC must provide the `Part.*` tags, and someone has to write the `read` function for OPC UA or ADS.
+- The PLC must provide the `Part.*` tags. `tc_record.py` reads them over ADS; there is no OPC UA reader.
 - Recovery actions are loaded from `alarms.json` when the database is created. Later actions must be added to `action_def`.
 - The TCP server has no login or encryption. It listens on the local PC only by default.
 
