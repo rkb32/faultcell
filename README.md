@@ -6,11 +6,35 @@ It breaks the machine, does only what the alarm says, and checks that the machin
 The control code runs two ways: on a PC with a test compiler, and in TwinCAT 3.1 (build 4026, usermode runtime),
 where TwinCAT NC generates every move.
 
+## Example: the pallet jams
+
+The screen shows **Following error: axis blocked** and lists these steps, then Reset and Start:
+
+![The Recovery screen during a jam, Ignition with TwinCAT](hmi/recovery_screen.jpg)
+
+1. Open the guard gate
+2. Hang your personal lock on the open gate
+3. Remove what blocks the pallet
+4. Take your lock off the gate
+5. Check that nobody is inside the guarded area
+6. Leave the guarded area and close the gate
+7. Press and release the safety reset button
+8. Press Clear
+9. Press Home and wait until the axis is homed
+10. Press Robot reset
+11. Press Robot home and wait until the robot is at home
+
+The drill follows them on the running control code and the machine restarts. Then it runs the list again with one step
+left out, or two swapped. Without step 2 the machine still restarts, so a test of the machine alone would pass. The drill
+reports **EXPOSED**: someone reached into the cell without a lock on the gate.
+
+## What has been checked
+
 | Checked | Result | Where |
 |---|---|---|
-| Recovery drill: 920 runs, each step left out and swapped | every correct list recovers; skipping a protective step is caught | PC only |
-| Recovery drill: all 184 variants in 401 runs, then each correct list 10 more times | same result, alarm and reason as the PC in every run; 120 of 120 repeats recover | TwinCAT, simulated axis |
-| Planted defect (machine restarts by itself after Clear) | reported UNSAFE | TwinCAT |
+| Recovery drill: 1,020 runs, each step left out and swapped | every correct list recovers; skipping a protective step is caught | PC only |
+| Recovery drill: all 204 variants in 256 runs, then each correct list 10 more times | 255 of 256 match the PC in result, alarm and reason; the other differed once and matched in 6 of 6 reruns (cause not known). 130 of 130 repeats recover | TwinCAT, simulated axis |
+| Planted defect (machine restarts by itself after Clear), run on earlier code | reported UNSAFE | TwinCAT |
 | Camera picture to PLC part record, including the pass limits and a stopped camera link | 13 parts recorded correctly; stopped link raises VISION_TIMEOUT | TwinCAT |
 | Each of the 12 faults recovered using only the Ignition screens: steps read from the Recovery page, screen buttons clicked in a browser, hands-on steps done on the simulated hardware | 12 of 12 after screen problems were fixed (a held jog button moved only briefly; it was also greyed out in one homing fault) | Ignition 8.3 + TwinCAT |
 | Part and fault records written from a live run, then compared with the PLC's counters | counts match, none missing; recovery time and every step stored for both faults | TwinCAT |
@@ -25,15 +49,15 @@ where TwinCAT NC generates every move.
 | Ignition screens reading the running PLC over OPC UA | pallet position, part counts and a gate fault seen live | Ignition 8.3 |
 | Inspection camera (synthetic pictures) | 0 of 220 bad parts passed, 0 of 150 good rejected | PC only |
 
-Fault 13 (robot not at home, axis waiting) was added after the drill and screen runs above. It is in the acceptance test and
-`tc_silent.py` on TwinCAT, but not in the TwinCAT drill or the Ignition screen runs.
-
-The TwinCAT drill runs predate the last control-code changes (jog interlocks, permits, move timers, fault 13).
+Fault 13 (robot not at home, axis waiting) was added after the Ignition screen runs above, so it is not in them.
+The screen, C++ and ladder comparison runs are older than the latest control-code changes.
 
 Not done: every variant at all five moments on TwinCAT (done on the PC), importing the Rockwell file in Studio 5000, a LabVIEW
 VI, and a blind test by a person. The screen runs were made by a script, not a person. The robot targets are placeholders,
 with no pallet, gripper or collision check, and no real Fanuc controller has run the programs. The load (lag, jam, slip) is
 our own model and does not feed back into NC. This is not a validated safety function. Not affiliated with or endorsed by any vendor named here.
+
+![The guarded cell in the CAD model](electrical/out/cad_cell.png)
 
 | Folder | Content |
 |---|---|

@@ -1,0 +1,5 @@
+Full TwinCAT drill, 2026-12-25/26, against the PC drill on the same code (compared on result, alarm and detail).
+full.jsonl: 256 runs, 204 variants, 1 difference: PART_DROPPED, moment 4.8 s, steps 5 and 6 swapped.
+  TwinCAT: GAP (state ABORTED, alarm PART_DROPPED). PC: OK. Cause not known.
+  Same case run 6 more times on TwinCAT: OK 6 of 6.
+repeat.jsonl: 130 of 130 correct recoveries OK (13 faults, 10 times each).
