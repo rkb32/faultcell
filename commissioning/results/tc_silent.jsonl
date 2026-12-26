@@ -40,3 +40,25 @@
 {"case": "drive: homing dead", "alarm": 14, "expected": 14, "seconds": 3.0, "stopped_short_mm": null, "violation": false, "result": "PASS", "at": "2026-12-26T12:00:18"}
 {"case": "drive: homing lost", "alarm": 13, "expected": 13, "seconds": 2.34, "stopped_short_mm": null, "violation": false, "result": "PASS", "at": "2026-12-26T12:00:41"}
 {"case": "drive: no rest after robot fault", "alarm": 8, "expected": 8, "seconds": 13.14, "stopped_short_mm": null, "reset_refused_not_homed": true, "violation": false, "result": "PASS", "at": "2026-12-26T12:01:34"}
+{"case": "jam 8.0 mm short of 100", "alarm": 4, "expected": 4, "seconds": 2.23, "stopped_short_mm": 6.92, "violation": false, "result": "PASS", "at": "2026-12-26T16:01:53"}
+{"case": "jam 5.0 mm short of 100", "alarm": 4, "expected": 4, "seconds": 2.02, "stopped_short_mm": 4.03, "violation": false, "result": "PASS", "at": "2026-12-26T16:02:30"}
+{"case": "jam 2.0 mm short of 100", "alarm": 4, "expected": 4, "seconds": 2.01, "stopped_short_mm": 1.95, "violation": false, "result": "PASS", "at": "2026-12-26T16:03:08"}
+{"case": "jam 1.0 mm short of 100", "alarm": 4, "expected": 4, "seconds": 2.02, "stopped_short_mm": 0.55, "violation": false, "result": "PASS", "at": "2026-12-26T16:03:45"}
+{"case": "jam 8.0 mm short of 950", "alarm": 4, "expected": 4, "seconds": 2.27, "stopped_short_mm": 6.8, "violation": false, "result": "PASS", "at": "2026-12-26T16:04:39"}
+{"case": "jam 5.0 mm short of 950", "alarm": 4, "expected": 4, "seconds": 2.19, "stopped_short_mm": 3.92, "violation": false, "result": "PASS", "at": "2026-12-26T16:05:33"}
+{"case": "jam 2.0 mm short of 950", "alarm": 4, "expected": 4, "seconds": 2.01, "stopped_short_mm": 1.84, "violation": false, "result": "PASS", "at": "2026-12-26T16:06:25"}
+{"case": "jam 1.0 mm short of 950", "alarm": 4, "expected": 4, "seconds": 2.31, "stopped_short_mm": 0.6, "violation": false, "result": "PASS", "at": "2026-12-26T16:07:19"}
+{"case": "at-home signal lost mid-move, try 1", "alarm": 13, "expected": 13, "seconds": 2.02, "stopped_short_mm": null, "violation": false, "result": "PASS", "at": "2026-12-26T16:08:03"}
+{"case": "at-home signal lost mid-move, try 2", "alarm": 13, "expected": 13, "seconds": 2.25, "stopped_short_mm": null, "violation": false, "result": "PASS", "at": "2026-12-26T16:08:50"}
+{"case": "at-home signal lost mid-move, try 3", "alarm": 13, "expected": 13, "seconds": 2.33, "stopped_short_mm": null, "violation": false, "result": "PASS", "at": "2026-12-26T16:09:36"}
+{"case": "at-home signal good 0.02 s in every 0.5 s", "alarm": 13, "expected": 13, "seconds": 10.33, "stopped_short_mm": null, "violation": false, "result": "PASS", "at": "2026-12-26T16:10:30"}
+{"case": "at-home signal good 0.05 s in every 1.0 s", "alarm": 13, "expected": 13, "seconds": 12.19, "stopped_short_mm": null, "violation": false, "result": "PASS", "at": "2026-12-26T16:11:24"}
+{"case": "at-home signal good 0.2 s in every 1.5 s", "alarm": 13, "expected": 13, "seconds": 10.61, "stopped_short_mm": null, "violation": false, "result": "PASS", "at": "2026-12-26T16:12:11"}
+{"case": "at-home signal off from power-up", "alarm": 13, "expected": 13, "seconds": 3.89, "stopped_short_mm": null, "violation": false, "result": "PASS", "at": "2026-12-26T16:12:37"}
+{"case": "drive: reset", "alarm": 14, "expected": 14, "seconds": 6.66, "stopped_short_mm": null, "violation": false, "result": "PASS", "at": "2026-12-26T16:12:59"}
+{"case": "drive: dies", "alarm": 14, "expected": 14, "seconds": 14.16, "stopped_short_mm": null, "violation": false, "result": "PASS", "at": "2026-12-26T16:13:38"}
+{"case": "drive: flickers", "alarm": 14, "expected": 14, "seconds": 15.31, "stopped_short_mm": null, "violation": false, "result": "PASS", "at": "2026-12-26T16:14:17"}
+{"case": "drive: no rest after stop", "alarm": 14, "expected": 14, "seconds": 18.16, "stopped_short_mm": null, "violation": false, "result": "PASS", "at": "2026-12-26T16:15:00"}
+{"case": "drive: homing dead", "alarm": 14, "expected": 14, "seconds": 3.09, "stopped_short_mm": null, "violation": false, "result": "PASS", "at": "2026-12-26T16:15:22"}
+{"case": "drive: homing lost", "alarm": 13, "expected": 13, "seconds": 2.3, "stopped_short_mm": null, "violation": false, "result": "PASS", "at": "2026-12-26T16:15:48"}
+{"case": "drive: no rest after robot fault", "alarm": 8, "expected": 8, "seconds": 13.27, "stopped_short_mm": null, "reset_refused_not_homed": true, "violation": false, "result": "PASS", "at": "2026-12-26T16:16:39"}
