@@ -1,0 +1,15 @@
+{"case": "jam 8.0 mm short of 100", "alarm": 4, "expected": 4, "seconds": 2.17, "stopped_short_mm": 6.92, "violation": false, "result": "PASS", "at": "2026-12-25T17:00:03"}
+{"case": "jam 5.0 mm short of 100", "alarm": 4, "expected": 4, "seconds": 2.02, "stopped_short_mm": 4.07, "violation": false, "result": "PASS", "at": "2026-12-25T17:00:41"}
+{"case": "jam 2.0 mm short of 100", "alarm": 4, "expected": 4, "seconds": 2.02, "stopped_short_mm": 1.95, "violation": false, "result": "PASS", "at": "2026-12-25T17:01:18"}
+{"case": "jam 1.0 mm short of 100", "alarm": 4, "expected": 4, "seconds": 2.06, "stopped_short_mm": 0.64, "violation": false, "result": "PASS", "at": "2026-12-25T17:01:56"}
+{"case": "jam 8.0 mm short of 950", "alarm": 4, "expected": 4, "seconds": 2.02, "stopped_short_mm": 6.78, "violation": false, "result": "PASS", "at": "2026-12-25T17:02:49"}
+{"case": "jam 5.0 mm short of 950", "alarm": 4, "expected": 4, "seconds": 2.02, "stopped_short_mm": 4.09, "violation": false, "result": "PASS", "at": "2026-12-25T17:03:41"}
+{"case": "jam 2.0 mm short of 950", "alarm": 4, "expected": 4, "seconds": 2.22, "stopped_short_mm": 1.8, "violation": false, "result": "PASS", "at": "2026-12-25T17:04:33"}
+{"case": "jam 1.0 mm short of 950", "alarm": 4, "expected": 4, "seconds": 2.03, "stopped_short_mm": 0.63, "violation": false, "result": "PASS", "at": "2026-12-25T17:05:24"}
+{"case": "at-home signal lost mid-move, try 1", "alarm": 13, "expected": 13, "seconds": 2.02, "stopped_short_mm": null, "violation": false, "result": "PASS", "at": "2026-12-25T17:05:59"}
+{"case": "at-home signal lost mid-move, try 2", "alarm": 13, "expected": 13, "seconds": 2.31, "stopped_short_mm": null, "violation": false, "result": "PASS", "at": "2026-12-25T17:06:34"}
+{"case": "at-home signal lost mid-move, try 3", "alarm": 13, "expected": 13, "seconds": 2.09, "stopped_short_mm": null, "violation": false, "result": "PASS", "at": "2026-12-25T17:07:09"}
+{"case": "at-home signal good 0.02 s in every 0.5 s", "alarm": 13, "expected": 13, "seconds": 10.31, "stopped_short_mm": null, "violation": false, "result": "PASS", "at": "2026-12-25T17:07:53"}
+{"case": "at-home signal good 0.05 s in every 1.0 s", "alarm": 13, "expected": 13, "seconds": 10.17, "stopped_short_mm": null, "violation": false, "result": "PASS", "at": "2026-12-25T17:08:36"}
+{"case": "at-home signal good 0.2 s in every 1.5 s", "alarm": 13, "expected": 13, "seconds": 10.62, "stopped_short_mm": null, "violation": false, "result": "PASS", "at": "2026-12-25T17:09:18"}
+{"case": "at-home signal off from power-up", "alarm": 13, "expected": 13, "seconds": 3.64, "stopped_short_mm": null, "violation": false, "result": "PASS", "at": "2026-12-25T17:09:44"}

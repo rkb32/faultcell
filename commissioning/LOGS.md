@@ -17,6 +17,7 @@
 | 2026-12-25 | Second ladder block (jog interlocks); move and robot permits now used by the control code | Both blocks on TwinCAT, 0 differences |
 | 2026-12-25 | Robot bridge and RoboDK station with a Fanuc arm; C++ fault logger; alarm journal | Each run against TwinCAT |
 | 2026-12-25 | A move that stops short now raises the following-error alarm (found by FAT row C4) | 10 new PC tests, FAT run again: 27 passed, 0 failed |
+| 2026-12-25 | Alarm 13: robot not at home while a move is commanded or the machine is stopped | PC tests; 15 of 15 cases on TwinCAT (`tc_silent.py`); FAT 27 passed, 1 failed (B10) |
 
 ## Open points
 | No | Point | Needed from | By |
@@ -27,8 +28,12 @@
 | 11 | No LabVIEW program built | LabVIEW installation |  |
 | 17 | FAT rows that need hardware or a person are blank, and there is no witness | A person, hardware |  |
 | 18 | Robot targets are placeholders: no pallet, gripper, reach or collision check | RoboDK station work |  |
-| 19 | A move held because the robot left home mid-move raised no alarm. Fixed in code (alarm 13, `drill/test_home_signal.py`, PC); TwinCAT test pending | Server time |  |
-| 20 | Jam just short of a target not tested on TwinCAT | Server time |  |
+| 19 | FAT row B10 (stuck reset button) failed once in the full run and passed 3 of 3 alone. Likely the usermode runtime running late; not proven | Real-time runtime |  |
+| 20 | RESETTING waits with no time limit if the drive never enables (found in review, not reproduced) | Code and test |  |
+| 21 | Homing does not watch the robot at-home signal after it has started (review, not reproduced) | Code and test |  |
+| 22 | STOPPING has no time limit for reaching standstill (review, not reproduced) | Code and test |  |
+| 23 | Alarm 13 recovery steps do not ask the operator to check where the arm is | Recovery steps |  |
+| 24 | A database made before alarm 13 has no definition for it, and `mes/simshift.py` only makes faults 1 to 12 | Code |  |
 
 ## Handover
 | Item | Where | Handed over |

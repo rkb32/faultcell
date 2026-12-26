@@ -27,10 +27,10 @@ A1 to A3, D2 to D5 and D8 need hardware or a person.
 | B4 | Press Reset before homing | Refused with "not homed" | Refused: STOPPED, speed 0, code 3 (NOT_HOMED) | 2026-12-25 | E4 |  |
 | B5 | Press Home | Moves to the switch, position 0 | Homed True, position 0.0 mm | 2026-12-25 | E4 |  |
 | B6 | Press Reset | IDLE, no movement | IDLE, speed 0 (after robot reset and robot home) | 2026-12-25 | E4 |  |
-| B7 | Press Start | Moves between 100 and 950 mm | 4 moves in 14.1 s between 100.0 and 950.0 mm | 2026-12-25 | E4 |  |
-| B8 | Press Stop while moving | Controlled stop, STOPPED | Stop at -243.97 mm/s: STOPPED, speed 0, drive power kept while slowing | 2026-12-25 | E4 |  |
+| B7 | Press Start | Moves between 100 and 950 mm | 4 moves in 12.9 s between 100.0 and 950.0 mm | 2026-12-25 | E4 |  |
+| B8 | Press Stop while moving | Controlled stop, STOPPED | Stop at -246.37 mm/s: STOPPED, speed 0, drive power kept while slowing | 2026-12-25 | E4 |  |
 | B9 | Hold a jog button into an active limit | Refused | xLimitPos active, xJogPos held 1 s: ABORTED, speed 0, code 5 (JOG_INTO_LIMIT) | 2026-12-25 | E4 |  |
-| B10 | Hold relay reset for more than 3 s | "Reset button stuck", lamp off | stuck bit True, lamp off after 3.5 s (HMI text not read) | 2026-12-25 | E4 |  |
+| B10 | Hold relay reset for more than 3 s | "Reset button stuck", lamp off | **FAILED** in the full run: stuck bit False, lamp on after 3.5 s (HMI text not read). Passed 3 of 3 run alone (see below) | 2026-12-25 | E4 |  |
 
 ## C. Faults: cause it while running, follow only the steps on the alarm, then Reset and Start
 Expect for every row: right alarm first, machine stops, restarts by its own steps, no movement before Start.
@@ -50,8 +50,8 @@ Expect for every row: right alarm first, machine stops, restarts by its own step
 | C11 | Camera dead | Alarm 11, see above | As expected, 10 run(s) | 2026-12-25 | E4 |  |
 | C12 | Three unreadable labels in a row | Alarm 12, see above | As expected, 10 run(s) | 2026-12-25 | E4 |  |
 | C13 | Following error while running without a jam | Below the 10 mm alarm limit | Worst 1.95 mm | 2026-12-25 | E4 |  |
-| C14 | Repeat C1 to C12 and C15 ten times | Same result every time | 120 of 120 runs as expected (C1 to C12; C15 added later) | 2026-12-25 | E4 |  |
-| C15 | Robot at-home signal lost | Alarm 13, see above |  |  |  |  |
+| C14 | Repeat C1 to C12 and C15 ten times | Same result every time | 130 of 130 runs as expected | 2026-12-25 | E4 |  |
+| C15 | Robot at-home signal lost | Alarm 13, see above | As expected, 10 run(s) | 2026-12-25 | E4 |  |
 
 ## D. Interlocks, HMI and data
 | No | Do | Expect | Actual | Date | Evidence | Witness |
@@ -65,9 +65,12 @@ Expect for every row: right alarm first, machine stops, restarts by its own step
 | D7 | Trace one serial number | All events of that part found | FC-001-0000004: 1 fault, 8 of 8 recovery steps, 1 made record (part not put on the test station) | 2026-12-25 | E4 |  |
 | D8 | Power off while running, power on | ABORTED, no movement, no part lost or counted twice |  |  |  |  |
 
-Evidence: E4 `commissioning/fat.py --repeat 10` on TwinCAT, 2026-12-25, saved in `results/fat.jsonl`: 27 rows passed, 0 failed, 9 blank.
-C15 (alarm 13) was added after that run and has not been run.
-The first run that day failed C4: a jam in the last 2 mm of a move raised no alarm. It was fixed (`drill/test_late_jam.py`)
-and the whole test was run again. A4 is blank because one PC test is skipped (208 passed, 1 skipped, `results/fat_a4.jsonl`).
+Evidence: E4 `commissioning/fat.py --repeat 10` on TwinCAT, 2026-12-25, saved in `results/fat.jsonl`: 27 rows passed, 1 failed, 9 blank.
+B10 failed in that run. Run alone it passed 3 of 3 (`results/fat_b10.jsonl`). The program counts time in PLC cycles, and a timing
+probe showed this usermode runtime sometimes running slow (the 3 s timer took up to 3.4 s of clock time), close to the 3.5 s
+the test waits. That this caused the failure is an inference. It also means every timeout in the program can run late here.
+Before this run the same day, a jam in the last 2 mm of a move raised no alarm. It was fixed (`drill/test_late_jam.py`), and
+`results/tc_silent.jsonl` shows 15 of 15 late-jam and lost at-home signal cases passing on TwinCAT.
+A4 is blank because it cannot be measured on the TwinCAT machine.
 
 Accepted by: ____________  Date: ____________

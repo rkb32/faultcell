@@ -18,8 +18,9 @@ stretch.
 **Proof.** `drill/test_late_jam.py` jams 0.5, 2, 5, 9 and 40 mm short of both ends: with the timer disabled 8 of the 10
 cases fail, with it all pass.
 
-**What is not proven.** The late jam is tested on the PC build only. The acceptance test was run again on TwinCAT (27 rows
-passed, 0 failed, 9 blank), but none of its jams landed just short of a target, so it shows the fix broke nothing, not that
-the fix works there. The failing run's evidence file was not kept. The timer covers moves to a position only, and a move held
-because the robot is no longer at home stopped with no alarm. That is now fixed in code (alarm 13, `drill/test_home_signal.py`, PC
-build) and not yet tested on TwinCAT.
+**On TwinCAT.** `commissioning/tc_silent.py` jams 0.63 to 6.92 mm short of both targets: every case raised the following-error
+alarm about 2 s later and recovered. The same script loses the robot's at-home signal mid-move, makes it flicker, and starts
+with it off: each raised alarm 13 and recovered. 15 of 15 passed (`commissioning/results/tc_silent.jsonl`).
+
+**What is not proven.** The timer covers moves to a position only. The jams and signal faults are simulated, on a simulated
+axis, and the failing first run's evidence file was not kept.

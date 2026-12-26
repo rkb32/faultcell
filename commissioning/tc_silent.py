@@ -1,0 +1,122 @@
+"""On TwinCAT: the cases that once stopped the machine with no alarm.
+
+A jam just short of a target (too small for the following-error limit) and the robot's at-home signal dropping or
+flickering. Run on the TwinCAT machine; appends one line per case to results/tc_silent.jsonl."""
+import json
+import sys
+import time
+from datetime import datetime
+from pathlib import Path
+
+ROOT = Path(__file__).resolve().parent.parent
+sys.path.insert(0, str(ROOT / "drill"))
+
+from drill import START_UP, Operator, wait_running  # noqa: E402
+from tc_drill import TwinCatPlc                     # noqa: E402
+
+OUT = ROOT / "commissioning" / "results" / "tc_silent.jsonl"
+FOLLOWING, NOT_AT_HOME, ABORTED = 4, 13, 9
+
+
+def until(condition, seconds):
+    end = time.monotonic() + seconds
+    while time.monotonic() < end:
+        if condition():
+            return True
+    return False
+
+
+def flicker(plc, good, period):
+    """A loose wire, until the alarm shows or 30 s pass. Left broken afterwards, as it is not repaired."""
+    end = time.monotonic() + 30
+    while time.monotonic() < end and not plc.read("Hmi.nFirstOut"):
+        plc.write("Sim.xHomeSignalLost", True)
+        time.sleep(period - good)
+        plc.write("Sim.xHomeSignalLost", False)
+        time.sleep(good)
+    plc.write("Sim.xHomeSignalLost", True)
+
+
+def case(plc, alarms, name, kind, value):
+    plc.reset()
+    op = Operator(plc)
+    plc.run(0.5)
+    then, short = [], None
+    if kind == "cold":   # the signal is already off at power-up
+        expected = NOT_AT_HOME
+        plc.write("Sim.xHomeSignalLost", True)
+        started = time.monotonic()
+        for step in START_UP[:4]:
+            op.do(step)
+        then = ["HMI_HOME"]
+    else:
+        for step in START_UP:
+            op.do(step)
+        if not wait_running(plc, op, 2):
+            return {"case": name, "result": "BAD_START"}
+        target = value if kind == "jam" else None
+
+        def moving():
+            return (abs(plc.read("AxisSts.rVel")) > 50
+                    and (target is None or abs(plc.read("AxisCmd.rTarget") - target[0]) < 0.1))
+
+        if not until(moving, 60):
+            return {"case": name, "result": "NO_MOVE"}
+        if kind == "jam":
+            expected = FOLLOWING
+            if not until(lambda: abs(plc.read("AxisSts.rPos") - target[0]) <= target[1], 30):
+                return {"case": name, "result": "MISSED"}
+            plc.write("Sim.xJam", True)
+            started = time.monotonic()
+        else:
+            expected = NOT_AT_HOME
+            started = time.monotonic()
+            if kind == "lost":
+                plc.write("Sim.xHomeSignalLost", True)
+            else:
+                flicker(plc, *value)
+    alarmed = until(lambda: plc.read("Hmi.nFirstOut") != 0, 20)
+    seconds = round(time.monotonic() - started, 2)
+    if kind == "jam":
+        short = round(abs(plc.read("AxisSts.rPos") - value[0]), 2)
+    row = {"case": name, "alarm": plc.read("Hmi.nFirstOut"), "expected": expected, "seconds": seconds,
+           "stopped_short_mm": short}
+    plc.run(1.0)
+    ok = alarmed and row["alarm"] == expected and plc.read("Hmi.nState") == ABORTED
+    if ok:
+        op.settle()
+        for step in [*alarms[str(expected)]["steps"], *then, "HMI_RESET", "HMI_START"]:
+            op.do(step)
+        ok = wait_running(plc, op, 2)
+    row["violation"] = bool(plc.read("Mon.xViolation"))
+    row["result"] = "PASS" if ok and not row["violation"] else "FAIL"
+    return row
+
+
+def main():
+    plc = TwinCatPlc(ROOT / "plc/types.st")
+    alarms = json.loads((ROOT / "alarms.json").read_text(encoding="utf-8"))
+    cases = [(f"jam {s} mm short of {t:g}", "jam", (t, s)) for t in (100.0, 950.0) for s in (8.0, 5.0, 2.0, 1.0)]
+    cases += [(f"at-home signal lost mid-move, try {i}", "lost", None) for i in (1, 2, 3)]
+    cases += [(f"at-home signal good {g} s in every {p} s", "flicker", (g, p))
+              for g, p in ((0.02, 0.5), (0.05, 1.0), (0.2, 1.5))]
+    cases += [("at-home signal off from power-up", "cold", None)]
+    failed = 0
+    OUT.parent.mkdir(exist_ok=True)
+    with OUT.open("a", encoding="utf-8") as out:
+        for name, kind, value in cases:
+            try:
+                row = case(plc, alarms, name, kind, value)
+            except Exception as error:  # one broken case must not hide the others
+                row = {"case": name, "result": "ERROR", "detail": repr(error)}
+            row["at"] = datetime.now().isoformat(timespec="seconds")
+            out.write(json.dumps(row) + "\n")
+            out.flush()
+            print(json.dumps(row), flush=True)
+            failed += row["result"] != "PASS"
+    print(f"{len(cases) - failed} of {len(cases)} passed", flush=True)
+    raise SystemExit(failed > 0)
+
+
+if __name__ == "__main__":
+    main()

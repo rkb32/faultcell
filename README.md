@@ -14,8 +14,9 @@ where TwinCAT NC generates every move.
 | Camera picture to PLC part record, including the pass limits and a stopped camera link | 13 parts recorded correctly; stopped link raises VISION_TIMEOUT | TwinCAT |
 | Each of the 12 faults recovered using only the Ignition screens: steps read from the Recovery page, screen buttons clicked in a browser, hands-on steps done on the simulated hardware | 12 of 12 after screen problems were fixed (a held jog button moved only briefly; it was also greyed out in one homing fault) | Ignition 8.3 + TwinCAT |
 | Part and fault records written from a live run, then compared with the PLC's counters | counts match, none missing; recovery time and every step stored for both faults | TwinCAT |
-| 12 faults detected, stopped and recovered by following `alarms.json`, ten times each | 120 of 120 | TwinCAT |
-| Factory acceptance test run by script (`commissioning/FAT.md`) | 27 rows passed, 0 failed, 9 need hardware or a person (or have a skipped test). The first run found a jam in the last 2 mm raising no alarm; the fix is tested on the PC only | TwinCAT |
+| 13 faults detected, stopped and recovered by following `alarms.json`, ten times each | 130 of 130 | TwinCAT |
+| Factory acceptance test run by script (`commissioning/FAT.md`) | 27 rows passed, 1 failed, 9 need hardware or a person. The failure is a 3 s button timer that ran late; it passed 3 of 3 run alone | TwinCAT |
+| Jams just short of a target, and the robot's at-home signal lost, flickering or off at power-up (`commissioning/tc_silent.py`) | 15 of 15 alarm and recover | TwinCAT |
 | Fanuc ARC Mate arm in RoboDK doing the robot side of the handshake; fault and lost link | parts made, both recovered; Fanuc `.LS` programs exported | RoboDK 6.2.6 + TwinCAT |
 | C++ program timing each fault over ADS | 12 of 12 logged as recovered | TwinCAT |
 | Stop button (moving and idle) and jog off a limit, on the screens | passed | Ignition 8.3 + TwinCAT |
@@ -24,10 +25,10 @@ where TwinCAT NC generates every move.
 | Ignition screens reading the running PLC over OPC UA | pallet position, part counts and a gate fault seen live | Ignition 8.3 |
 | Inspection camera (synthetic pictures) | 0 of 220 bad parts passed, 0 of 150 good rejected | PC only |
 
-Fault 13 (robot not at home, axis waiting) was added after the runs above. It has not been run on TwinCAT, in the Ignition
-screens or in the acceptance test.
+Fault 13 (robot not at home, axis waiting) was added after the drill and screen runs above. It is in the acceptance test and
+`tc_silent.py` on TwinCAT, but not in the TwinCAT drill or the Ignition screen runs.
 
-The TwinCAT drill runs predate the last control-code changes (jog interlocks, permits, stuck-move timers).
+The TwinCAT drill runs predate the last control-code changes (jog interlocks, permits, move timers, fault 13).
 
 Not done: every variant at all five moments on TwinCAT (done on the PC), importing the Rockwell file in Studio 5000, a LabVIEW
 VI, and a blind test by a person. The screen runs were made by a script, not a person. The robot targets are placeholders,
