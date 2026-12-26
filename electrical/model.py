@@ -317,7 +317,7 @@ def check_cell(p, path=TYPES_ST):
     """The robot reaches both pallet positions, stays inside the fence, and the travel matches the PLC code"""
     c, out = p.CELL, []; rx, ry = c["robot_xy"]; r = c["robot_reach"]; t = Path(path).read_text(encoding="utf-8")
     for x in (c["travel_a"], c["travel_b"]):
-        if math.hypot(rx - x, ry) > r - 50: out.append(f"robot cannot reach the pallet at {x} mm")
+        if math.hypot(rx - x, ry, c["rail_h"] + c["pallet"][2] - c["robot_base"]) > r - 50: out.append(f"robot cannot reach the pallet at {x} mm")
     room = min(rx - c["fence_x"][0], c["fence_x"][1] - rx, ry - c["fence_y"][0], c["fence_y"][1] - ry) - r
     if room < c["fence_margin"]: out.append(f"robot envelope is {room:.0f} mm from the fence")
     for name, key in (("cPosA", "travel_a"), ("cPosB", "travel_b")):

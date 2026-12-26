@@ -18,6 +18,7 @@
 | 2026-12-25 | Robot bridge and RoboDK station with a Fanuc arm; C++ fault logger; alarm journal | Each run against TwinCAT |
 | 2026-12-25 | A move that stops short now raises the following-error alarm (found by FAT row C4) | 10 new PC tests, FAT run again: 27 passed, 0 failed |
 | 2026-12-25 | Alarm 13: robot not at home while a move is commanded or the machine is stopped | PC tests; 15 of 15 cases on TwinCAT (`tc_silent.py`); FAT 27 passed, 1 failed (B10) |
+| 2026-12-25 | Robot changed to LR Mate 200iD/7L on a 600 mm pedestal so its reach stays inside the fence | 47 electrical tests; robot live check 5 of 5 on TwinCAT + RoboDK |
 
 ## Open points
 | No | Point | Needed from | By |
@@ -27,7 +28,7 @@
 | 10 | Safety design not validated | Qualified person |  |
 | 11 | No LabVIEW program built | LabVIEW installation |  |
 | 17 | FAT rows that need hardware or a person are blank, and there is no witness | A person, hardware |  |
-| 18 | Robot targets are placeholders: no pallet, gripper, reach or collision check | RoboDK station work |  |
+| 18 | Robot targets are placeholders: no chute positions, gripper, or reach and collision check. Gripper length is not in the fence margin | RoboDK station work |  |
 | 19 | FAT row B10 (stuck reset button) failed once in the full run and passed 3 of 3 alone. Likely the usermode runtime running late; not proven | Real-time runtime |  |
 | 20 | RESETTING waits with no time limit if the drive never enables (found in review, not reproduced) | Code and test |  |
 | 21 | Homing does not watch the robot at-home signal after it has started (review, not reproduced) | Code and test |  |

@@ -271,4 +271,4 @@ CALC = dict(
 # --- Simple guarded cell for the CAD model, mm ---
 CELL = dict(travel_a=100, travel_b=950, limit_neg=-30, limit_pos=1000, home=0,     # same numbers as ../plc/types.st
             pallet=(200, 200, 40), rail_h=800, fence_x=(-800, 1800), fence_y=(-500, 1700), fence_h=2000, fence_t=40, gate_x=(500, 1400),
-            robot_xy=(475, 600), robot_reach=850, robot_base=300, fence_margin=100, panel_at=(-1800, -300))
+            robot_xy=(475, 600), robot_reach=911, robot_base=600, fence_margin=100, panel_at=(-1800, -300))

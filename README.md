@@ -17,7 +17,7 @@ where TwinCAT NC generates every move.
 | 13 faults detected, stopped and recovered by following `alarms.json`, ten times each | 130 of 130 | TwinCAT |
 | Factory acceptance test run by script (`commissioning/FAT.md`) | 27 rows passed, 1 failed, 9 need hardware or a person. The failure is a 3 s button timer that ran late; it passed 3 of 3 run alone | TwinCAT |
 | Jams just short of a target, and the robot's at-home signal lost, flickering or off at power-up (`commissioning/tc_silent.py`) | 15 of 15 alarm and recover | TwinCAT |
-| Fanuc ARC Mate arm in RoboDK doing the robot side of the handshake; fault and lost link | parts made, both recovered; Fanuc `.LS` programs exported | RoboDK 6.2.6 + TwinCAT |
+| Fanuc LR Mate 200iD/7L arm in RoboDK doing the robot side of the handshake; fault and lost link | parts made, both recovered; Fanuc `.LS` programs exported | RoboDK 6.2.6 + TwinCAT |
 | C++ program timing each fault over ADS | 12 of 12 logged as recovered | TwinCAT |
 | Stop button (moving and idle) and jog off a limit, on the screens | passed | Ignition 8.3 + TwinCAT |
 | Recovery time in the Ignition alarm journal against the C++ log | all 12 recorded; 10 within 1 s, the other 2 within 1.8 s | Ignition 8.3 + TwinCAT |

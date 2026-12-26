@@ -57,6 +57,7 @@ PLANTED = [
     ("0 V earthed twice", "check_earth", second_bond),
     ("power supply without an earth wire", "check_earth", no_earth),
     ("robot envelope reaches the fence", "check_cell", lambda p: p.CELL.__setitem__("robot_reach", 1150)),
+    ("pedestal too low for the arm to reach a pallet top", "check_cell", lambda p: p.CELL.__setitem__("robot_base", 300)),
 ]
 
 
@@ -126,6 +127,9 @@ def test_cad_matches_the_source():
     c = p.CELL; pw, pd, ph = c["pallet"]; gx0, gx1 = c["gate_x"]
     cell = {"pallet at A": (c["travel_a"] - pw / 2, -pd / 2, c["rail_h"], pw, pd, ph), "pallet at B": (c["travel_b"] - pw / 2, -pd / 2, c["rail_h"], pw, pd, ph),
             "gate": (gx0, c["fence_y"][0], 0, gx1 - gx0, c["fence_t"], c["fence_h"]), "control panel": (*c["panel_at"], 500, e["w"], e["d"], e["h"])}
+    (rx, ry), r, zb = c["robot_xy"], c["robot_reach"], c["robot_base"]
+    cell["robot pedestal"] = (rx - 120, ry - 120, 0, 240, 240, zb)
+    cell["robot envelope"] = (rx - r, ry - r, max(0, zb - r), 2 * r, 2 * r, zb + r - max(0, zb - r))
     missing += [n for n, b in cell.items() if not has(b, got["cell_step"])]
     # seen from the front (-y), right-handed axes put larger x on the right, so CB1 must be left of DRV1 and in front of the wall
     assert want["CB1"][0] < want["DRV1"][0] and want["CB1"][1] < 0
@@ -134,8 +138,8 @@ def test_cad_matches_the_source():
 
 
 @pytest.mark.parametrize("change", [
-    lambda p: p.CELL.__setitem__("travel_b", 955), lambda p: p.CELL.__setitem__("gate_x", (500, 1350)),
-    lambda p: p.DEVICES["DRV1"].__setitem__("d", p.DEVICES["DRV1"]["d"] + 5)], ids=["pallet position", "gate width", "drive depth"])
+    lambda p: p.CELL.__setitem__("travel_b", 955), lambda p: p.CELL.__setitem__("robot_reach", 900), lambda p: p.CELL.__setitem__("gate_x", (500, 1350)),
+    lambda p: p.DEVICES["DRV1"].__setitem__("d", p.DEVICES["DRV1"]["d"] + 5)], ids=["pallet position", "robot reach", "gate width", "drive depth"])
 def test_outdated_cad_is_caught(monkeypatch, change):
     """The source changed but cad.py was not run again"""
     p = model.load(); change(p); monkeypatch.setattr(model, "load", lambda: p)

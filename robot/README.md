@@ -60,6 +60,11 @@ RoboDK: `python -m robot.station --robot <Fanuc .robot file>` builds the station
 `robot/programs/`, then run the bridge with `--backend robodk`. `python -m robot.check_live --backend robodk` checks it on the
 running PLC.
 
-Run on 2026-12-25 with RoboDK 6.2.6 and the Fanuc ARC Mate 120iB/10L from its library, started with `-NOUI` (the server has
-no graphics card): 5 of 5 checks passed (`commissioning/results/robot_twincat_2026-12-25.txt`). The joint targets are
-placeholders: no pallet, gripper, reach or collision check. The `.LS` programs have not run on a Fanuc controller.
+Run on 2026-12-25 with RoboDK 6.2.6 and the Fanuc LR Mate 200iD/7L from its library (911 mm reach), started with `-NOUI` (the
+server has no graphics card): 5 of 5 checks passed (`commissioning/results/robot_twincat_lrmate_2026-12-25.txt`). The first
+run used an ARC Mate 120iB/10L, which reaches past the fence in the drawings. The joint targets are placeholders: they are not
+the pallet or chute positions, and there is no gripper, reach or collision check. The `.LS` programs have not run on a Fanuc
+controller; their header says RoboDK v6.0.4 although 6.2.6 wrote them.
+
+In the CAD model the arm stands on a 600 mm pedestal, so that 911 mm from the shoulder covers the pallet top at A and B
+(checked in `electrical/model.py`). The reach is to the wrist: the flange and a gripper add to it and are not modelled.

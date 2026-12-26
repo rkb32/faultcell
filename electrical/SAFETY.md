@@ -54,8 +54,9 @@ It only monitors: `Di.xEStopOk`, `Di.xGateClosed`, `Di.xRelayOn`. It cannot hold
 `Robot.xFault` is TRUE on a fault, so a broken wire hides it. The PLC must also treat `Robot.xReady` = FALSE as not ready.
 
 ## Open points, with the fix
-1. **Gate distance.** In the CAD model the gate is 250 mm from the robot envelope. At 1600 mm/s walking speed (ISO 13855,
-   UNVERIFIED) that is 0.16 s, less than most robots need to stop. Fix: guard locking released at standstill, or a larger fence.
+1. **Gate distance.** In the CAD model the gate is 189 mm from the reach of the arm (LR Mate 200iD/7L, 911 mm to the wrist; the
+   flange and gripper add to that and are not modelled), and 400 mm from the edge of the pallet at B. At 1600 mm/s walking speed
+   (ISO 13855, UNVERIFIED) that is 0.12 s and 0.25 s, less than most robots need to stop. Fix: guard locking released at standstill, or a larger fence.
 2. **Someone inside with the gate shut.** The gate switch cannot see a person. Today only the recovery instructions cover
    this: check the area before every safety reset, personal lock on the open gate before reaching in. The drill checks
    that leaving either out is noticed. The gate lock is not energy lockout (OSHA 1910.147); the site procedure decides when
