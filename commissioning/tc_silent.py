@@ -1,7 +1,7 @@
 """On TwinCAT: the cases that once stopped the machine with no alarm.
 
-A jam just short of a target (too small for the following-error limit) and the robot's at-home signal dropping or
-flickering. Run on the TwinCAT machine; appends one line per case to results/tc_silent.jsonl."""
+A jam just short of a target (too small for the following-error limit), the robot's at-home signal dropping or
+flickering, and a drive that does not do what it is told. Run on the TwinCAT machine; appends one line per case to results/tc_silent.jsonl."""
 import json
 import sys
 import time
@@ -15,7 +15,7 @@ from drill import START_UP, Operator, wait_running  # noqa: E402
 from tc_drill import TwinCatPlc                     # noqa: E402
 
 OUT = ROOT / "commissioning" / "results" / "tc_silent.jsonl"
-FOLLOWING, NOT_AT_HOME, ABORTED = 4, 13, 9
+FOLLOWING, ROBOT, ABORTED, NOT_AT_HOME, DRIVE = 4, 8, 9, 13, 14
 
 
 def until(condition, seconds):
@@ -37,18 +37,51 @@ def flicker(plc, good, period):
     plc.write("Sim.xHomeSignalLost", True)
 
 
+def drive_case(plc, op, what):
+    """Returns the alarm the case must end with."""
+    for step in START_UP[:{"reset": 5, "homing dead": 4, "homing lost": 4}.get(what, len(START_UP))]:
+        op.do(step)
+    if what == "reset":
+        plc.write("Sim.xDriveDead", True)
+        plc.write("Hmi.xCmdReset", True)
+        return DRIVE
+    if what == "homing dead":
+        plc.write("Sim.xDriveDead", True)
+        plc.write("Hmi.xCmdHome", True)
+        return DRIVE
+    if what == "homing lost":
+        plc.write("Hmi.xCmdHome", True)
+        if not until(lambda: abs(plc.read("AxisSts.rVel")) > 20, 20):
+            raise RuntimeError("homing never moved the axis")
+        plc.write("Sim.xHomeSignalLost", True)
+        return NOT_AT_HOME
+    if not wait_running(plc, op, 2) or not until(lambda: abs(plc.read("AxisSts.rVel")) > 100, 60):
+        raise RuntimeError("the axis never moved")
+    if what == "dies":
+        plc.write("Sim.xDriveDead", True)
+        return DRIVE
+    plc.write("Sim.xDriveNoStop", True)
+    if what == "no rest after stop":
+        plc.write("Hmi.xCmdStop", True)
+        return DRIVE
+    plc.write("Sim.xRobotFault", True)
+    return ROBOT
+
+
 def case(plc, alarms, name, kind, value):
     plc.reset()
     op = Operator(plc)
     plc.run(0.5)
-    then, short = [], None
-    if kind == "cold":   # the signal is already off at power-up
+    short = None
+    if kind == "drive":
+        started = time.monotonic()
+        expected = drive_case(plc, op, value)
+    elif kind == "cold":   # the signal is already off at power-up
         expected = NOT_AT_HOME
         plc.write("Sim.xHomeSignalLost", True)
         started = time.monotonic()
         for step in START_UP[:4]:
             op.do(step)
-        then = ["HMI_HOME"]
     else:
         for step in START_UP:
             op.do(step)
@@ -81,11 +114,11 @@ def case(plc, alarms, name, kind, value):
         short = round(abs(plc.read("AxisSts.rPos") - value[0]), 2)
     row = {"case": name, "alarm": plc.read("Hmi.nFirstOut"), "expected": expected, "seconds": seconds,
            "stopped_short_mm": short}
-    plc.run(1.0)
+    plc.run(10.0 if value == "no rest after robot fault" else 1.0)   # the power is cut after 5 s
     ok = alarmed and row["alarm"] == expected and plc.read("Hmi.nState") == ABORTED
     if ok:
         op.settle()
-        for step in [*alarms[str(expected)]["steps"], *then, "HMI_RESET", "HMI_START"]:
+        for step in [*alarms[str(expected)]["steps"], "HMI_RESET", "HMI_START"]:
             op.do(step)
         ok = wait_running(plc, op, 2)
     row["violation"] = bool(plc.read("Mon.xViolation"))
@@ -101,6 +134,10 @@ def main():
     cases += [(f"at-home signal good {g} s in every {p} s", "flicker", (g, p))
               for g, p in ((0.02, 0.5), (0.05, 1.0), (0.2, 1.5))]
     cases += [("at-home signal off from power-up", "cold", None)]
+    cases += [(f"drive: {what}", "drive", what) for what in
+              ("reset", "dies", "no rest after stop", "homing dead", "homing lost", "no rest after robot fault")]
+    if sys.argv[1:] == ["drive"]:
+        cases = [c for c in cases if c[1] == "drive"]
     failed = 0
     OUT.parent.mkdir(exist_ok=True)
     with OUT.open("a", encoding="utf-8") as out:

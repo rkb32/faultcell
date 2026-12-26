@@ -173,6 +173,7 @@ VAR
     fbHoming   : FB_Homing;
     fbDwell    : FB_Delay;
     fbStuckMove : FB_Delay;
+    fbDriveOn, fbDriveStop, fbHomeAway : FB_Delay;
     fbRobotAway, fbMoveTime : FB_Delay;
     xMoveHeld : BOOL;
     eSeqOld : E_Seq;
@@ -217,7 +218,10 @@ aCond[E_Fault.ROBOT_TIMEOUT]  := fbRobot.xTimeout OR (fbRobot.xEndedEarly AND NO
 aCond[E_Fault.PART_DROPPED]   := xGripLost;
 aCond[E_Fault.VISION_TIMEOUT] := fbVision.xTimeout;
 aCond[E_Fault.VISION_NO_READ] := xNoReadStop;
-aCond[E_Fault.ROBOT_NOT_AT_HOME] := fbRobotAway.xQ OR (fbMoveTime.xQ AND xMoveHeld);
+(* Homing stops at once without the at-home signal. The alarm waits, so one bad scan does not send anyone into the cell *)
+fbHomeAway(xIn := fbHoming.xBusy AND NOT xRobotClear, rTime := cHomeAway);
+aCond[E_Fault.ROBOT_NOT_AT_HOME] := fbRobotAway.xQ OR (fbMoveTime.xQ AND xMoveHeld) OR fbHomeAway.xQ;
+aCond[E_Fault.DRIVE_FAULT] := fbDriveOn.xQ OR fbDriveStop.xQ;
 xRobotFaultOld := RobotSts.xFault;
 
 (* --- Operator commands: accepted, or refused with a reason --- *)
@@ -248,7 +252,9 @@ IF xClearReq THEN
     END_IF
 END_IF
 
-IF aCond[E_Fault.FOLLOWING] OR aCond[E_Fault.OVERTRAVEL] OR aCond[E_Fault.HOME_FAILED] THEN
+(* After a drive fault or a lost robot signal the axis is homed again: a repaired drive may have lost its position *)
+IF aCond[E_Fault.FOLLOWING] OR aCond[E_Fault.OVERTRAVEL] OR aCond[E_Fault.HOME_FAILED]
+   OR aCond[E_Fault.ROBOT_NOT_AT_HOME] OR aCond[E_Fault.DRIVE_FAULT] THEN
     xHomed := FALSE;
 END_IF
 
@@ -439,7 +445,7 @@ xStepDone := FALSE;
 CASE eState OF
     E_State.ABORTING:
         (* Controlled stop when possible; a jammed axis is switched off at once *)
-        IF fbFaults.nFirst = E_Fault.FOLLOWING THEN AxisCmd.xEnable := FALSE; END_IF
+        IF fbFaults.nFirst = E_Fault.FOLLOWING OR fbFaults.nFirst = E_Fault.DRIVE_FAULT OR fbDriveStop.xQ THEN AxisCmd.xEnable := FALSE; END_IF
         IF xStandstill THEN eState := E_State.ABORTED; END_IF
 
     E_State.ABORTED:
@@ -451,7 +457,7 @@ CASE eState OF
 
     E_State.STOPPED:
         AxisCmd.xEnable := xJog OR fbHoming.xBusy;
-        IF fbHoming.xMove THEN
+        IF fbHoming.xMove AND xRobotClear THEN
             AxisCmd.nMode := E_AxisMode.VELOCITY;
             AxisCmd.rVel := -cVelHome;
         END_IF
@@ -473,6 +479,11 @@ END_CASE
 
 fbStuckMove(xIn := eState = E_State.EXECUTE AND AxisCmd.nMode = E_AxisMode.MOVE_ABS AND xStandstill
             AND NOT xStepDone, rTime := cStuckTime);
+(* A drive that never enables, drops out or cannot stop the axis would leave the machine waiting with no alarm *)
+fbDriveOn(xIn := AxisCmd.xEnable AND NOT AxisSts.xEnabled AND (eState = E_State.RESETTING OR eState = E_State.IDLE
+          OR eState = E_State.EXECUTE OR eState = E_State.STOPPING
+          OR (eState = E_State.STOPPED AND (fbHoming.xBusy OR xJog))), rTime := cDriveTimeout);
+fbDriveStop(xIn := (eState = E_State.STOPPING OR eState = E_State.ABORTING) AND NOT xStandstill, rTime := cStopTimeout);
 (* A move is held while the robot is not home, and a robot that reports homed must read at home. Waiting either way
    would be a stop with no alarm *)
 fbRobotAway(xIn := NOT xRobotClear AND ((eState = E_State.EXECUTE AND (eSeq = E_Seq.MOVE_A OR eSeq = E_Seq.MOVE_B))

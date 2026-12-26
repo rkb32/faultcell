@@ -32,7 +32,7 @@ reports **EXPOSED**: someone reached into the cell without a lock on the gate.
 
 | Checked | Result | Where |
 |---|---|---|
-| Recovery drill: 1,020 runs, each step left out and swapped | every correct list recovers; skipping a protective step is caught | PC only |
+| Recovery drill: 1,070 runs, each step left out and swapped | every correct list recovers; skipping a protective step is caught | PC only |
 | Recovery drill: all 204 variants in 256 runs, then each correct list 10 more times | 255 of 256 match the PC in result, alarm and reason; the other differed once and matched in 6 of 6 reruns (cause not known). 130 of 130 repeats recover | TwinCAT, simulated axis |
 | Planted defect (machine restarts by itself after Clear), run on earlier code | reported UNSAFE | TwinCAT |
 | Camera picture to PLC part record, including the pass limits and a stopped camera link | 13 parts recorded correctly; stopped link raises VISION_TIMEOUT | TwinCAT |
@@ -50,7 +50,9 @@ reports **EXPOSED**: someone reached into the cell without a lock on the gate.
 | Inspection camera (synthetic pictures) | 0 of 220 bad parts passed, 0 of 150 good rejected | PC only |
 
 Fault 13 (robot not at home, axis waiting) was added after the Ignition screen runs above, so it is not in them.
-The screen, C++ and ladder comparison runs are older than the latest control-code changes.
+Fault 14 (servo drive not responding) and the alarm for losing the robot's at-home signal during homing are newer than
+every TwinCAT, Ignition, C++ and RoboDK run in this table. They have been run on the PC build only. The screen, C++ and
+ladder comparison runs are older still.
 
 Not done: every variant at all five moments on TwinCAT (done on the PC), importing the Rockwell file in Studio 5000, a LabVIEW
 VI, and a blind test by a person. The screen runs were made by a script, not a person. The robot targets are placeholders,
@@ -88,7 +90,7 @@ TwinCAT (on the TwinCAT machine, project in `C:\faultcell\tc_v2`; needs a TwinCA
 
 - `python twincat/convert.py > twincat/objects.json`: converts `plc/*.st`, which stays the only source
 - `twincat/create.ps1 -Activate`: creates and builds the project, links the NC axis and loads it
-- `twincat/check_cycle.ps1`: one cycle and a gate fault. `check_faults.ps1`: all 13 faults with recovery (about 2 minutes; not yet run with fault 13)
+- `twincat/check_cycle.ps1`: one cycle and a gate fault. `check_faults.ps1`: all 14 faults with recovery (about 2 minutes; not yet run with faults 13 and 14)
 - `plc/nc/nc_axis.st`: the NC axis block, used in place of `FB_SimAxis`
 
 Built with AI coding assistance; I set the requirements and reviewed the results. Licence: Apache-2.0 (`LICENSE`).

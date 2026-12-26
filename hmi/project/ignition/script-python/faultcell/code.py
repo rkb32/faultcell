@@ -63,6 +63,10 @@ STEP_TEXT = {
 	  "Take out the dropped part and check the gripper",
 	  "At machine"
 	 ],
+	 "REPAIR_DRIVE": [
+	  "Switch off the motor breaker, repair the servo drive or what holds the axis, switch the breaker on",
+	  "Panel door"
+	 ],
 	 "RESTART_CAMERA": [
 	  "Switch the camera off and on, then wait for its ready light",
 	  "Panel door"

@@ -30,8 +30,8 @@ ABORTED, STOPPED, IDLE, EXECUTE, STOPPING = 9, 2, 4, 6, 7
 STILL = 0.5     # mm/s, as in twincat/check_faults.ps1
 FAULTS = ("ESTOP", "GATE", "BREAKER", "FOLLOWING", "OVERTRAVEL", "HOME_FAILED", "SAFETY_RELAY", "ROBOT_FAULT",
           "ROBOT_TIMEOUT", "PART_DROPPED", "VISION_TIMEOUT", "VISION_NO_READ",
-          "ROBOT_NOT_AT_HOME")                                             # FAT C1 to C12 and C15, in order
-C_ROWS = tuple(f"C{n}" for n in (*range(1, 13), 15))
+          "ROBOT_NOT_AT_HOME", "DRIVE_FAULT")                              # FAT C1 to C12, C15 and C16, in order
+C_ROWS = tuple(f"C{n}" for n in (*range(1, 13), 15, 16))
 BLANK = {
     "A1": "a person writes the version in LOGS.md",
     "A2": "licence validity for the whole test day is not read by this script",

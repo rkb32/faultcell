@@ -129,7 +129,7 @@
             "binding": {
               "type": "expr",
               "config": {
-                "expression": "case({[default]faultcell/Hmi/nFirstOut}, 0, \"No fault\", 1, \"E-stop pressed\", 2, \"Guard gate open\", 3, \"Motor breaker tripped\", 4, \"Following error: axis blocked\", 5, \"Overtravel limit hit\", 6, \"Homing failed\", 7, \"Safety relay dropped\", 8, \"Robot fault\", 9, \"Robot did not finish its program\", 10, \"Robot lost the part\", 11, \"Camera does not answer\", 12, \"Three labels in a row not readable\", 13, \"Robot not at home, axis waiting\", \"?\")"
+                "expression": "case({[default]faultcell/Hmi/nFirstOut}, 0, \"No fault\", 1, \"E-stop pressed\", 2, \"Guard gate open\", 3, \"Motor breaker tripped\", 4, \"Following error: axis blocked\", 5, \"Overtravel limit hit\", 6, \"Homing failed\", 7, \"Safety relay dropped\", 8, \"Robot fault\", 9, \"Robot did not finish its program\", 10, \"Robot lost the part\", 11, \"Camera does not answer\", 12, \"Three labels in a row not readable\", 13, \"Robot not at home, axis waiting\", 14, \"Servo drive not responding\", \"?\")"
               }
             }
           },
@@ -137,7 +137,7 @@
             "binding": {
               "type": "expr",
               "config": {
-                "expression": "case({[default]faultcell/Hmi/nFirstOut}, 0, \"#5A5A5A\", 1, \"#2E2E2E\", 2, \"#FFFFFF\", 3, \"#FFFFFF\", 4, \"#2E2E2E\", 5, \"#FFFFFF\", 6, \"#2E2E2E\", 7, \"#FFFFFF\", 8, \"#FFFFFF\", 9, \"#2E2E2E\", 10, \"#2E2E2E\", 11, \"#FFFFFF\", 12, \"#FFFFFF\", 13, \"#2E2E2E\", \"#FFFFFF\")"
+                "expression": "case({[default]faultcell/Hmi/nFirstOut}, 0, \"#5A5A5A\", 1, \"#2E2E2E\", 2, \"#FFFFFF\", 3, \"#FFFFFF\", 4, \"#2E2E2E\", 5, \"#FFFFFF\", 6, \"#2E2E2E\", 7, \"#FFFFFF\", 8, \"#FFFFFF\", 9, \"#2E2E2E\", 10, \"#2E2E2E\", 11, \"#FFFFFF\", 12, \"#FFFFFF\", 13, \"#2E2E2E\", 14, \"#2E2E2E\", \"#FFFFFF\")"
               }
             }
           },
@@ -145,7 +145,7 @@
             "binding": {
               "type": "expr",
               "config": {
-                "expression": "case({[default]faultcell/Hmi/nFirstOut}, 0, \"#C4C4C4\", 1, \"#F2C230\", 2, \"#3F78A8\", 3, \"#C2500A\", 4, \"#F2C230\", 5, \"#C2500A\", 6, \"#F2C230\", 7, \"#C2500A\", 8, \"#C2500A\", 9, \"#F2C230\", 10, \"#F2C230\", 11, \"#3F78A8\", 12, \"#3F78A8\", 13, \"#F2C230\", \"#C2500A\")"
+                "expression": "case({[default]faultcell/Hmi/nFirstOut}, 0, \"#C4C4C4\", 1, \"#F2C230\", 2, \"#3F78A8\", 3, \"#C2500A\", 4, \"#F2C230\", 5, \"#C2500A\", 6, \"#F2C230\", 7, \"#C2500A\", 8, \"#C2500A\", 9, \"#F2C230\", 10, \"#F2C230\", 11, \"#3F78A8\", 12, \"#3F78A8\", 13, \"#F2C230\", 14, \"#F2C230\", \"#C2500A\")"
               }
             }
           }

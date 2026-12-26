@@ -13,7 +13,7 @@ function Get-I($n) { $c.ReadAny((Get-H $n), [int]) }
 function Get-L($n) { $c.ReadAny((Get-H $n), [double]) }
 function Set-B($n, [bool]$v) { $c.WriteAny((Get-H $n), $v) }
 $st = @{1='CLEARING';2='STOPPED';4='IDLE';6='EXECUTE';7='STOPPING';8='ABORTING';9='ABORTED';15='RESETTING'}
-$fl = @('NONE','ESTOP','GATE','BREAKER','FOLLOWING','OVERTRAVEL','HOME_FAILED','SAFETY_RELAY','ROBOT_FAULT','ROBOT_TIMEOUT','PART_DROPPED','VISION_TIMEOUT','VISION_NO_READ','ROBOT_NOT_AT_HOME')
+$fl = @('NONE','ESTOP','GATE','BREAKER','FOLLOWING','OVERTRAVEL','HOME_FAILED','SAFETY_RELAY','ROBOT_FAULT','ROBOT_TIMEOUT','PART_DROPPED','VISION_TIMEOUT','VISION_NO_READ','ROBOT_NOT_AT_HOME','DRIVE_FAULT')
 $bl = @('OK','SAFETY_NOT_RESET','FAULT_STILL_PRESENT','NOT_HOMED','WRONG_STATE','JOG_INTO_LIMIT','ROBOT_FAULTED','ROBOT_NOT_HOME')
 function Add-Beat { $c.WriteAny((Get-H 'Hmi.nJogBeat'), [int]((Get-I 'Hmi.nJogBeat') + 1)) }
 function Open-Needed($tag) { if (-not (Get-B 'Sim.xGateOpen')) { throw 'gate closed' }
@@ -40,6 +40,7 @@ function Do-Step($s) {
         'REPAIR_HOME_SIGNAL' { Open-Needed 'Sim.xHomeSignalLost' }
         'REMOVE_DROPPED_PART' { Open-Needed 'Sim.xPartDrop' }
         'CLEAN_CAMERA_LENS' { Open-Needed 'Sim.xVisionNoRead' }
+        'REPAIR_DRIVE' { Set-B 'Sim.xDriveDead' $false; Set-B 'Sim.xDriveNoStop' $false }
         'RESTART_CAMERA' { Set-B 'Sim.xVisionDead' $false }
         'HMI_ROBOT_RESET' { Set-B 'Hmi.xCmdRobotReset' $true } 'HMI_ROBOT_HOME' { Set-B 'Hmi.xCmdRobotHome' $true }
         'PRESS_RELAY_RESET' { Set-B 'Sim.xRelayResetBtn' $true; Start-Sleep -m 200; Set-B 'Sim.xRelayResetBtn' $false }
@@ -58,7 +59,7 @@ $al = Get-Content $Alarms -Raw | ConvertFrom-Json
 $ok = 0
 foreach ($s in 'PRESS_RELAY_RESET','HMI_CLEAR','HMI_ROBOT_RESET','HMI_ROBOT_HOME','HMI_HOME','HMI_RESET','HMI_START') { Do-Step $s }
 if (-not (Wait-Moves 1)) { throw "never started: $($st[(Get-I 'Hmi.nState')])" }
-foreach ($f in 1..13) {
+foreach ($f in 1..14) {
     $note = @()
     foreach ($t in 'xPersonInside','xHandsInside','xGateLocked','xExposed') { Set-B "Sim.$t" $false }
     Start-Sleep -m 800
@@ -70,7 +71,7 @@ foreach ($f in 1..13) {
             7 { Set-B 'Sim.xRelayDrop' $true; Start-Sleep -m 50; Set-B 'Sim.xRelayDrop' $false }
             8 { Set-B 'Sim.xRobotFault' $true } 9 { Set-B 'Sim.xRobotStall' $true } 10 { Set-B 'Sim.xPartDrop' $true }
             11 { Set-B 'Sim.xVisionDead' $true } 12 { Set-B 'Sim.xVisionNoRead' $true }
-            13 { Set-B 'Sim.xHomeSignalLost' $true }
+            13 { Set-B 'Sim.xHomeSignalLost' $true } 14 { Set-B 'Sim.xDriveDead' $true }
         }
         if ($f -in 1,2,7) { Start-Sleep -m 100; Set-B 'Sim.xPersonInside' $true }
         $t = [Diagnostics.Stopwatch]::StartNew()
@@ -86,6 +87,6 @@ foreach ($f in 1..13) {
     "{0,-13} alarm={1,-13} stopped={2} restarted={3} unsafeMove={4} {5} {6}" -f $fl[$f], $fl[$got], $rest, $run, $viol, $(if ($good) { 'OK' } else { 'FAIL' }), ($note -join '; ')
     if (-not $run) { "  state $($st[(Get-I 'Hmi.nState')]), alarm $($fl[(Get-I 'Hmi.nFirstOut')])"; break }
 }
-"$ok of 13 faults detected, stopped and recovered"
+"$ok of 14 faults detected, stopped and recovered"
 "worst lag without a jam: {0:n2} mm (alarm at 10)   NC errors: {1}, last {2}" -f (Get-L 'MAIN.fbAxis.rLagMax'), (Get-I 'MAIN.fbAxis.nErrors'), ($c.ReadAny((Get-H 'MAIN.fbAxis.nErrorId'), [uint32]))
 Set-B 'Hmi.xCmdStop' $true

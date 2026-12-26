@@ -255,7 +255,9 @@ xStartBtn := Hmi.xCmdStart;
 xHomeBtn := Hmi.xCmdRobotHome;
 xJogBtn := Hmi.xJogPos OR Hmi.xJogNeg;
 fbCell(xMovePermit := fbPanel.xMovePermit, xRobotPermit := fbPanel.xRobotPermit);
-fbAxis(xPower := fbPanel.xAxisPermit, xJam := Sim.xJam, xSlip := Sim.xSlip);
+fbAxis(xPower := fbPanel.xAxisPermit AND NOT Sim.xDriveDead, xJam := Sim.xJam, xSlip := Sim.xSlip);
+IF Sim.xDriveNoStop AND AxisSts.xEnabled
+   AND (Hmi.nState = E_State.STOPPING OR Hmi.nState = E_State.ABORTING) THEN AxisSts.rVel := 5.0; END_IF
 IF NOT Sim.xRobotExternal THEN
     fbRobotSim(xSafetyOk := Di.xRelayOn, xFaultCause := Sim.xRobotFault, xStall := Sim.xRobotStall,
                xDropPart := Sim.xPartDrop);

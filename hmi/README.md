@@ -56,6 +56,7 @@ differs by 1.8 s and VISION_TIMEOUT by 1.1 s (likely the tag rate, not checked).
 | 11 | Camera does not answer | Low | Production waits; no danger and no damage |
 | 12 | Three labels in a row not readable | Low | Production waits; labels or lens need attention |
 | 13 | Robot not at home, axis waiting | Medium | The robot may be over the pallet; the axis is held |
+| 14 | Servo drive not responding | Medium | The drive does not do what it is told; the machine is stopped |
 | - | Unexpected motion | Critical | The machine moved when it should not have. Do not run it. Call maintenance |
 <!-- end -->
 

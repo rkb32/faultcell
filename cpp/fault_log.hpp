@@ -91,8 +91,8 @@ private:
 inline const char* faultName(int32_t f) {
     static const char* const names[] = {"NONE", "ESTOP", "GATE", "BREAKER", "FOLLOWING", "OVERTRAVEL", "HOME_FAILED",
         "SAFETY_RELAY", "ROBOT_FAULT", "ROBOT_TIMEOUT", "PART_DROPPED", "VISION_TIMEOUT", "VISION_NO_READ",
-        "ROBOT_NOT_AT_HOME"};
-    return f >= 0 && f <= 13 ? names[f] : "UNKNOWN";
+        "ROBOT_NOT_AT_HOME", "DRIVE_FAULT"};
+    return f >= 0 && f <= 14 ? names[f] : "UNKNOWN";
 }
 
 // 2026-12-25T10:00:00.000Z, empty for 0

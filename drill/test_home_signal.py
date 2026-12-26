@@ -77,4 +77,4 @@ def test_signal_lost_before_robot_home(cell):
     for step in ("PRESS_RELAY_RESET", "HMI_CLEAR", "HMI_ROBOT_RESET", "HMI_ROBOT_HOME"):
         op.do(step)
     plc.run(5.0)
-    recover(plc, op, alarms, then=["HMI_HOME"])   # after power-up the axis is not homed either
+    recover(plc, op, alarms)

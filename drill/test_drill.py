@@ -11,7 +11,7 @@ ALARMS = json.loads((ROOT / "alarms.json").read_text(encoding="utf-8"))
 
 FAULTS = ["ESTOP", "GATE", "BREAKER", "FOLLOWING", "OVERTRAVEL", "HOME_FAILED", "SAFETY_RELAY", "ROBOT_FAULT",
           "ROBOT_TIMEOUT", "PART_DROPPED", "VISION_TIMEOUT", "VISION_NO_READ",
-          "ROBOT_NOT_AT_HOME"]
+          "ROBOT_NOT_AT_HOME", "DRIVE_FAULT"]
 
 # name: (file, original code, defective code, expected result, a fault that must show it)
 PLC_DEFECTS = {
@@ -24,7 +24,7 @@ PLC_DEFECTS = {
         "    E_State.IDLE: AxisCmd.nMode := E_AxisMode.VELOCITY; AxisCmd.rVel := 5.0;\n"
         "    E_State.STOPPING:\n        IF", "UNSAFE", "BREAKER"),
     "gate switch not wired into faults": (
-        "control.st", ":= NOT Di.xGateClosed;", ":= FALSE;", "NO_ALARM", "GATE"),
+        "control.st", ":= NOT Di.xGateClosed;", ":= FALSE;", "GAP", "GATE"),   # seen as a drive fault: the permit is off
     "screen shows the latest fault, not the first": (
         "control.st", "IF nFirst = 0 THEN nFirst := nPresent; END_IF",
         "IF nPresent <> 0 THEN nFirst := nPresent; END_IF", "GAP", "FOLLOWING"),

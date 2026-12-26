@@ -17,13 +17,14 @@ from tc_drill import TwinCatPlc
 URL = "http://localhost:8088/data/perspective/client/faultcell"
 FAULTS = ("ESTOP", "GATE", "BREAKER", "FOLLOWING", "OVERTRAVEL", "HOME_FAILED", "SAFETY_RELAY", "ROBOT_FAULT",
           "ROBOT_TIMEOUT", "PART_DROPPED", "VISION_TIMEOUT", "VISION_NO_READ",
-          "ROBOT_NOT_AT_HOME")
+          "ROBOT_NOT_AT_HOME", "DRIVE_FAULT")
 # The end limit each of these leaves the pallet on: a slip overshoots the exit, a dead home switch runs past home
 LIMIT_END = {"OVERTRAVEL": "far", "HOME_FAILED": "home"}
 BUTTONS = {"HMI_CLEAR": "Clear", "HMI_HOME": "Home", "HMI_ROBOT_RESET": "Robot reset",
            "HMI_ROBOT_HOME": "Robot home", "HMI_RESET": "Reset", "HMI_START": "Start"}
 # The wording on the screen, back to the thing a person would then do
 WORDS = {
+    "Switch off the motor breaker, repair the servo drive or what holds the axis, switch the breaker on": "REPAIR_DRIVE",
     "Check that nobody is inside the guarded area": "CHECK_AREA_CLEAR",
     "Turn the E-stop button to release it": "RELEASE_ESTOP",
     "Open the guard gate": "OPEN_GATE",

@@ -39,7 +39,8 @@ A refused command gives a reason code. The PLC never resets the safety relay: th
 | 10 | Robot lost the part | no |
 | 11 | Camera gave no answer in 2 s | no |
 | 12 | Three labels in a row not readable | no |
-| 13 | Robot not at home for 2 s while an axis move waits for it | no |
+| 13 | Robot not at home for 2 s while an axis move waits for it, or at-home lost for 0.2 s during homing | yes |
+| 14 | Drive not enabled 1 s after being told to, or axis not at rest 5 s after Stop or a fault; power is cut | yes |
 
 Every fault stops the robot too, and it must be homed again. A robot fault caused by the relay is not a new alarm.
 

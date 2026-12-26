@@ -100,6 +100,10 @@ class Operator:
 
     def do_repair_home_signal(self): self.reach_in("Sim.xHomeSignalLost")
 
+    def do_repair_drive(self):   # the drive sits in the panel, outside the guard
+        self.plc.write("Sim.xDriveDead", False)
+        self.plc.write("Sim.xDriveNoStop", False)
+
     def do_remove_dropped_part(self): self.reach_in("Sim.xPartDrop")
 
     def do_clean_camera_lens(self): self.reach_in("Sim.xVisionNoRead")
@@ -136,7 +140,7 @@ class Operator:
 CELL_FAULTS = {"ROBOT_FAULT": "Sim.xRobotFault", "ROBOT_TIMEOUT": "Sim.xRobotStall",
                "PART_DROPPED": "Sim.xPartDrop", "VISION_TIMEOUT": "Sim.xVisionDead",
                "VISION_NO_READ": "Sim.xVisionNoRead",
-               "ROBOT_NOT_AT_HOME": "Sim.xHomeSignalLost"}
+               "ROBOT_NOT_AT_HOME": "Sim.xHomeSignalLost", "DRIVE_FAULT": "Sim.xDriveDead"}
 
 
 def inject(plc, fault):

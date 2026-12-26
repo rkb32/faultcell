@@ -9,7 +9,8 @@ TYPE E_Fault : (
     OVERTRAVEL := 5, HOME_FAILED := 6, SAFETY_RELAY := 7,
     ROBOT_FAULT := 8, ROBOT_TIMEOUT := 9, PART_DROPPED := 10,
     VISION_TIMEOUT := 11, VISION_NO_READ := 12,
-    ROBOT_NOT_AT_HOME := 13);
+    ROBOT_NOT_AT_HOME := 13,
+    DRIVE_FAULT := 14);
 END_TYPE
 
 (* Why the last operator command was refused *)
@@ -101,6 +102,8 @@ TYPE ST_Sim : STRUCT
     xRobotFault      : BOOL;
     xRobotStall      : BOOL;
     xPartDrop        : BOOL;
+    xDriveDead       : BOOL;   (* the servo drive does not enable *)
+    xDriveNoStop     : BOOL;   (* the axis never reads at rest while a stop is in progress *)
     xHomeSignalLost  : BOOL;   (* the robot at-home signal reads FALSE wherever the arm is *)
     xVisionDead      : BOOL;
     xVisionNoRead    : BOOL;
@@ -199,7 +202,7 @@ END_VAR
 
 VAR_GLOBAL CONSTANT
     cTs          : LREAL := 0.01;   (* task cycle, s *)
-    cFaults      : DINT  := 13;
+    cFaults      : DINT  := 14;
     cPosA        : LREAL := 100.0;  (* mm *)
     cPosB        : LREAL := 950.0;
     cVelAuto     : LREAL := 400.0;  (* mm/s *)
@@ -209,6 +212,9 @@ VAR_GLOBAL CONSTANT
     cStuckTime   : LREAL := 2.0;    (* s standing still short of the target while a move is commanded *)
     cStandstill  : LREAL := 0.5;    (* mm/s *)
     cMoveTimeout : LREAL := 10.0;   (* s for one whole move; a normal one takes under 3 s *)
+    cDriveTimeout : LREAL := 1.0;   (* s for the drive to report enabled while it is told to be *)
+    cStopTimeout : LREAL := 5.0;    (* s to come to rest after Stop *)
+    cHomeAway    : LREAL := 0.2;    (* s without at-home during homing before the alarm *)
     cHomeTimeout : LREAL := 20.0;   (* s *)
     cStopGrace   : LREAL := 0.3;    (* s allowed to come to rest *)
     cJogBeat     : LREAL := 0.5;    (* s without a sign of life from the screen before jog stops *)

@@ -17,7 +17,7 @@ TAGS = ["Hmi.nState", "Hmi.nFirstOut", "Hmi.nMoves",
 PART_TAGS = TAGS[3:]
 UNKNOWN, EXECUTE = 0, 6
 STATES = {1, 2, 4, 6, 7, 8, 9, 15}
-FAULTS = set(range(1, 14))
+FAULTS = set(range(1, 15))
 CLOCK_STEP_MS = 2000
 
 
@@ -26,6 +26,8 @@ class Recorder:
         self.read, self.mono, self.wall = read, mono, wall
         self.beat_ms, self.max_pending = int(beat_s * 1000), max_pending
         self.conn = db.connect(path)
+        # a database made before these alarms existed has no definition for them
+        self.conn.execute("INSERT OR IGNORE INTO fault_def VALUES (13,'ROBOT_NOT_AT_HOME'),(14,'DRIVE_FAULT')")
         self.pending = deque()
         self.write_retries = 0
         self.bit = self.moves = None        # not known until the first good read

@@ -53,6 +53,7 @@ STEPS = {
     "FREE_ROBOT": ("Find and remove what stopped the robot", MACHINE, None),
     "REPAIR_HOME_SIGNAL": ("Repair the robot's at-home signal: robot output, cable, PLC input", MACHINE, None),
     "REMOVE_DROPPED_PART": ("Take out the dropped part and check the gripper", MACHINE, None),
+    "REPAIR_DRIVE": ("Switch off the motor breaker, repair the servo drive or what holds the axis, switch the breaker on", PANEL, None),
     "RESTART_CAMERA": ("Switch the camera off and on, then wait for its ready light", PANEL, ("VisionSts.xReady", "camera ready", "not ready")),
     "CLEAN_CAMERA_LENS": ("Clean the camera lens, then check the light and the labels", MACHINE, None),
     "PRESS_RELAY_RESET": ("Press and release the safety reset button", PANEL, ("Di.xRelayOn", "relay on", "relay off")),
@@ -82,6 +83,7 @@ PRIORITY = {
     11: ("Low", "Production waits; no danger and no damage"),
     12: ("Low", "Production waits; labels or lens need attention"),
     13: ("Medium", "The robot may be over the pallet; the axis is held"),
+    14: ("Medium", "The drive does not do what it is told; the machine is stopped"),
 }
 VIOLATION = ("Critical", "The machine moved when it should not have. Do not run it. Call maintenance")
 
