@@ -68,8 +68,9 @@ def test_every_left_out_step_is_caught_except_inspections(full):
     missed = {(r["fault"], ALARMS[n]["steps"][r["change"][1]])
               for n, r in ((str(FAULTS.index(r["fault"]) + 1), r) for r in full)
               if r["change"][0] == "omit" and r["result"] == "OK"}
-    # Only the two diagnosis steps can be left out: nothing in the machine depends on them
-    assert missed == {("BREAKER", "CHECK_MOTOR"), ("SAFETY_RELAY", "CHECK_RELAY")}
+    # Only the three diagnosis steps can be left out: nothing in the machine depends on them
+    assert missed == {("BREAKER", "CHECK_MOTOR"), ("SAFETY_RELAY", "CHECK_RELAY"),
+                      ("ROBOT_NOT_AT_HOME", "CHECK_ROBOT_POSITION")}
 
 
 @pytest.mark.parametrize("step, result", [("CHECK_AREA_CLEAR", "EXPOSED"), ("LOCK_GATE", "EXPOSED"),

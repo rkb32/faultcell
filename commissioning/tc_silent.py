@@ -27,15 +27,15 @@ def until(condition, seconds):
     return False
 
 
-def flicker(plc, good, period):
+def flicker(plc, good, period, tag="Sim.xHomeSignalLost"):
     """A loose wire, until the alarm shows or 30 s pass. Left broken afterwards, as it is not repaired."""
     end = time.monotonic() + 30
     while time.monotonic() < end and not plc.read("Hmi.nFirstOut"):
-        plc.write("Sim.xHomeSignalLost", True)
+        plc.write(tag, True)
         time.sleep(period - good)
-        plc.write("Sim.xHomeSignalLost", False)
+        plc.write(tag, False)
         time.sleep(good)
-    plc.write("Sim.xHomeSignalLost", True)
+    plc.write(tag, True)
 
 
 def drive_case(plc, op, what):
@@ -60,6 +60,9 @@ def drive_case(plc, op, what):
         raise RuntimeError("the axis never moved")
     if what == "dies":
         plc.write("Sim.xDriveDead", True)
+        return DRIVE
+    if what == "flickers":
+        flicker(plc, 0.3, 0.6, "Sim.xDriveDead")
         return DRIVE
     plc.write("Sim.xDriveNoStop", True)
     if what == "no rest after stop":
@@ -144,7 +147,7 @@ def main():
               for g, p in ((0.02, 0.5), (0.05, 1.0), (0.2, 1.5))]
     cases += [("at-home signal off from power-up", "cold", None)]
     cases += [(f"drive: {what}", "drive", what) for what in
-              ("reset", "dies", "no rest after stop", "homing dead", "homing lost", "no rest after robot fault")]
+              ("reset", "dies", "flickers", "no rest after stop", "homing dead", "homing lost", "no rest after robot fault")]
     if sys.argv[1:] == ["drive"]:
         cases = [c for c in cases if c[1] == "drive"]
     failed = 0

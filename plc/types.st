@@ -213,6 +213,8 @@ VAR_GLOBAL CONSTANT
     cStandstill  : LREAL := 0.5;    (* mm/s *)
     cMoveTimeout : LREAL := 10.0;   (* s for one whole move; a normal one takes under 3 s *)
     cDriveTimeout : LREAL := 1.0;   (* s for the drive to report enabled while it is told to be *)
+    cDriveDrops  : DINT  := 3;      (* times the drive may lose enable while told to be on; the last one is the alarm *)
+    cDriveCalm   : LREAL := 10.0;   (* s without another drop before they are forgotten *)
     cStopTimeout : LREAL := 5.0;    (* s to come to rest after Stop *)
     cHomeAway    : LREAL := 0.2;    (* s without at-home during homing before the alarm *)
     cHomeTimeout : LREAL := 20.0;   (* s *)

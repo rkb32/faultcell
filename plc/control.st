@@ -173,7 +173,9 @@ VAR
     fbHoming   : FB_Homing;
     fbDwell    : FB_Delay;
     fbStuckMove : FB_Delay;
-    fbDriveOn, fbDriveStop, fbHomeAway : FB_Delay;
+    fbDriveOn, fbDriveStop, fbDriveCalm, fbHomeAway : FB_Delay;
+    xDriveWanted, xDriveOld : BOOL;
+    nDriveDrops : DINT;
     fbRobotAway, fbMoveTime : FB_Delay;
     xMoveHeld : BOOL;
     eSeqOld : E_Seq;
@@ -221,7 +223,7 @@ aCond[E_Fault.VISION_NO_READ] := xNoReadStop;
 (* Homing stops at once without the at-home signal. The alarm waits, so one bad scan does not send anyone into the cell *)
 fbHomeAway(xIn := fbHoming.xBusy AND NOT xRobotClear, rTime := cHomeAway);
 aCond[E_Fault.ROBOT_NOT_AT_HOME] := fbRobotAway.xQ OR (fbMoveTime.xQ AND xMoveHeld) OR fbHomeAway.xQ;
-aCond[E_Fault.DRIVE_FAULT] := fbDriveOn.xQ OR fbDriveStop.xQ;
+aCond[E_Fault.DRIVE_FAULT] := fbDriveOn.xQ OR fbDriveStop.xQ OR nDriveDrops >= cDriveDrops;
 xRobotFaultOld := RobotSts.xFault;
 
 (* --- Operator commands: accepted, or refused with a reason --- *)
@@ -480,9 +482,20 @@ END_CASE
 fbStuckMove(xIn := eState = E_State.EXECUTE AND AxisCmd.nMode = E_AxisMode.MOVE_ABS AND xStandstill
             AND NOT xStepDone, rTime := cStuckTime);
 (* A drive that never enables, drops out or cannot stop the axis would leave the machine waiting with no alarm *)
-fbDriveOn(xIn := AxisCmd.xEnable AND NOT AxisSts.xEnabled AND (eState = E_State.RESETTING OR eState = E_State.IDLE
+xDriveWanted := AxisCmd.xEnable AND (eState = E_State.RESETTING OR eState = E_State.IDLE
           OR eState = E_State.EXECUTE OR eState = E_State.STOPPING
-          OR (eState = E_State.STOPPED AND (fbHoming.xBusy OR xJog))), rTime := cDriveTimeout);
+          OR (eState = E_State.STOPPED AND (fbHoming.xBusy OR xJog)));
+fbDriveOn(xIn := xDriveWanted AND NOT AxisSts.xEnabled, rTime := cDriveTimeout);
+(* A flickering enable restarts that timer for ever and would end as a jam or a homing fault, so drops are counted too.
+   Not while jogging: there the enable goes on and off with the button *)
+IF xDriveWanted AND NOT xJog AND xDriveOld AND NOT AxisSts.xEnabled THEN
+    nDriveDrops := nDriveDrops + 1;
+    fbDriveCalm(xIn := FALSE, rTime := cDriveCalm);
+ELSE
+    fbDriveCalm(xIn := nDriveDrops > 0, rTime := cDriveCalm);
+END_IF
+IF xAborted OR fbDriveCalm.xQ THEN nDriveDrops := 0; END_IF
+xDriveOld := AxisSts.xEnabled;
 fbDriveStop(xIn := (eState = E_State.STOPPING OR eState = E_State.ABORTING) AND NOT xStandstill, rTime := cStopTimeout);
 (* A move is held while the robot is not home, and a robot that reports homed must read at home. Waiting either way
    would be a stop with no alarm *)

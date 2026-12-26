@@ -263,7 +263,7 @@
               "priority": "Medium",
               "displayPath": "faultcell/Robot not at home, axis waiting",
               "priorityReason": "The robot may be over the pallet; the axis is held",
-              "recoverySteps": "OPEN_GATE,LOCK_GATE,REPAIR_HOME_SIGNAL,UNLOCK_GATE,CHECK_AREA_CLEAR,CLOSE_GATE,PRESS_RELAY_RESET,HMI_CLEAR,HMI_ROBOT_RESET,HMI_ROBOT_HOME,HMI_HOME"
+              "recoverySteps": "OPEN_GATE,LOCK_GATE,CHECK_ROBOT_POSITION,REPAIR_HOME_SIGNAL,UNLOCK_GATE,CHECK_AREA_CLEAR,CLOSE_GATE,PRESS_RELAY_RESET,HMI_CLEAR,HMI_ROBOT_RESET,HMI_ROBOT_HOME,HMI_HOME"
             },
             {
               "name": "Servo drive not responding",

@@ -55,8 +55,12 @@ STEP_TEXT = {
 	  "Find and remove what stopped the robot",
 	  "At machine"
 	 ],
+	 "CHECK_ROBOT_POSITION": [
+	  "Check where the arm is: if it is not at home, the signal is right",
+	  "At machine"
+	 ],
 	 "REPAIR_HOME_SIGNAL": [
-	  "Repair the robot's at-home signal: robot output, cable, PLC input",
+	  "If the arm is at home, repair its signal: output, cable, input",
 	  "At machine"
 	 ],
 	 "REMOVE_DROPPED_PART": [

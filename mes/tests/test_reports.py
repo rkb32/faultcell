@@ -3,7 +3,7 @@ import pytest
 
 import db
 from independent import recompute
-from simshift import T0, simulate
+from simshift import T0, script, simulate
 
 NUMBERS = ["planned_ms", "unknown_ms", "run_ms", "total", "good", "first_good", "missing"]
 RATIOS = ["availability", "performance", "quality", "first_pass_yield", "oee"]
@@ -94,3 +94,10 @@ def test_orders_after_the_day(day):
     o = {r["order_no"]: r for r in day[0].execute("SELECT * FROM v_order")}
     assert (o["WO-1"]["status"], o["WO-1"]["good"]) == ("CLOSED", 400)
     assert o["WO-2"]["status"] == "ACTIVE" and o["WO-2"]["good"] > 0
+
+
+def test_every_fault_happens(day):
+    got = {r[0] for r in day[0].execute("SELECT DISTINCT fault_id FROM fault_event")}
+    assert got == set(range(1, 15))         # E_Fault in plc/types.st
+    for seed in range(100):
+        assert {ch.get("Hmi.nFirstOut") for _, ch in script(seed)[0]} >= set(range(1, 15)), seed

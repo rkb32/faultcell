@@ -11,6 +11,6 @@
   "10": {"name": "Robot lost the part", "steps": ["OPEN_GATE", "LOCK_GATE", "REMOVE_DROPPED_PART", "UNLOCK_GATE", "CHECK_AREA_CLEAR", "CLOSE_GATE", "PRESS_RELAY_RESET", "HMI_CLEAR", "HMI_ROBOT_RESET", "HMI_ROBOT_HOME"]},
   "11": {"name": "Camera does not answer", "steps": ["RESTART_CAMERA", "HMI_CLEAR", "HMI_ROBOT_HOME"]},
   "12": {"name": "Three labels in a row not readable", "steps": ["OPEN_GATE", "LOCK_GATE", "CLEAN_CAMERA_LENS", "UNLOCK_GATE", "CHECK_AREA_CLEAR", "CLOSE_GATE", "PRESS_RELAY_RESET", "HMI_CLEAR", "HMI_ROBOT_RESET", "HMI_ROBOT_HOME"]},
-  "13": {"name": "Robot not at home, axis waiting", "steps": ["OPEN_GATE", "LOCK_GATE", "REPAIR_HOME_SIGNAL", "UNLOCK_GATE", "CHECK_AREA_CLEAR", "CLOSE_GATE", "PRESS_RELAY_RESET", "HMI_CLEAR", "HMI_ROBOT_RESET", "HMI_ROBOT_HOME", "HMI_HOME"]},
+  "13": {"name": "Robot not at home, axis waiting", "steps": ["OPEN_GATE", "LOCK_GATE", "CHECK_ROBOT_POSITION", "REPAIR_HOME_SIGNAL", "UNLOCK_GATE", "CHECK_AREA_CLEAR", "CLOSE_GATE", "PRESS_RELAY_RESET", "HMI_CLEAR", "HMI_ROBOT_RESET", "HMI_ROBOT_HOME", "HMI_HOME"]},
   "14": {"name": "Servo drive not responding", "steps": ["REPAIR_DRIVE", "HMI_CLEAR", "HMI_ROBOT_HOME", "HMI_HOME"]}
 }

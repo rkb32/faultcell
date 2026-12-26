@@ -44,15 +44,21 @@ def script(seed):
     # One fault takes over from another before the machine ran again
     ev += [(10800, {"Hmi.nState": 8, "Hmi.nFirstOut": 4}), (10801, {"Hmi.nState": 9}),
            (10860, {"Hmi.nState": 1, "Hmi.nFirstOut": 0}), (10861, {"Hmi.nState": 2})]
+    ev += [(10870, {"Hmi.nState": 8, "Hmi.nFirstOut": 12}), (10871, {"Hmi.nState": 9}),
+           (10880, {"Hmi.nState": 1, "Hmi.nFirstOut": 0}), (10881, {"Hmi.nState": 2})]
     fault(ev, 10890, 11060, 6)
     ev += [(14400, {"Hmi.nState": 7}), (14401, {"Hmi.nState": 2})]
     fault(ev, 15600, 17100, 3)          # starts inside the break, ends after it
     ev += [(29110, {"Hmi.nState": 7}), (29111, {"Hmi.nState": 2})]
+    # the faults not staged above, each placed at least once. A second generator, so times and parts stay as before
+    rare = [5, 7, 9, 10, 11, 13, 14]
+    random.Random(f"faults {seed}").shuffle(rare)
     slot = 600
     while slot < 28000:
         dur = rng.randint(30, 600)
         if all(slot + dur + 10 < a or slot - 10 > b for a, b in KEEP_FREE):
-            fault(ev, slot, slot + dur, rng.randint(1, 12))
+            f = rng.randint(1, 12)
+            fault(ev, slot, slot + dur, rare.pop() if rare else f)
             slot += dur
         slot += rng.randint(700, 2000)
     ev.sort(key=lambda e: e[0])
