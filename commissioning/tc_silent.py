@@ -16,6 +16,7 @@ from tc_drill import TwinCatPlc                     # noqa: E402
 
 OUT = ROOT / "commissioning" / "results" / "tc_silent.jsonl"
 FOLLOWING, ROBOT, ABORTED, NOT_AT_HOME, DRIVE = 4, 8, 9, 13, 14
+NOT_HOMED = 3   # E_Block
 
 
 def until(condition, seconds):
@@ -118,9 +119,17 @@ def case(plc, alarms, name, kind, value):
     ok = alarmed and row["alarm"] == expected and plc.read("Hmi.nState") == ABORTED
     if ok:
         op.settle()
-        for step in [*alarms[str(expected)]["steps"], "HMI_RESET", "HMI_START"]:
+        steps = [*alarms[str(expected)]["steps"], "HMI_RESET", "HMI_START"]
+        if value == "no rest after robot fault":
+            # The power cut loses the home position and alarm 8 has no Home step: Reset must say so (open point 26)
+            for step in alarms[str(expected)]["steps"] + ["HMI_RESET"]:
+                op.do(step)
+            row["reset_refused_not_homed"] = plc.read("Hmi.nBlock") == NOT_HOMED
+            ok = row["reset_refused_not_homed"]
+            steps = ["HMI_HOME", "HMI_RESET", "HMI_START"]
+        for step in steps:
             op.do(step)
-        ok = wait_running(plc, op, 2)
+        ok = ok and wait_running(plc, op, 2)
     row["violation"] = bool(plc.read("Mon.xViolation"))
     row["result"] = "PASS" if ok and not row["violation"] else "FAIL"
     return row

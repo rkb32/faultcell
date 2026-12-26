@@ -12,6 +12,7 @@ from plc import LocalPlc
 ROOT = Path(__file__).resolve().parent.parent
 SO = Path.home() / "faultcell-tools" / "cell.so"
 STOPPED, IDLE, ABORTED, ROBOT, NOT_AT_HOME, DRIVE = 2, 4, 9, 8, 13, 14
+NOT_HOMED = 3   # E_Block
 
 
 @pytest.fixture
@@ -118,3 +119,10 @@ def test_axis_never_rests_after_another_fault(cell):
     plc.run(10.0)
     assert plc.read("Hmi.nState") == ABORTED   # the power was cut; the first alarm stays
     assert plc.read("Hmi.nFirstOut") == ROBOT
+    op.settle()
+    for step in [*alarms[str(ROBOT)]["steps"], "HMI_RESET"]:
+        op.do(step)
+    assert plc.read("Hmi.nBlock") == NOT_HOMED   # the power cut lost the home position: open point 26
+    for step in ["HMI_HOME", "HMI_RESET", "HMI_START"]:
+        op.do(step)
+    assert wait_running(plc, op, 2)

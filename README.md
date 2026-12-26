@@ -40,7 +40,7 @@ reports **EXPOSED**: someone reached into the cell without a lock on the gate.
 | Part and fault records written from a live run, then compared with the PLC's counters | counts match, none missing; recovery time and every step stored for both faults | TwinCAT |
 | 13 faults detected, stopped and recovered by following `alarms.json`, ten times each | 130 of 130 | TwinCAT |
 | Factory acceptance test run by script (`commissioning/FAT.md`) | 27 rows passed, 1 failed, 9 need hardware or a person. The failure is a 3 s button timer that ran late; it passed 3 of 3 run alone | TwinCAT |
-| Jams just short of a target, and the robot's at-home signal lost, flickering or off at power-up (`commissioning/tc_silent.py`) | 15 of 15 alarm and recover | TwinCAT |
+| Stops that once had no alarm: late jams, the robot's at-home signal lost, and a drive that does not respond (`commissioning/tc_silent.py`, current code) | 21 of 21 alarm and recover; in one, Reset first says the axis is not homed (open point 26) | TwinCAT |
 | Fanuc LR Mate 200iD/7L arm in RoboDK doing the robot side of the handshake; fault and lost link | parts made, both recovered; Fanuc `.LS` programs exported | RoboDK 6.2.6 + TwinCAT |
 | C++ program timing each fault over ADS | 12 of 12 logged as recovered | TwinCAT |
 | Stop button (moving and idle) and jog off a limit, on the screens | passed | Ignition 8.3 + TwinCAT |
@@ -51,8 +51,8 @@ reports **EXPOSED**: someone reached into the cell without a lock on the gate.
 
 Fault 13 (robot not at home, axis waiting) was added after the Ignition screen runs above, so it is not in them.
 Fault 14 (servo drive not responding) and the alarm for losing the robot's at-home signal during homing are newer than
-every TwinCAT, Ignition, C++ and RoboDK run in this table. They have been run on the PC build only. The screen, C++ and
-ladder comparison runs are older still.
+the full drill, factory acceptance, Ignition, C++ and RoboDK runs in this table. On TwinCAT they have only had the targeted
+cases in `commissioning/tc_silent.py`. The screen, C++ and ladder comparison runs are older still.
 
 Not done: every variant at all five moments on TwinCAT (done on the PC), importing the Rockwell file in Studio 5000, a LabVIEW
 VI, and a blind test by a person. The screen runs were made by a script, not a person. The robot targets are placeholders,

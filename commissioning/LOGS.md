@@ -19,7 +19,7 @@
 | 2026-12-25 | A move that stops short now raises the following-error alarm (found by FAT row C4) | 10 new PC tests, FAT run again: 27 passed, 0 failed |
 | 2026-12-25 | Alarm 13: robot not at home while a move is commanded or the machine is stopped | PC tests; 15 of 15 cases on TwinCAT (`tc_silent.py`); FAT 27 passed, 1 failed (B10) |
 | 2026-12-25 | Robot changed to LR Mate 200iD/7L on a 600 mm pedestal so its reach stays inside the fence | 47 electrical tests; robot live check 5 of 5 on TwinCAT + RoboDK |
-| 2026-12-26 | Alarm 14: drive not enabled, or axis not coming to rest. Alarm 13 also when at-home is lost during homing. Both now need homing again (open points 20 to 22, then a second review) | PC tests; TwinCAT not yet |
+| 2026-12-26 | Alarm 14: drive not enabled, or axis not coming to rest. Alarm 13 also when at-home is lost during homing. Both now need homing again (open points 20 to 22, then a second review) | PC tests; 6 drive cases on TwinCAT (`tc_silent.py drive`): 5 passed first time, the sixth showed open point 26 and the test now expects it. Then all 21 cases of `tc_silent.py` passed |
 
 ## Open points
 | No | Point | Needed from | By |
@@ -34,7 +34,7 @@
 | 23 | Alarm 13 recovery steps do not ask the operator to check where the arm is | Recovery steps |  |
 | 24 | `mes/simshift.py` only makes faults 1 to 12 | Code |  |
 | 25 | A drive enable that flickers faster than 1 s shows as a jam (alarm 4) after 10 s, with the wrong steps (review, not reproduced) | Code and test |  |
-| 26 | Any other alarm raised while the axis is not homed has no Home step; Reset then refuses with NOT_HOMED | Recovery steps |  |
+| 26 | An alarm raised while the axis is not homed (during homing, or the power cut after an axis that will not stop) has no Home step; Reset then refuses with NOT_HOMED | Recovery steps |  |
 | 27 | The 1 s drive enable limit has only run against a simulated axis; a real drive with a brake may need longer | A real drive |  |
 
 ## Handover
