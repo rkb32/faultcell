@@ -64,7 +64,7 @@ STEP_TEXT = {
 	  "At machine"
 	 ],
 	 "REPAIR_DRIVE": [
-	  "Switch off the motor breaker, repair the servo drive or what holds the axis, switch the breaker on",
+	  "Breaker off, repair the drive or free the axis, breaker on",
 	  "Panel door"
 	 ],
 	 "RESTART_CAMERA": [
@@ -132,14 +132,19 @@ def recovery_times(hours=8):
 		for name, began, ended in sorted(found.values(), key=lambda r: r[1] or 0) if began is not None]
 
 
-def steps(fault):
+def steps(fault, homeNeeded=False):
 	"""Rows for the recovery list. The steps come from the alarm itself, the wording from the step code."""
 	if not fault:
 		return []
 	config = system.tag.getConfiguration(ROOT + "Hmi/nFirstOut", False)[0]
 	for alarm in config.get("alarms", []):
 		if int(float(alarm["setpointA"])) == int(fault):
-			codes = str(alarm["recoverySteps"]).split(",") + LAST_STEPS
+			codes = str(alarm["recoverySteps"]).split(",")
+			# An alarm can strike while the axis is not homed. Reset would be refused, so say what to press.
+			# Its own list homes the axis otherwise, and then the robot is already home at this point.
+			if "HMI_HOME" not in codes and homeNeeded:
+				codes.append("HMI_HOME")
+			codes += LAST_STEPS
 			return [dict(nr=i + 1, code=c, text=STEP_TEXT[c][0], place=STEP_TEXT[c][1]) for i, c in enumerate(codes)]
 	return [dict(nr=1, code="", text="No instructions are stored for fault %s. Call maintenance" % fault, place="")]
 

@@ -20,14 +20,15 @@ const numberFormat=(v,f)=>Number(v).toFixed((f.split(".")[1]||"").length);
 const t=n=>{if(!(n in tags))throw Error("no tag "+n);return tags[n]};
 const run=(e,p)=>new Function("t","p","if_","case_","numberFormat","isGood","max","min","return "+e)(t,p,if_,case_,numberFormat,isGood,max,min);
 const problems=[]; let page=location.hash.slice(1)||"/", fault=0;
-function steps(f){ if(!f)return []; const a=D.alarms.find(a=>a.setpointA===f);
-  return a.recoverySteps.split(",").concat(D.last).map((c,i)=>({nr:i+1,code:c,text:D.steps[c][0],place:D.steps[c][1]})); }
+function steps(f,home){ if(!f)return []; const a=D.alarms.find(a=>a.setpointA===f), c=a.recoverySteps.split(",");
+  if(home&&!c.includes("HMI_HOME"))c.push("HMI_HOME");
+  return c.concat(D.last).map((c,i)=>({nr:i+1,code:c,text:D.steps[c][0],place:D.steps[c][1]})); }
 function draw(name,p,x,y){ const v=D.views[name], box=document.createElement("div"); box.className="v";
   Object.assign(box.style,{left:x+"px",top:y+"px",width:v.w+"px",height:v.h+"px",background:v.back});
   for(const it of v.items){ const props=JSON.parse(JSON.stringify(it.props)); let [l,tp,w,h]=it.box, show=true;
     for(const [k,e] of Object.entries(it.expr)){ let val; try{val=run(e,p)}catch(x){problems.push(name+"/"+it.name+" "+k+": "+x.message);continue}
       if(k==="props.text")props.text=val; else if(k==="props.enabled")props.enabled=val; else if(k==="meta.visible")show=val;
-      else if(k==="position.x")l=val; else if(k==="steps")props.instances=steps(val); else props.style[k.split(".").pop()]=val; }
+      else if(k==="position.x")l=val; else if(k==="steps")props.instances=steps(Math.floor(val/2),val%2===1); else props.style[k.split(".").pop()]=val; }
     if(!show)continue;
     if(it.kind==="ia.display.view"){box.append(draw(props.path,{},l,tp));continue}
     const el=document.createElement(it.kind==="ia.input.button"?"button":it.kind==="ia.navigation.link"?"a":"div"); el.className="i";
@@ -48,7 +49,7 @@ function lamp(){ const st=tags["Hmi/nState"], ok=tags["Di/xEStopOk"]&&tags["Di/x
    "Panel/xAmber":st===4||(tags["Di/xEStopOk"]&&tags["Di/xGateClosed"]&&!tags["Di/xRelayOn"]),"Panel/xHorn":f});
   tags["Panel/xMovePermit"]=tags["Panel/xAxisPermit"]&&!!tags["RobotSts/xAtHome"]; tags["Panel/xRobotPermit"]=ok&&Math.abs(tags["AxisSts/rPos"]-100)<1; }
 function situation(n){ fault=n; Object.assign(tags,D.zero); for(const k in tags) if(k.startsWith("Di/")) tags[k]=true; tags["Di/xHomeSwitch"]=false;
-  Object.assign(tags,{"Hmi/nState":n?D.states.ABORTED:D.states.EXECUTE,"Hmi/nFirstOut":n,"Recovery/nFault":n,"Hmi/xHomed":![4,5,6].includes(n),"Hmi/xRobotHomed":!n,
+  Object.assign(tags,{"Hmi/nState":n?D.states.ABORTED:D.states.EXECUTE,"Hmi/nFirstOut":n,"Recovery/nFault":n,"Hmi/xHomed":![4,5,6].includes(n),"Recovery/xHomeNeeded":[4,5,6].includes(n),"Hmi/xRobotHomed":!n,
    "Hmi/nGood":41,"Hmi/nReject":3,"Hmi/nNoRead":1,"Hmi/nMoves":92,"AxisSts/rPos":n===5?1004.2:n?441.5:612.8,"AxisSts/xEnabled":!n,"RobotSts/xReady":!n,"RobotSts/xAtHome":n!==9,
    "VisionSts/xReady":n!==11,"Part/nSerial":45,"Part/nCode":7301,"Part/nResult":1,"Part/rCycle":9.84});
   if(n===1)tags["Di/xEStopOk"]=false; if(n===2)tags["Di/xGateClosed"]=false; if(n===3)tags["Di/xBreakerOk"]=false;

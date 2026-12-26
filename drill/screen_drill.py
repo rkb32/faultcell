@@ -24,7 +24,7 @@ BUTTONS = {"HMI_CLEAR": "Clear", "HMI_HOME": "Home", "HMI_ROBOT_RESET": "Robot r
            "HMI_ROBOT_HOME": "Robot home", "HMI_RESET": "Reset", "HMI_START": "Start"}
 # The wording on the screen, back to the thing a person would then do
 WORDS = {
-    "Switch off the motor breaker, repair the servo drive or what holds the axis, switch the breaker on": "REPAIR_DRIVE",
+    "Breaker off, repair the drive or free the axis, breaker on": "REPAIR_DRIVE",
     "Check that nobody is inside the guarded area": "CHECK_AREA_CLEAR",
     "Turn the E-stop button to release it": "RELEASE_ESTOP",
     "Open the guard gate": "OPEN_GATE",

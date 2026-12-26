@@ -53,7 +53,7 @@ STEPS = {
     "FREE_ROBOT": ("Find and remove what stopped the robot", MACHINE, None),
     "REPAIR_HOME_SIGNAL": ("Repair the robot's at-home signal: robot output, cable, PLC input", MACHINE, None),
     "REMOVE_DROPPED_PART": ("Take out the dropped part and check the gripper", MACHINE, None),
-    "REPAIR_DRIVE": ("Switch off the motor breaker, repair the servo drive or what holds the axis, switch the breaker on", PANEL, None),
+    "REPAIR_DRIVE": ("Breaker off, repair the drive or free the axis, breaker on", PANEL, None),
     "RESTART_CAMERA": ("Switch the camera off and on, then wait for its ready light", PANEL, ("VisionSts.xReady", "camera ready", "not ready")),
     "CLEAN_CAMERA_LENS": ("Clean the camera lens, then check the light and the labels", MACHINE, None),
     "PRESS_RELAY_RESET": ("Press and release the safety reset button", PANEL, ("Di.xRelayOn", "relay on", "relay off")),
@@ -324,7 +324,7 @@ def views(enums, tags, const, faults, panel):
     v.add("ia.display.flex-repeater", "Steps", 24, 194, 760, 440,
           {"path": "Step", "direction": "column", "useDefaultViewWidth": True, "useDefaultViewHeight": True,
            "instances": [], "style": {"backgroundColor": PANEL_BG, "border": f"1px solid {LINE}"}},
-          {"steps": "Recovery.nFault"})
+          {"steps": "Recovery.nFault * 2 + if(Recovery.xHomeNeeded, 1, 0)"})
     v.label("Lockout", 24, 640, 760, 44, "Before reaching into the machine, follow the site lockout procedure. "
             "The safety reset button on the panel is never pressed by this screen.", size=14, color=MUTED)
     v.panel("Last", 808, 106, 368, 128, "Last command")
@@ -448,7 +448,9 @@ def make_tags(tags, faults, panel, enums):
                     "tags": [opc(n, "BOOL", f"MAIN.fbPanel.{n}", note) for n, note in panel.items()]})
     folders.append({"name": "Recovery", "tagType": "Folder", "tags": [
         {"name": "nFault", "tagType": "AtomicTag", "valueSource": "memory", "dataType": "Int4", "value": 0,
-         "documentation": "Fault being recovered from. Stays after Clear, until the machine runs again"}]})
+         "documentation": "Fault being recovered from. Stays after Clear, until the machine runs again"},
+        {"name": "xHomeNeeded", "tagType": "AtomicTag", "valueSource": "memory", "dataType": "Boolean", "value": False,
+         "documentation": "The axis lost its position during this recovery. Stays until the machine runs again"}]})
     find = {f["name"] + "/" + t["name"]: t for f in folders for t in f["tags"]}
     find["Hmi/nFirstOut"]["alarms"] = [
         alarm(f["name"], int(k), *PRIORITY[int(k)], recoverySteps=",".join(f["steps"])) for k, f in faults.items()]
@@ -462,8 +464,18 @@ def make_tags(tags, faults, panel, enums):
     keep = "[~]" + FOLDER + "/Recovery/nFault"
     find["Hmi/nFirstOut"]["eventScripts"] = [{"eventid": "valueChanged", "script":
         f'\tif currentValue.value:\n\t\tsystem.tag.writeAsync(["{keep}"], [currentValue.value])'}]
+    need = "[~]" + FOLDER + "/Recovery/xHomeNeeded"
     find["Hmi/nState"]["eventScripts"] = [{"eventid": "valueChanged", "script":
-        f'\tif currentValue.value == {enums["E_State"]["EXECUTE"]}:\n\t\tsystem.tag.writeAsync(["{keep}"], [0])'}]
+        f'\tif currentValue.value == {enums["E_State"]["EXECUTE"]}:\n'
+        f'\t\tsystem.tag.writeAsync(["{keep}", "{need}"], [0, False])'}]
+    # Both ways round: the fault can show before or after the axis reports its position lost
+    homed, first = "[~]" + FOLDER + "/Hmi/xHomed", "[~]" + FOLDER + "/Hmi/nFirstOut"
+    # (nFirstOut is looked at too, in case the copy in Recovery/nFault has not been written yet)
+    find["Hmi/xHomed"]["eventScripts"] = [{"eventid": "valueChanged", "script":
+        f'\tif not currentValue.value and any(v.value for v in system.tag.readBlocking(["{keep}", "{first}"])):\n'
+        f'\t\tsystem.tag.writeAsync(["{need}"], [True])'}]
+    find["Hmi/nFirstOut"]["eventScripts"][0]["script"] += (
+        f'\n\t\tif not system.tag.readBlocking(["{homed}"])[0].value:\n\t\t\tsystem.tag.writeAsync(["{need}"], [True])')
     return {"name": FOLDER, "tagType": "Folder", "tags": folders}
 
 
@@ -497,14 +509,19 @@ def recovery_times(hours=8):
 		for name, began, ended in sorted(found.values(), key=lambda r: r[1] or 0) if began is not None]
 
 
-def steps(fault):
+def steps(fault, homeNeeded=False):
 	"""Rows for the recovery list. The steps come from the alarm itself, the wording from the step code."""
 	if not fault:
 		return []
 	config = system.tag.getConfiguration(ROOT + "Hmi/nFirstOut", False)[0]
 	for alarm in config.get("alarms", []):
 		if int(float(alarm["setpointA"])) == int(fault):
-			codes = str(alarm["recoverySteps"]).split(",") + LAST_STEPS
+			codes = str(alarm["recoverySteps"]).split(",")
+			# An alarm can strike while the axis is not homed. Reset would be refused, so say what to press.
+			# Its own list homes the axis otherwise, and then the robot is already home at this point.
+			if "HMI_HOME" not in codes and homeNeeded:
+				codes.append("HMI_HOME")
+			codes += LAST_STEPS
 			return [dict(nr=i + 1, code=c, text=STEP_TEXT[c][0], place=STEP_TEXT[c][1]) for i, c in enumerate(codes)]
 	return [dict(nr=1, code="", text="No instructions are stored for fault %s. Call maintenance" % fault, place="")]
 
@@ -545,10 +562,10 @@ def component(item):
     config = {}
     for prop, expr in item["expr"].items():
         if prop == "steps":   # the list is built by the script library from the alarm configuration
-            tag = ignition(expr).strip("{}")
+            # "fault * 2 + 1 if Home is needed": one number, so either change builds the list again
             config["props.instances"] = {"binding": {
-                "type": "tag", "config": {"mode": "direct", "tagPath": tag, "fallbackDelay": 2.5},
-                "transforms": [{"type": "script", "code": "\treturn faultcell.steps(value)"}]}}
+                "type": "expr", "config": {"expression": ignition(expr)},
+                "transforms": [{"type": "script", "code": "\treturn faultcell.steps(value // 2, value % 2 == 1)"}]}}
         else:
             config[prop] = {"binding": {"type": "expr", "config": {"expression": ignition(expr)}}}
     if config:

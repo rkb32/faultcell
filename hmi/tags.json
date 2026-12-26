@@ -76,7 +76,13 @@
           "dataType": "Boolean",
           "opcServer": "TwinCAT",
           "opcItemPath": "ns=4;s=GVL.Hmi.xHomed",
-          "readOnly": true
+          "readOnly": true,
+          "eventScripts": [
+            {
+              "eventid": "valueChanged",
+              "script": "\tif not currentValue.value and any(v.value for v in system.tag.readBlocking([\"[~]faultcell/Recovery/nFault\", \"[~]faultcell/Hmi/nFirstOut\"])):\n\t\tsystem.tag.writeAsync([\"[~]faultcell/Recovery/xHomeNeeded\"], [True])"
+            }
+          ]
         },
         {
           "name": "xHoming",
@@ -116,7 +122,7 @@
           "eventScripts": [
             {
               "eventid": "valueChanged",
-              "script": "\tif currentValue.value == 6:\n\t\tsystem.tag.writeAsync([\"[~]faultcell/Recovery/nFault\"], [0])"
+              "script": "\tif currentValue.value == 6:\n\t\tsystem.tag.writeAsync([\"[~]faultcell/Recovery/nFault\", \"[~]faultcell/Recovery/xHomeNeeded\"], [0, False])"
             }
           ]
         },
@@ -273,7 +279,7 @@
           "eventScripts": [
             {
               "eventid": "valueChanged",
-              "script": "\tif currentValue.value:\n\t\tsystem.tag.writeAsync([\"[~]faultcell/Recovery/nFault\"], [currentValue.value])"
+              "script": "\tif currentValue.value:\n\t\tsystem.tag.writeAsync([\"[~]faultcell/Recovery/nFault\"], [currentValue.value])\n\t\tif not system.tag.readBlocking([\"[~]faultcell/Hmi/xHomed\"])[0].value:\n\t\t\tsystem.tag.writeAsync([\"[~]faultcell/Recovery/xHomeNeeded\"], [True])"
             }
           ]
         },
@@ -1127,6 +1133,14 @@
               "displayPath": "faultcell/recovery/Servo drive not responding"
             }
           ]
+        },
+        {
+          "name": "xHomeNeeded",
+          "tagType": "AtomicTag",
+          "valueSource": "memory",
+          "dataType": "Boolean",
+          "value": false,
+          "documentation": "The axis lost its position during this recovery. Stays until the machine runs again"
         }
       ]
     }

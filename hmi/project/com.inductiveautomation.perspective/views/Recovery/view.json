@@ -141,16 +141,14 @@
         "propConfig": {
           "props.instances": {
             "binding": {
-              "type": "tag",
+              "type": "expr",
               "config": {
-                "mode": "direct",
-                "tagPath": "[default]faultcell/Recovery/nFault",
-                "fallbackDelay": 2.5
+                "expression": "{[default]faultcell/Recovery/nFault} * 2 + if({[default]faultcell/Recovery/xHomeNeeded}, 1, 0)"
               },
               "transforms": [
                 {
                   "type": "script",
-                  "code": "\treturn faultcell.steps(value)"
+                  "code": "\treturn faultcell.steps(value // 2, value % 2 == 1)"
                 }
               ]
             }

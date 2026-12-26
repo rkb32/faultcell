@@ -126,6 +126,15 @@ def test_shown_steps_come_from_alarms_json(good):
     assert "Call maintenance" in space["steps"](99)[0]["text"]
 
 
+def test_home_is_listed_when_the_axis_lost_its_position(good):
+    space, _ = library(good["tags"])
+    for number, fault in good["alarms"].items():
+        codes = [r["code"] for r in space["steps"](int(number), True)]
+        own = fault["steps"] if "HMI_HOME" in fault["steps"] else fault["steps"] + ["HMI_HOME"]
+        assert codes == own + build.LAST_STEPS
+        assert codes.count("HMI_HOME") == 1
+
+
 def test_library_writes_only_command_bits(good):
     space, written = library(good["tags"])
     space["command"]("xCmdReset")
