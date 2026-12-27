@@ -115,6 +115,12 @@ TYPE ST_Sim : STRUCT
     xVisionExternal  : BOOL;   (* a real camera program writes VisionSts, the simulated one is off *)
     xExposed         : BOOL;   (* latched: power on with a person inside, or reaching in without the lock *)
     xRobotExternal   : BOOL;   (* a robot program outside the PLC writes RobotSts, the simulated one is off *)
+    (* Second causes of an alarm, for drill/causes.py. Added at the end so older tag maps keep their order *)
+    xEStopWire       : BOOL;   (* the PLC's E-stop input reads open with the button out *)
+    xGateSwitch      : BOOL;   (* the PLC's gate input reads open with the gate shut *)
+    xLimitWire       : BOOL;   (* broken wire on the far limit switch *)
+    xMotorShort      : BOOL;   (* the breaker trips again as soon as the motor gets power *)
+    xBadLabels       : BOOL;   (* the labels are unreadable, the lens is fine *)
 END_STRUCT END_TYPE
 
 (* Independent motion monitor, latched in the PLC so a short movement cannot be missed *)

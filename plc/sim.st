@@ -227,11 +227,12 @@ fbRelay(xCh1 := NOT Sim.xEStopPressed AND NOT Sim.xGateOpen,
         xCh2 := NOT Sim.xEStopPressed AND NOT Sim.xGateOpen,
         xResetBtn := Sim.xRelayResetBtn, xDrop := Sim.xRelayDrop);
 IF (Sim.xPersonInside AND fbRelay.xOn) OR (Sim.xHandsInside AND NOT Sim.xGateLocked) THEN Sim.xExposed := TRUE; END_IF
-Di.xEStopOk    := NOT Sim.xEStopPressed;
-Di.xGateClosed := NOT Sim.xGateOpen;
+Di.xEStopOk    := NOT Sim.xEStopPressed AND NOT Sim.xEStopWire;
+Di.xGateClosed := NOT Sim.xGateOpen AND NOT Sim.xGateSwitch;
 Di.xRelayOn    := fbRelay.xOn;
+IF Sim.xMotorShort AND AxisSts.xEnabled THEN Sim.xBreakerTrip := TRUE; END_IF
 Di.xBreakerOk  := NOT Sim.xBreakerTrip;
-Di.xLimitPosOk := fbAxis.rPhys < 1000.0;
+Di.xLimitPosOk := fbAxis.rPhys < 1000.0 AND NOT Sim.xLimitWire;
 Di.xLimitNegOk := fbAxis.rPhys > -30.0;
 Di.xHomeSwitch := fbAxis.rPhys <= 0.0 AND NOT Sim.xHomeSwitchBroken;
 Di.xResetBtn   := Sim.xRelayResetBtn;
@@ -264,7 +265,7 @@ IF NOT Sim.xRobotExternal THEN
 END_IF
 IF Sim.xHomeSignalLost THEN RobotSts.xAtHome := FALSE; END_IF   (* the simulated robot has just written it *)
 IF NOT Sim.xVisionExternal THEN
-    fbCamera(xDead := Sim.xVisionDead, xNoRead := Sim.xVisionNoRead, xReject := Sim.xVisionReject);
+    fbCamera(xDead := Sim.xVisionDead, xNoRead := Sim.xVisionNoRead OR Sim.xBadLabels, xReject := Sim.xVisionReject);
 END_IF
 fbMon(xStartBtn := xStartBtn, xHomeBtn := xHomeBtn, xJogBtn := xJogBtn, xRobotMoving := RobotSts.xMoving, xRobotAway := RobotSts.xAway);
 END_PROGRAM

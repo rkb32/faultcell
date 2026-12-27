@@ -28,7 +28,7 @@ STEP_TEXT = {
 	  "At machine"
 	 ],
 	 "CHECK_MOTOR": [
-	  "Find out why the motor breaker tripped: motor, cable, blocked load",
+	  "Keep the breaker off and lock it off before touching anything, then check the motor, cable and load. Do not reach past the guard: call maintenance",
 	  "At machine"
 	 ],
 	 "RESET_BREAKER": [
@@ -68,7 +68,7 @@ STEP_TEXT = {
 	  "At machine"
 	 ],
 	 "REPAIR_DRIVE": [
-	  "Breaker off, repair the drive or free the axis, breaker on",
+	  "Breaker off and locked, check there is no voltage, repair the drive, unlock, breaker on. Do not reach in: if the axis is stuck, call maintenance",
 	  "Panel door"
 	 ],
 	 "RESTART_CAMERA": [

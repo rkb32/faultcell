@@ -1,0 +1,52 @@
+{
+  "sources": ".",
+  "alarm_tag": "Hmi.nAlarm",
+  "alarm_enum": "E_PressAlarm",
+  "start": ["HMI_START"],
+  "restart": ["HMI_START"],
+  "running": {"Hmi.nState": 2},
+  "progress": "Hmi.nParts",
+  "busy": {"Hmi.nState": 4},
+  "delays": [0.1, 0.7, 1.3, 1.8],
+
+  "steps": {
+    "OPEN_GUARD": [{"set": "Sim.xGuardOpen", "to": true}],
+    "CLOSE_GUARD": [{"set": "Sim.xGuardOpen", "to": false}],
+    "INSERT_BLOCK": [{"require": {"Sim.xGuardOpen": true}, "else": "the guard is closed"},
+                     {"set": "Sim.xBlockIn", "to": true}],
+    "REMOVE_BLOCK": [{"require": [{"Sim.xGuardOpen": true}, {"Sim.xBlockIn": false}], "else": "the guard is closed"},
+                     {"set": "Sim.xBlockIn", "to": false}],
+    "REMOVE_PART": [{"require": {"Sim.xGuardOpen": true}, "else": "the guard is closed"},
+                    {"set": "Sim.xHandsIn", "to": true}, {"wait": 0.1},
+                    {"set": "Sim.xJam", "to": false}, {"set": "Sim.xHandsIn", "to": false}],
+    "REPAIR_TOP_SENSOR": [{"require": {"Sim.xGuardOpen": true}, "else": "the guard is closed"},
+                          {"set": "Sim.xHandsIn", "to": true}, {"wait": 0.1},
+                          {"set": "Sim.xTopBroken", "to": false}, {"set": "Sim.xHandsIn", "to": false}],
+    "CHECK_AIR_GAUGE": [],
+    "RESTORE_AIR": [{"set": "Sim.xAirLost", "to": false}],
+    "HMI_RESET": [{"set": "Hmi.xCmdReset", "to": true}, {"wait": 0.05}],
+    "HMI_RETRACT": [{"set": "Hmi.xCmdRetract", "to": true}, {"wait": 0.05}],
+    "HMI_START": [{"set": "Hmi.xCmdStart", "to": true}, {"wait": 0.05}]
+  },
+
+  "faults": {
+    "GUARD_OPEN": [{"set": "Sim.xGuardOpen", "to": true}],
+    "RAM_STALL": [{"set": "Sim.xJam", "to": true}],
+    "LOW_AIR": [{"set": "Sim.xAirLost", "to": true}],
+    "TOP_SENSOR": [{"set": "Sim.xTopBroken", "to": true}]
+  },
+
+  "alarms": {
+    "GUARD_OPEN": ["CLOSE_GUARD", "HMI_RESET", "HMI_RETRACT"],
+    "RAM_STALL": ["OPEN_GUARD", "INSERT_BLOCK", "REMOVE_PART", "REMOVE_BLOCK", "CLOSE_GUARD", "HMI_RESET", "HMI_RETRACT"],
+    "LOW_AIR": ["CHECK_AIR_GAUGE", "RESTORE_AIR", "HMI_RESET", "HMI_RETRACT"],
+    "TOP_SENSOR": ["OPEN_GUARD", "INSERT_BLOCK", "REPAIR_TOP_SENSOR", "REMOVE_BLOCK", "CLOSE_GUARD", "HMI_RESET", "HMI_RETRACT"]
+  },
+
+  "unsafe": [
+    {"name": "ram moving with the guard open", "when": {"Sim.xGuardOpen": true, "Sim.xRamMoving": true}},
+    {"name": "ram driven onto the safety block", "when": {"Sim.xBlockIn": true, "Sim.xRamMoving": true}},
+    {"name": "hands under the ram without the safety block", "when": {"Sim.xHandsIn": true, "Sim.xBlockIn": false},
+     "only_as_written": true}
+  ]
+}

@@ -62,6 +62,21 @@ our own model and does not feed back into NC. This is not a validated safety fun
 
 ![The guarded cell in the CAD model](electrical/out/cad_cell.png)
 
+## Added checks (PC simulation only)
+
+All run on the PC test build, not TwinCAT. None has been tried by an operator or engineer.
+
+| Tool | What it does | Result and limit |
+|---|---|---|
+| `drill/causes.py` | sets off an alarm from a second cause, then follows its steps | the written steps fix none of six, as expected; with the repair added, four of five recover. Alarm 5 homes the axis before the robot and can stick. The causes are invented |
+| `drill/changes.py` | says which alarms or protective steps a change broke | |
+| `drill/suggest.py`, `mcp_server/` | offers step lists that pass the drill, for an engineer to approve | tried with a fake AI command only |
+| `drill/auto_recovery.py` | lists screen buttons worth reviewing for automation | passing in simulation does not make a step safe to automate |
+| `byo/` | the same drill on a second, small machine (a press) | written by the same author as the runner |
+| `web/` | picks the alarm from a description and shows the approved steps; checks a step list for risky order | word matching; it can pick wrong or decline. Listens on this computer only |
+| `drill/jam_warning.py` | learned early jam warning | no better than a fixed limit |
+| `ml/voraus_check.py` | learned motor-current model on real robot data ([voraus-AD](https://github.com/vorausrobotik/voraus-ad-dataset), non-commercial, not included) | **failed**: caught 1 % of added friction and weight faults; a limit by program step caught 15 % |
+
 | Folder | Content |
 |---|---|
 | `plc/`, `drill/`, `alarms.json` | control code, the drill, the recovery steps |
@@ -70,6 +85,7 @@ our own model and does not feed back into NC. This is not a validated safety fun
 | `vision/`, `robot/` | simulated inspection camera, robot bridge and RoboDK station |
 | `cpp/` | fault timing logger over ADS |
 | `labview/` | pass/fail screen for a saved fault log |
+| `byo/`, `web/`, `mcp_server/`, `ml/` | the added checks above |
 | `electrical/` | schematics, panel layout, CAD, calculations, safety notes |
 | `mes/` | orders, part records, SQL reports |
 | `commissioning/` | plan, start-up, I/O checkout, acceptance test, logs |

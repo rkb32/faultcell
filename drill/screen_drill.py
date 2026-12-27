@@ -24,14 +24,14 @@ BUTTONS = {"HMI_CLEAR": "Clear", "HMI_HOME": "Home", "HMI_ROBOT_RESET": "Robot r
            "HMI_ROBOT_HOME": "Robot home", "HMI_RESET": "Reset", "HMI_START": "Start"}
 # The wording on the screen, back to the thing a person would then do
 WORDS = {
-    "Breaker off, repair the drive or free the axis, breaker on": "REPAIR_DRIVE",
+    "Breaker off and locked, check there is no voltage, repair the drive, unlock, breaker on. Do not reach in: if the axis is stuck, call maintenance": "REPAIR_DRIVE",
     "Check that nobody is inside the guarded area": "CHECK_AREA_CLEAR",
     "Turn the E-stop button to release it": "RELEASE_ESTOP",
     "Open the guard gate": "OPEN_GATE",
     "Leave the guarded area and close the gate": "CLOSE_GATE",
     "Hang your personal lock on the open gate": "LOCK_GATE",
     "Take your lock off the gate": "UNLOCK_GATE",
-    "Find out why the motor breaker tripped: motor, cable, blocked load": "CHECK_MOTOR",
+    "Keep the breaker off and lock it off before touching anything, then check the motor, cable and load. Do not reach past the guard: call maintenance": "CHECK_MOTOR",
     "Switch the motor breaker back on": "RESET_BREAKER",
     "Remove what blocks the pallet": "REMOVE_JAM",
     "Clean or replace the home switch": "REPAIR_HOME_SWITCH",

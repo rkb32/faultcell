@@ -110,6 +110,13 @@ class Operator:
 
     def do_restart_camera(self): self.plc.write("Sim.xVisionDead", False)  # breaker outside the guard
 
+    # Repairs for the second causes (drill/causes.py). Not in alarms.json: a technician's work
+    def do_repair_estop_wiring(self): self.reach_in("Sim.xEStopWire")
+    def do_repair_gate_switch(self): self.reach_in("Sim.xGateSwitch")
+    def do_repair_motor(self): self.reach_in("Sim.xMotorShort")
+    def do_repair_limit_wiring(self): self.reach_in("Sim.xLimitWire")
+    def do_replace_labels(self): self.reach_in("Sim.xBadLabels")
+
     def do_press_relay_reset(self):
         self.plc.write("Sim.xRelayResetBtn", True)
         self.plc.run(0.2)
@@ -143,9 +150,22 @@ CELL_FAULTS = {"ROBOT_FAULT": "Sim.xRobotFault", "ROBOT_TIMEOUT": "Sim.xRobotSta
                "ROBOT_NOT_AT_HOME": "Sim.xHomeSignalLost", "DRIVE_FAULT": "Sim.xDriveDead"}
 
 
+# Another way to break the machine: name -> (the alarm it should raise, what goes wrong in the simulation)
+CAUSES = {
+    "ESTOP_WIRE": ("ESTOP", "Sim.xEStopWire"),
+    "GATE_SWITCH": ("GATE", "Sim.xGateSwitch"),
+    "MOTOR_SHORT": ("BREAKER", "Sim.xMotorShort"),
+    "LIMIT_WIRE": ("OVERTRAVEL", "Sim.xLimitWire"),
+    "ROBOT_LINK_LOST": ("ROBOT_FAULT", "Sim.xRobotExternal"),
+    "BAD_LABELS": ("VISION_NO_READ", "Sim.xBadLabels"),
+}
+
+
 def inject(plc, fault):
     """Break the simulated machine. Knows nothing about alarms or recovery steps."""
-    if fault == "ESTOP":
+    if fault in CAUSES:
+        plc.write(CAUSES[fault][1], True)
+    elif fault == "ESTOP":
         plc.write("Sim.xEStopPressed", True)
     elif fault == "GATE":
         plc.write("Sim.xGateOpen", True)
@@ -227,7 +247,7 @@ def run_case(case, plc=None):
     plc.run(case["delay"])
     # what the machine was doing when it broke, to compare one kind of PLC with another
     out["phase"] = [plc.read("Hmi.nSeq"), round(plc.read("AxisSts.rPos"))]
-    inject(plc, case["fault"])
+    inject(plc, case.get("cause") or case["fault"])
     waited = 0.0
     while plc.read("Hmi.nFirstOut") == 0 and waited < ALARM_TIMEOUT:
         plc.run(0.05)
