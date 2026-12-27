@@ -70,4 +70,5 @@ A lost browser is bounded by the 5 s limit (about 250 mm). A real machine needs 
 In Ignition 8.3.11 the Overview screen showed live values from TwinCAT, including a gate fault.
 On 2026-12-24 all 12 faults were recovered from the Recovery screen with `drill/screen_drill.py` (screen buttons clicked in a
 browser), and Overview, Diagnostics and Production showed live values. The Stop button and the far-end jog were checked in a later run.
-Alarm 13 was added later and has not been run in Ignition.
+On 2026-12-26 all 14 faults and both Stop cases passed the same way, and an alarm on an axis that had lost its position
+listed Home and recovered (`commissioning/home_step.py`).

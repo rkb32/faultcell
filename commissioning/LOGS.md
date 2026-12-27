@@ -20,9 +20,9 @@
 | 2026-12-25 | Alarm 13: robot not at home while a move is commanded or the machine is stopped | PC tests; 15 of 15 cases on TwinCAT (`tc_silent.py`); FAT 27 passed, 1 failed (B10) |
 | 2026-12-25 | Robot changed to LR Mate 200iD/7L on a 600 mm pedestal so its reach stays inside the fence | 47 electrical tests; robot live check 5 of 5 on TwinCAT + RoboDK |
 | 2026-12-26 | Alarm 14: drive not enabled, or axis not coming to rest. Alarm 13 also when at-home is lost during homing. Both now need homing again (open points 20 to 22, then a second review) | PC tests; 6 drive cases on TwinCAT (`tc_silent.py drive`): 5 passed first time, the sixth showed open point 26 and the test now expects it. Then all 21 cases of `tc_silent.py` passed |
-| 2026-12-26 | Recovery screen adds a Home step when the axis has lost its position (was open point 26) | PC screen tests; not run in Ignition |
-| 2026-12-26 | Alarm 13 steps now include a check of where the arm is, before the signal repair, so a correct signal is not repaired (was open point 23) | PC drill and screen tests; not run in Ignition |
-| 2026-12-26 | A flickering drive enable raises alarm 14 at the third drop. It showed as a jam while moving, as failed homing while homing, and as nothing in Idle (was open point 25) | 6 PC tests that failed before the change; not run on TwinCAT |
+| 2026-12-26 | Recovery screen adds a Home step when the axis has lost its position (was open point 26) | PC screen tests; run in Ignition with TwinCAT, recovered |
+| 2026-12-26 | Alarm 13 steps now include a check of where the arm is, before the signal repair, so a correct signal is not repaired (was open point 23) | PC drill and screen tests; run in Ignition with TwinCAT, recovered |
+| 2026-12-26 | A flickering drive enable raises alarm 14 at the third drop. It showed as a jam while moving, as failed homing while homing, and as nothing in Idle (was open point 25) | 6 PC tests that failed before the change; TwinCAT silent-stop cases 22 of 22 |
 
 ## Open points
 | No | Point | Needed from | By |

@@ -36,11 +36,11 @@ reports **EXPOSED**: someone reached into the cell without a lock on the gate.
 | Recovery drill: all 204 variants in 256 runs, then each correct list 10 more times | 255 of 256 match the PC in result, alarm and reason; the other differed once and matched in 6 of 6 reruns (cause not known). 130 of 130 repeats recover | TwinCAT, simulated axis |
 | Planted defect (machine restarts by itself after Clear), run on earlier code | reported UNSAFE | TwinCAT |
 | Camera picture to PLC part record, including the pass limits and a stopped camera link | 13 parts recorded correctly; stopped link raises VISION_TIMEOUT | TwinCAT |
-| Each of the 12 faults recovered using only the Ignition screens: steps read from the Recovery page, screen buttons clicked in a browser, hands-on steps done on the simulated hardware | 12 of 12 after screen problems were fixed (a held jog button moved only briefly; it was also greyed out in one homing fault) | Ignition 8.3 + TwinCAT |
+| Each of the 14 faults recovered using only the Ignition screens (current code): steps read from the Recovery page, screen buttons clicked in a browser, hands-on steps done on the simulated hardware | 14 of 14 (earlier runs found two screen problems, since fixed: a held jog button moved only briefly, and it was greyed out in one homing fault) | Ignition 8.3 + TwinCAT |
 | Part and fault records written from a live run, then compared with the PLC's counters | counts match, none missing; recovery time and every step stored for both faults | TwinCAT |
 | 13 faults detected, stopped and recovered by following `alarms.json`, ten times each | 130 of 130 | TwinCAT |
 | Factory acceptance test run by script (`commissioning/FAT.md`) | 27 rows passed, 1 failed, 9 need hardware or a person. The failure is a 3 s button timer that ran late; it passed 3 of 3 run alone | TwinCAT |
-| Stops that once had no alarm: late jams, the robot's at-home signal lost, and a drive that does not respond (`commissioning/tc_silent.py`, current code; includes a flickering drive enable) | 22 of 22 alarm and recover; in one, Reset first says the axis is not homed (the Recovery screen now lists Home for this; not yet run in Ignition) | TwinCAT |
+| Stops that once had no alarm: late jams, the robot's at-home signal lost, and a drive that does not respond (`commissioning/tc_silent.py`, current code; includes a flickering drive enable) | 22 of 22 alarm and recover; in one, Reset first says the axis is not homed (the Recovery screen lists Home for this, and recovered it in Ignition) | TwinCAT |
 | Fanuc LR Mate 200iD/7L arm in RoboDK doing the robot side of the handshake; fault and lost link | parts made, both recovered; Fanuc `.LS` programs exported | RoboDK 6.2.6 + TwinCAT |
 | C++ program timing each fault over ADS | 12 of 12 logged as recovered | TwinCAT |
 | Stop button (moving and idle) and jog off a limit, on the screens | passed | Ignition 8.3 + TwinCAT |
@@ -49,10 +49,9 @@ reports **EXPOSED**: someone reached into the cell without a lock on the gate.
 | Ignition screens reading the running PLC over OPC UA | pallet position, part counts and a gate fault seen live | Ignition 8.3 |
 | Inspection camera (synthetic pictures) | 0 of 220 bad parts passed, 0 of 150 good rejected | PC only |
 
-Fault 13 (robot not at home, axis waiting) was added after the Ignition screen runs above, so it is not in them.
-Fault 14 (servo drive not responding) and the alarm for losing the robot's at-home signal during homing are newer than
-the full drill, factory acceptance, Ignition, C++ and RoboDK runs in this table. On TwinCAT they have only had the targeted
-cases in `commissioning/tc_silent.py`. The screen, C++ and ladder comparison runs are older still.
+Faults 13 and 14 are newer than the full drill, factory acceptance, alarm journal, C++ and RoboDK runs in this table.
+On TwinCAT they have had the targeted cases in `commissioning/tc_silent.py` and the Ignition screen run above. The C++ and
+ladder comparison runs are older still.
 
 Not done: every variant at all five moments on TwinCAT (done on the PC), importing the Rockwell file in Studio 5000, a LabVIEW
 VI, and a blind test by a person. The screen runs were made by a script, not a person. The robot targets are placeholders,
