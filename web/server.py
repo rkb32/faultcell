@@ -49,11 +49,11 @@ esc = html.escape
 
 def chat_html(text, alarms, wording):
     reply = matcher.answer(text, alarms)
-    note = f'<p class="warn">{esc(LOCKOUT)}</p>'
     if reply["alarm"] is None:
-        return f"<p><strong>{esc(reply['message'])}</strong></p>{note}"
+        return f"<p><strong>{esc(reply['message'])}</strong></p>"
     steps = "".join(f"<li><code>{esc(s)}</code> {esc(wording.get(s, ''))}</li>" for s in reply["steps"])
-    return (f"{note}<h3>Alarm {esc(reply['alarm'])}: {esc(reply['name'])}</h3>"
+    return (f'<p class="warn">{esc(LOCKOUT)}</p><h3>'
+            f"Alarm {esc(reply['alarm'])}: {esc(reply['name'])}</h3>"
             f"<p>Check this name matches the alarm on the screen. If not, or if the machine does not restart, "
             f"{matcher.CALL}.</p><ol>{steps}</ol><p>The drill then presses Reset and Start (SPEC.md).</p>")
 

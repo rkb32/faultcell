@@ -144,8 +144,13 @@ class Web(unittest.TestCase):
         self.assertIn(server.LOCKOUT, body)
         for text in ["my hand is stuck", "something odd", "jam " * 200 + "my hand"]:
             body = self.request("POST", "/chat", {"text": text})[1]
-            self.assertIn(server.LOCKOUT, body)
+            self.assertNotIn(server.LOCKOUT, body)
             self.assertNotIn("<li><code>", body)
+
+    def test_emergency_reply_has_no_lockout_note(self):
+        body = self.request("POST", "/chat", {"text": "my hand is stuck"})[1]
+        self.assertIn(server.html.escape(matcher.EMERGENCY), body)
+        self.assertNotIn(server.LOCKOUT, body)
 
     def test_input_is_escaped(self):
         attack = '"><script>alert(1)</script></textarea>'

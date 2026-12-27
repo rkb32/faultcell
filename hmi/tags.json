@@ -183,7 +183,7 @@
               "priority": "High",
               "displayPath": "faultcell/Overtravel limit hit",
               "priorityReason": "Position was lost: the machine moved further than it knew",
-              "recoverySteps": "JOG_OFF_LIMIT,HMI_CLEAR,HMI_HOME,HMI_ROBOT_HOME"
+              "recoverySteps": "JOG_OFF_LIMIT,HMI_CLEAR,HMI_ROBOT_HOME,HMI_HOME"
             },
             {
               "name": "Homing failed",

@@ -188,6 +188,7 @@ def prompt_for(name, current, words, failures):
             + "".join(f"- {cause or 'main fault'}: {r['result']} {r['detail']}\n" for cause, r in failures.items())
             + f"Allowed steps: {json.dumps(words)}\n"
             "Keep every gate, lock, safety relay reset and CHECK_ step, in order. Reset and Start are added for you.\n"
+            'Each step must be one of the allowed step codes, copied exactly. No sentences, no other words.\n'
             'Answer with JSON only: {"candidates": [["STEP", "..."]]}\n')
 
 

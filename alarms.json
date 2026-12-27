@@ -3,7 +3,7 @@
   "2": {"name": "Guard gate open", "steps": ["CHECK_AREA_CLEAR", "CLOSE_GATE", "PRESS_RELAY_RESET", "HMI_CLEAR", "HMI_ROBOT_RESET", "HMI_ROBOT_HOME"]},
   "3": {"name": "Motor breaker tripped", "steps": ["CHECK_MOTOR", "RESET_BREAKER", "HMI_CLEAR", "HMI_ROBOT_HOME"]},
   "4": {"name": "Following error: axis blocked", "steps": ["OPEN_GATE", "LOCK_GATE", "REMOVE_JAM", "UNLOCK_GATE", "CHECK_AREA_CLEAR", "CLOSE_GATE", "PRESS_RELAY_RESET", "HMI_CLEAR", "HMI_HOME", "HMI_ROBOT_RESET", "HMI_ROBOT_HOME"]},
-  "5": {"name": "Overtravel limit hit", "steps": ["JOG_OFF_LIMIT", "HMI_CLEAR", "HMI_HOME", "HMI_ROBOT_HOME"]},
+  "5": {"name": "Overtravel limit hit", "steps": ["JOG_OFF_LIMIT", "HMI_CLEAR", "HMI_ROBOT_HOME", "HMI_HOME"]},
   "6": {"name": "Homing failed", "steps": ["OPEN_GATE", "LOCK_GATE", "REPAIR_HOME_SWITCH", "UNLOCK_GATE", "CHECK_AREA_CLEAR", "CLOSE_GATE", "PRESS_RELAY_RESET", "JOG_OFF_LIMIT", "HMI_CLEAR", "HMI_HOME", "HMI_ROBOT_RESET", "HMI_ROBOT_HOME"]},
   "7": {"name": "Safety relay dropped", "steps": ["CHECK_RELAY", "CHECK_AREA_CLEAR", "PRESS_RELAY_RESET", "HMI_CLEAR", "HMI_ROBOT_RESET", "HMI_ROBOT_HOME"]},
   "8": {"name": "Robot fault", "steps": ["OPEN_GATE", "LOCK_GATE", "CLEAR_ROBOT_COLLISION", "UNLOCK_GATE", "CHECK_AREA_CLEAR", "CLOSE_GATE", "PRESS_RELAY_RESET", "HMI_CLEAR", "HMI_ROBOT_RESET", "HMI_ROBOT_HOME"]},

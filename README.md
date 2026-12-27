@@ -68,14 +68,16 @@ All run on the PC test build, not TwinCAT. None has been tried by an operator or
 
 | Tool | What it does | Result and limit |
 |---|---|---|
-| `drill/causes.py` | sets off an alarm from a second cause, then follows its steps | the written steps fix none of six, as expected; with the repair added, four of five recover. Alarm 5 homes the axis before the robot and can stick. The causes are invented |
+| `drill/causes.py` | sets off an alarm from a second cause, then follows its steps | the written steps fix none of six, as expected; with the repair added, five of five recover. It found that alarm 5 homed the axis before the robot and could stick; the step order is fixed (checked on PC only; the TwinCAT and Ignition runs above used the old order). The causes are invented |
 | `drill/changes.py` | says which alarms or protective steps a change broke | |
-| `drill/suggest.py`, `mcp_server/` | offers step lists that pass the drill, for an engineer to approve | tried with a fake AI command only |
+| `drill/suggest.py`, `mcp_server/` | offers step lists that pass the drill, for an engineer to approve | run once with a real model on one alarm: its lists were refused by the safety checks and plain search found the fix. The MCP server was used once by a real client |
 | `drill/auto_recovery.py` | lists screen buttons worth reviewing for automation | passing in simulation does not make a step safe to automate |
 | `byo/` | the same drill on a second, small machine (a press) | written by the same author as the runner |
 | `web/` | picks the alarm from a description and shows the approved steps; checks a step list for risky order | word matching; it can pick wrong or decline. Listens on this computer only |
 | `drill/jam_warning.py` | learned early jam warning | no better than a fixed limit |
 | `ml/voraus_check.py` | learned motor-current model on real robot data ([voraus-AD](https://github.com/vorausrobotik/voraus-ad-dataset), non-commercial, not included) | **failed**: caught 1 % of added friction and weight faults; a limit by program step caught 15 % |
+| `ml/voraus_v2.py` | second look at the same test runs: a temporal network fed commanded motion only, each whole run scored | **failed** again: caught 28-30 % of added friction and weight faults at about 2 % false alarms; a limit by program step and time caught 38 % at 3.8 %. The network predicts normal current best but detects less. Whole-run scoring was chosen after seeing the first failure |
+| `ml/alarm_rank.py` | ranks which alarm codes come in the next hour, on real packaging-machine logs ([ALPI](https://data.mendeley.com/datasets/4nhx2x67cd/1), CC BY 4.0, not included) | learned model **failed** its bar: mean average precision 0.671 against 0.661 for counting what followed the last alarm (needed +0.02). Use the counts. Not this cell's alarms |
 
 | Folder | Content |
 |---|---|

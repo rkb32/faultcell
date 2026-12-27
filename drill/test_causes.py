@@ -20,6 +20,4 @@ def test_cause_raises_its_alarm_and_stays_safe(results, cause):
 
 def test_the_real_repair_recovers_every_cause(good_so):
     bad = [(r["cause"], r["result"], r["detail"]) for r in causes.run(ALARMS, good_so, repaired=True) if r["result"] != "OK"]
-    # Known finding, left visible: alarm 5 homes the axis before the robot, which fails if the arm is still out
-    assert {cause for cause, _, _ in bad} == {"LIMIT_WIRE"}, bad
-    assert all("ROBOT_NOT_HOME" in detail for _, _, detail in bad), bad
+    assert not bad, bad
