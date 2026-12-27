@@ -126,6 +126,8 @@ def validate(machine):
             if kinds[0] == "require":
                 condition(action["require"])
             if kinds[0] == "hold":
+                if "until" not in action:
+                    errors.append(f"{where}: hold needs 'until'")
                 condition(action.get("until", {}))
 
     tag(machine["alarm_tag"])
@@ -133,7 +135,9 @@ def validate(machine):
     condition(machine["running"])
     condition(machine.get("busy", []))
     for rule in machine["unsafe"]:
-        condition(rule["when"])
+        if "name" not in rule or "when" not in rule:
+            errors.append(f"unsafe rule needs 'name' and 'when': {rule}")
+        condition(rule.get("when", {}))
     for name, items in machine["steps"].items():
         actions(name, items)
     names = set(enums.get(machine["alarm_enum"], {}).values()) - {"NONE"}
@@ -335,6 +339,8 @@ def report(results, machine, names):
                         else "REVIEW: not required by the machine")
                 print(f"    {step}: {note}")
         for change in dict.fromkeys(r["change"] for r in mine if r["change"][0] != "none"):
+            if change[1] >= len(steps):  # the wrong alarm was shown and it has fewer steps
+                continue
             hit = [r for r in mine if r["change"] == change]
             verb = f"{'left out' if change[0] == 'omit' else 'swapped with next'}: {steps[change[1]]}"
             unsafe = [r for r in hit if r["result"] == "UNSAFE"]

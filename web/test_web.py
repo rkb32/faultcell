@@ -186,6 +186,25 @@ class Web(unittest.TestCase):
         connection.close()
         return response.status, body
 
+    def test_other_sites_cannot_post(self):
+        own = f"http://{server.HOST}:{self.server.server_address[1]}"
+        form = {"text": "the guard door is open"}
+        self.assertEqual(self.request("POST", "/chat", form, {"Origin": "http://evil.example"})[0], 403)
+        self.assertEqual(self.request("POST", "/chat", form, {"Origin": "null"})[0], 403)
+        self.assertEqual(self.request("POST", "/chat", form, {"Origin": own})[0], 200)
+
+    def test_ai_steps_stay_folded_until_someone_says_it_is_safe(self):
+        run_model, server.run_model = server.run_model, lambda cmd, prompt: "1: 8"
+        try:
+            ai = server.chat_html("robot hit Dave", ALARMS, {}, ["x"])
+            other = server.chat_html("Роботу плохо", ALARMS, {}, ["x"])
+        finally:
+            server.run_model = run_model
+        self.assertLess(ai.index(server.GATE), ai.index("<ol>"))
+        self.assertIn("<details><summary>", ai)
+        self.assertNotIn("<ol>", other)
+        self.assertNotIn("<details>", server.chat_html("the guard door is open", ALARMS, {}))
+
     def test_bound_to_loopback(self):
         self.assertEqual(self.server.server_address[0], "127.0.0.1")
 

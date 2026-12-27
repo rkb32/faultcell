@@ -23,6 +23,7 @@ MAX_BODY = 200_000
 MAX_LOG_BODY = 3_000_000  # an alarm log is longer than an alarm list
 AI_TIMEOUT = 30  # seconds
 AI_NOTE = "AI picked this, check the alarm on the screen."
+GATE = "Nobody is hurt and nobody is inside the guard: show the steps"
 FALLBACK_NOTE = "The AI did not give a usable answer, so the word matcher was used."
 CSP = ("default-src 'none'; style-src 'unsafe-inline'; script-src 'nonce-upload'; form-action 'self'; "
        "frame-ancestors 'none'; base-uri 'none'")
@@ -94,7 +95,9 @@ def ai_answer(text, alarms, cmd):
     """(reply, note). The model only chooses a number, 0 or E; all wording comes from matcher and alarms.json."""
     words = matcher.normalise(text)
     # emergencies, questions about getting round a protection, empty and overlong text never reach the model
+    # other alphabets neither: the emergency rule cannot read them
     if (not text.strip() or len(text) > matcher.MAX_TEXT or matcher.emergency(words)
+            or any(c.isalpha() and not c.isascii() for c in text)
             or re.search(rf"\b({matcher.DANGER})", words)):
         return matcher.answer(text, alarms), ""
     out = run_model(cmd, llm_match.prompt(alarms, [" ".join(text.split())]))
@@ -110,14 +113,18 @@ def ai_answer(text, alarms, cmd):
 
 def chat_html(text, alarms, wording, ai_cmd=None):
     reply, note = ai_answer(text, alarms, ai_cmd) if ai_cmd else (matcher.answer(text, alarms), "")
+    from_model = note == AI_NOTE
     note = f'<p class="warn">{esc(note)}</p>' if note else ""
     if reply["alarm"] is None:
         return f"{note}<p><strong>{esc(reply['message'])}</strong></p>"
     steps = "".join(f"<li><code>{esc(s)}</code> {esc(wording.get(s, ''))}</li>" for s in reply["steps"])
+    body = f"<ol>{steps}</ol><p>The drill then presses Reset and Start (SPEC.md).</p>"
+    if from_model:  # the model has no unknown-word guard, so a person says it is safe before steps show
+        body = f"<p><strong>{esc(matcher.IF_HURT)}</strong></p><details><summary>{esc(GATE)}</summary>{body}</details>"
     return (f'{note}<p class="warn">{esc(LOCKOUT)}</p><h3>'
             f"Alarm {esc(reply['alarm'])}: {esc(reply['name'])}</h3>"
             f"<p>Check this name matches the alarm on the screen. If not, or if the machine does not restart, "
-            f"{matcher.CALL}.</p><ol>{steps}</ol><p>The drill then presses Reset and Start (SPEC.md).</p>")
+            f"{matcher.CALL}.</p>{body}")
 
 
 def check_html(text):
@@ -180,6 +187,14 @@ class Handler(BaseHTTPRequestHandler):
         self.send_error(403)
         return False
 
+    def same_origin(self):
+        """A browser names the page that sent a POST; another site's form must not trigger anything."""
+        port = self.server.server_address[1]
+        if self.headers.get("Origin") in (None, f"http://{HOST}:{port}", f"http://localhost:{port}"):
+            return True
+        self.send_error(403)
+        return False
+
     def do_GET(self):
         if not self.local():
             return
@@ -189,7 +204,7 @@ class Handler(BaseHTTPRequestHandler):
             self.send_error(404)
 
     def do_POST(self):
-        if not self.local():
+        if not self.local() or not self.same_origin():
             return
         if self.path not in ("/chat", "/check", "/next"):
             return self.send_error(404)

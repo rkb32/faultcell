@@ -52,7 +52,14 @@ def verdict(ai, base):
 def run(notes, logs, truth, model=checker.call_model, cache=None):
     done = {}
     if cache and cache.exists():
-        done = dict(json.loads(x) for x in cache.read_text(encoding="utf-8").splitlines())
+        kept = []
+        for line in cache.read_text(encoding="utf-8").splitlines():
+            try:
+                done.update([json.loads(line)])
+                kept.append(line + "\n")
+            except ValueError:  # cut off by a crash: ask again
+                pass
+        cache.write_text("".join(kept), encoding="utf-8")
     todo = [s for s in truth if s not in done]
     with ThreadPoolExecutor(4) as pool:
         for s, claims in zip(todo, pool.map(lambda s: checker.ai_claims(notes[s], model), todo)):

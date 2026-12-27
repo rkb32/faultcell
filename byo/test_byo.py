@@ -76,3 +76,19 @@ def test_wrong_alarm_fails_even_if_the_machine_restarts(capsys):
     assert not runner.report(results, machine, {0: "NONE", 1: "JAM"})
     out = capsys.readouterr().out
     assert "shown as GATE, expected JAM" in out and "FAIL" in out
+
+
+def test_hold_and_unsafe_rules_need_their_condition():
+    machine = press()
+    machine["unsafe"].append({"name": "no condition"})
+    machine["steps"]["bad"] = [{"hold": machine["alarm_tag"]}]
+    with pytest.raises(runner.BadMachine, match="(?s)unsafe rule needs.*hold needs"):
+        runner.validate(machine)
+
+
+def test_report_survives_a_wrong_alarm_with_fewer_steps(capsys):
+    machine = {"faults": {"f": {"alarm": "A"}}, "alarms": {"A": ["x", "y"], "B": ["x"]}, "steps": {"x": [1], "y": [1]}}
+    row = {"fault": "f", "alarm": "B", "exposed": [], "detail": ""}
+    results = [{**row, "change": ("none",), "result": "OK"}, {**row, "change": ("omit", 1), "result": "SKIPPED"}]
+    assert not runner.report(results, machine, {1: "A", 2: "B"})
+    assert "shown as B" in capsys.readouterr().out

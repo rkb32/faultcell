@@ -119,3 +119,14 @@ def test_baseline_on_dev_notes(note, want):
             assert not any(g["kind"] == kind and g["in_place"] for g in got), got
     if not want:
         assert not any(g["kind"] == "fault" for g in got), got
+
+
+def test_resume_skips_a_line_cut_off_by_a_crash(tmp_path):
+    cache = tmp_path / "c.jsonl"
+    cache.write_text('["S01", []]\n["S02", [', encoding="utf-8")
+    truth = {s: {"items": []} for s in ("S01", "S02")}
+    asked = []
+    model = lambda prompt: asked.append(prompt) or "[]"
+    score.run({s: s for s in truth}, {s: {"fault_event": []} for s in truth}, truth, model, cache)
+    assert set(asked) and all("S02" in p for p in asked)  # S01 came from the cache
+    assert len(cache.read_text(encoding="utf-8").splitlines()) == 2
