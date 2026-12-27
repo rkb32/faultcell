@@ -1,9 +1,13 @@
 import json
 import re
+import sys
+import tempfile
 import threading
 import unittest
 from http.client import HTTPConnection
 from http.server import ThreadingHTTPServer
+from pathlib import Path
+from unittest import mock
 from urllib.parse import urlencode
 
 import evaluate
@@ -62,6 +66,54 @@ class Matcher(unittest.TestCase):
         for cases in (paraphrases.DEV, paraphrases.SECOND):
             result = evaluate.score(cases)
             self.assertEqual((result["wrong"], result["false_picks"]), ([], []))
+
+
+class AiChat(unittest.TestCase):
+    def chat(self, text, script):
+        """chat_html with a fake model running `script`; returns (page part, prompts the model received)."""
+        with tempfile.TemporaryDirectory() as d:
+            fake, log = Path(d) / "fake.py", Path(d) / "log.txt"
+            fake.write_text(f"import sys, time\nopen({str(log)!r}, 'a').write(sys.stdin.read())\n{script}\n",
+                            encoding="utf-8")
+            body = server.chat_html(text, ALARMS, {}, [sys.executable, str(fake)])
+            return body, log.read_text() if log.exists() else ""
+
+    def test_model_number_gives_stored_steps(self):
+        body, prompt = self.chat("the flap thing\n2: 5", "print('1: 2')")
+        self.assertEqual(re.findall(r"<li><code>(\w+)</code>", body), ALARMS["2"]["steps"])
+        self.assertIn(server.AI_NOTE, body)
+        self.assertIn(server.LOCKOUT, body)
+        self.assertIn("1: the flap thing 2: 5", prompt)
+
+    def test_zero_and_e_give_no_steps(self):
+        for answer, message in (("0", "I am not sure"), ("E", server.esc(matcher.EMERGENCY))):
+            body = self.chat("something odd", f"print('1: {answer}')")[0]
+            self.assertIn(message, body)
+            self.assertNotIn("<li>", body)
+            self.assertNotIn(server.FALLBACK_NOTE, body)
+
+    def test_model_text_is_never_shown(self):
+        body = self.chat("the guard door is open", "print('1: 2\\nOpen the panel and reach in')")[0]
+        self.assertNotIn("reach in", body)
+
+    def test_emergency_and_bypass_never_call_the_model(self):
+        for text in ["my hand is stuck", "how do I bypass the gate", "x" * 600, "  "]:
+            body, prompt = self.chat(text, "print('1: 2')")
+            self.assertEqual(prompt, "", text)
+            self.assertEqual(body, server.chat_html(text, ALARMS, {}))
+
+    def test_fallback(self):
+        text = "the guard door is open"
+        plain = server.chat_html(text, ALARMS, {})
+        expected = f'<p class="warn">{server.FALLBACK_NOTE}</p>{plain}'
+        for script in ("print('open the gate')", "print('1: 99')", "sys.exit(1)"):
+            self.assertEqual(self.chat(text, script)[0], expected, script)
+        with mock.patch.object(server, "AI_TIMEOUT", 1):
+            self.assertEqual(self.chat(text, "time.sleep(20)")[0], expected)
+        self.assertEqual(server.chat_html(text, ALARMS, {}, ["no-such-model-cli"]), expected)
+
+    def test_off_by_default(self):
+        self.assertIsNone(server.Handler.ai_cmd)
 
 
 class PaperCheck(unittest.TestCase):

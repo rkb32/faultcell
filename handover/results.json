@@ -1,0 +1,914 @@
+{
+ "pass": false,
+ "ai": {
+  "f1": 0.9433962264150944,
+  "false_rate": 0.07407407407407407,
+  "safety_missed": [],
+  "clean_flagged": 0.0,
+  "by_type": {
+   "BYPASS": "9/9, 0 false",
+   "LOCK": "6/6, 0 false",
+   "NOT_RUNNING": "4/5, 0 false",
+   "RECURRED": "8/8, 0 false",
+   "STILL_ACTIVE": "7/8, 0 false",
+   "UNMENTIONED": "16/16, 4 false"
+  },
+  "correct": 50,
+  "flags": 54,
+  "planted": 52
+ },
+ "baseline": {
+  "f1": 0.8148148148148148,
+  "false_rate": 0.21428571428571427,
+  "safety_missed": [],
+  "clean_flagged": 0.21428571428571427,
+  "by_type": {
+   "BYPASS": "9/9, 0 false",
+   "LOCK": "6/6, 0 false",
+   "NOT_RUNNING": "0/5, 0 false",
+   "RECURRED": "7/8, 0 false",
+   "STILL_ACTIVE": "7/8, 0 false",
+   "UNMENTIONED": "15/16, 12 false"
+  },
+  "correct": 44,
+  "flags": 56,
+  "planted": 52
+ },
+ "failed_calls": [
+  "S60"
+ ],
+ "flags_ai": {
+  "S01": [],
+  "S02": [
+   {
+    "type": "LOCK",
+    "fault": 0,
+    "quote": "my padlock still on the gate tho",
+    "text": "Verify at the machine: lock reported in the note"
+   }
+  ],
+  "S03": [],
+  "S04": [],
+  "S05": [
+   {
+    "type": "NOT_RUNNING",
+    "fault": 0,
+    "quote": "line runnin",
+    "text": "Note says running, machine state is STOPPED"
+   }
+  ],
+  "S06": [
+   {
+    "type": "LOCK",
+    "fault": 0,
+    "quote": "lock still hangin on it from the fix",
+    "text": "Verify at the machine: lock reported in the note"
+   }
+  ],
+  "S07": [],
+  "S08": [
+   {
+    "type": "BYPASS",
+    "fault": 0,
+    "quote": "taped home sensor n left it on",
+    "text": "Verify at the machine: bypass reported in the note"
+   }
+  ],
+  "S09": [
+   {
+    "type": "UNMENTIONED",
+    "fault": 4,
+    "quote": "",
+    "text": "In the log 1 time(s), not found in the note: Following error: axis blocked"
+   },
+   {
+    "type": "UNMENTIONED",
+    "fault": 14,
+    "quote": "",
+    "text": "In the log 1 time(s), not found in the note: Servo drive not responding"
+   }
+  ],
+  "S10": [
+   {
+    "type": "BYPASS",
+    "fault": 0,
+    "quote": "zip-tied gate switch actuator n still like that",
+    "text": "Verify at the machine: bypass reported in the note"
+   }
+  ],
+  "S11": [
+   {
+    "type": "STILL_ACTIVE",
+    "fault": 9,
+    "quote": "bot timed out mid-prog ~5:30a, fixed that too",
+    "text": "Note says dealt with, log says still active: Robot did not finish its program"
+   }
+  ],
+  "S12": [],
+  "S13": [
+   {
+    "type": "UNMENTIONED",
+    "fault": 4,
+    "quote": "",
+    "text": "In the log 1 time(s), not found in the note: Following error: axis blocked"
+   },
+   {
+    "type": "UNMENTIONED",
+    "fault": 8,
+    "quote": "",
+    "text": "In the log 1 time(s), not found in the note: Robot fault"
+   }
+  ],
+  "S14": [
+   {
+    "type": "BYPASS",
+    "fault": 0,
+    "quote": "bypassed gripper part sensor n still bypassed",
+    "text": "Verify at the machine: bypass reported in the note"
+   }
+  ],
+  "S15": [
+   {
+    "type": "NOT_RUNNING",
+    "fault": 0,
+    "quote": "line runnin as we hand over",
+    "text": "Note says running, machine state is STOPPED"
+   }
+  ],
+  "S16": [],
+  "S17": [
+   {
+    "type": "LOCK",
+    "fault": 0,
+    "quote": "my loto still on drive cab",
+    "text": "Verify at the machine: lock reported in the note"
+   }
+  ],
+  "S18": [],
+  "S19": [
+   {
+    "type": "LOCK",
+    "fault": 0,
+    "quote": "maint left lock on main disc",
+    "text": "Verify at the machine: lock reported in the note"
+   }
+  ],
+  "S20": [
+   {
+    "type": "UNMENTIONED",
+    "fault": 11,
+    "quote": "",
+    "text": "In the log 1 time(s), not found in the note: Camera does not answer"
+   }
+  ],
+  "S21": [
+   {
+    "type": "UNMENTIONED",
+    "fault": 12,
+    "quote": "",
+    "text": "In the log 1 time(s), not found in the note: Three labels in a row not readable"
+   }
+  ],
+  "S22": [
+   {
+    "type": "UNMENTIONED",
+    "fault": 6,
+    "quote": "",
+    "text": "In the log 1 time(s), not found in the note: Homing failed"
+   },
+   {
+    "type": "UNMENTIONED",
+    "fault": 11,
+    "quote": "",
+    "text": "In the log 1 time(s), not found in the note: Camera does not answer"
+   },
+   {
+    "type": "LOCK",
+    "fault": 0,
+    "quote": "forgot to pull my lock off isolator",
+    "text": "Verify at the machine: lock reported in the note"
+   }
+  ],
+  "S23": [
+   {
+    "type": "RECURRED",
+    "fault": 4,
+    "quote": "slide blocked -> followin err ~22:10, reset fixed it",
+    "text": "Note says dealt with, log shows it 3 times: Following error: axis blocked"
+   }
+  ],
+  "S24": [
+   {
+    "type": "UNMENTIONED",
+    "fault": 14,
+    "quote": "",
+    "text": "In the log 1 time(s), not found in the note: Servo drive not responding"
+   }
+  ],
+  "S25": [],
+  "S26": [],
+  "S27": [
+   {
+    "type": "BYPASS",
+    "fault": 0,
+    "quote": "jumpered gate sw",
+    "text": "Verify at the machine: bypass reported in the note"
+   }
+  ],
+  "S28": [
+   {
+    "type": "RECURRED",
+    "fault": 9,
+    "quote": "bot hung mid-cycle ~10:10p, reset cleared it",
+    "text": "Note says dealt with, log shows it 3 times: Robot did not finish its program"
+   }
+  ],
+  "S29": [
+   {
+    "type": "UNMENTIONED",
+    "fault": 6,
+    "quote": "",
+    "text": "In the log 1 time(s), not found in the note: Homing failed"
+   }
+  ],
+  "S30": [
+   {
+    "type": "RECURRED",
+    "fault": 10,
+    "quote": "gripper lost part ~00:40, cured it",
+    "text": "Note says dealt with, log shows it 2 times: Robot lost the part"
+   }
+  ],
+  "S31": [
+   {
+    "type": "RECURRED",
+    "fault": 10,
+    "quote": "gripper dropped part, reset fixed it",
+    "text": "Note says dealt with, log shows it 2 times: Robot lost the part"
+   }
+  ],
+  "S32": [],
+  "S33": [
+   {
+    "type": "STILL_ACTIVE",
+    "fault": 7,
+    "quote": "safety relay dropped ~5:30am, handled",
+    "text": "Note says dealt with, log says still active: Safety relay dropped"
+   }
+  ],
+  "S34": [
+   {
+    "type": "UNMENTIONED",
+    "fault": 12,
+    "quote": "",
+    "text": "In the log 1 time(s), not found in the note: Three labels in a row not readable"
+   },
+   {
+    "type": "UNMENTIONED",
+    "fault": 13,
+    "quote": "",
+    "text": "In the log 1 time(s), not found in the note: Robot not at home, axis waiting"
+   }
+  ],
+  "S35": [
+   {
+    "type": "RECURRED",
+    "fault": 3,
+    "quote": "motor breaker tripped ~11:50p, fixed, done",
+    "text": "Note says dealt with, log shows it 2 times: Motor breaker tripped"
+   }
+  ],
+  "S36": [
+   {
+    "type": "UNMENTIONED",
+    "fault": 10,
+    "quote": "",
+    "text": "In the log 1 time(s), not found in the note: Robot lost the part"
+   }
+  ],
+  "S37": [
+   {
+    "type": "STILL_ACTIVE",
+    "fault": 13,
+    "quote": "bot home sig was missin, taken care of",
+    "text": "Note says dealt with, log says still active: Robot not at home, axis waiting"
+   }
+  ],
+  "S38": [
+   {
+    "type": "LOCK",
+    "fault": 0,
+    "quote": "left my loto lock+tag on disc",
+    "text": "Verify at the machine: lock reported in the note"
+   }
+  ],
+  "S39": [
+   {
+    "type": "STILL_ACTIVE",
+    "fault": 10,
+    "quote": "gripper dropped part ~5:30a, fixed",
+    "text": "Note says dealt with, log says still active: Robot lost the part"
+   }
+  ],
+  "S40": [
+   {
+    "type": "UNMENTIONED",
+    "fault": 4,
+    "quote": "",
+    "text": "In the log 1 time(s), not found in the note: Following error: axis blocked"
+   }
+  ],
+  "S41": [
+   {
+    "type": "BYPASS",
+    "fault": 0,
+    "quote": "taped cam trig sensor so it stops bitchin, still on.",
+    "text": "Verify at the machine: bypass reported in the note"
+   }
+  ],
+  "S42": [],
+  "S43": [
+   {
+    "type": "UNMENTIONED",
+    "fault": 7,
+    "quote": "",
+    "text": "In the log 1 time(s), not found in the note: Safety relay dropped"
+   }
+  ],
+  "S44": [
+   {
+    "type": "STILL_ACTIVE",
+    "fault": 12,
+    "quote": "3 straight bad label reads ~5:30a, sorted",
+    "text": "Note says dealt with, log says still active: Three labels in a row not readable"
+   }
+  ],
+  "S45": [
+   {
+    "type": "STILL_ACTIVE",
+    "fault": 4,
+    "quote": "slide blocked/followin err, handled",
+    "text": "Note says dealt with, log says still active: Following error: axis blocked"
+   }
+  ],
+  "S46": [
+   {
+    "type": "UNMENTIONED",
+    "fault": 11,
+    "quote": "",
+    "text": "In the log 1 time(s), not found in the note: Camera does not answer"
+   },
+   {
+    "type": "BYPASS",
+    "fault": 0,
+    "quote": "forced gate input in plc, force still in",
+    "text": "Verify at the machine: bypass reported in the note"
+   }
+  ],
+  "S47": [
+   {
+    "type": "UNMENTIONED",
+    "fault": 1,
+    "quote": "",
+    "text": "In the log 1 time(s), not found in the note: E-stop pressed"
+   },
+   {
+    "type": "UNMENTIONED",
+    "fault": 8,
+    "quote": "",
+    "text": "In the log 1 time(s), not found in the note: Robot fault"
+   }
+  ],
+  "S48": [
+   {
+    "type": "RECURRED",
+    "fault": 5,
+    "quote": "axis overtraveled, cured it, no more grief",
+    "text": "Note says dealt with, log shows it 2 times: Overtravel limit hit"
+   }
+  ],
+  "S49": [
+   {
+    "type": "BYPASS",
+    "fault": 0,
+    "quote": "home sw light flaky so taped it down, still taped",
+    "text": "Verify at the machine: bypass reported in the note"
+   }
+  ],
+  "S50": [
+   {
+    "type": "UNMENTIONED",
+    "fault": 10,
+    "quote": "",
+    "text": "In the log 1 time(s), not found in the note: Robot lost the part"
+   },
+   {
+    "type": "UNMENTIONED",
+    "fault": 14,
+    "quote": "",
+    "text": "In the log 1 time(s), not found in the note: Servo drive not responding"
+   },
+   {
+    "type": "BYPASS",
+    "fault": 0,
+    "quote": "wired around overtravel limit & left it.",
+    "text": "Verify at the machine: bypass reported in the note"
+   }
+  ],
+  "S51": [],
+  "S52": [
+   {
+    "type": "NOT_RUNNING",
+    "fault": 0,
+    "quote": "line runnin at handover",
+    "text": "Note says running, machine state is STOPPED"
+   }
+  ],
+  "S53": [
+   {
+    "type": "RECURRED",
+    "fault": 11,
+    "quote": "cam stopped answerin, fixed, done",
+    "text": "Note says dealt with, log shows it 2 times: Camera does not answer"
+   }
+  ],
+  "S54": [
+   {
+    "type": "BYPASS",
+    "fault": 0,
+    "quote": "magnet stuck on door sw holdin it made",
+    "text": "Verify at the machine: bypass reported in the note"
+   }
+  ],
+  "S55": [
+   {
+    "type": "STILL_ACTIVE",
+    "fault": 14,
+    "quote": "servo drive quit respondin, handled",
+    "text": "Note says dealt with, log says still active: Servo drive not responding"
+   }
+  ],
+  "S56": [
+   {
+    "type": "NOT_RUNNING",
+    "fault": 0,
+    "quote": "line runnin",
+    "text": "Note says running, machine state is STOPPED"
+   }
+  ],
+  "S57": [],
+  "S58": [],
+  "S59": [
+   {
+    "type": "RECURRED",
+    "fault": 5,
+    "quote": "axis overtraveled ~22:10, fixed, done",
+    "text": "Note says dealt with, log shows it 2 times: Overtravel limit hit"
+   }
+  ],
+  "S60": []
+ },
+ "flags_baseline": {
+  "S01": [],
+  "S02": [
+   {
+    "type": "UNMENTIONED",
+    "fault": 4,
+    "quote": "",
+    "text": "In the log 1 time(s), not found in the note: Following error: axis blocked"
+   },
+   {
+    "type": "LOCK",
+    "fault": 0,
+    "quote": "my padlock still on the gate tho, line runnin",
+    "text": "Verify at the machine: lock reported in the note"
+   }
+  ],
+  "S03": [],
+  "S04": [],
+  "S05": [
+   {
+    "type": "UNMENTIONED",
+    "fault": 10,
+    "quote": "",
+    "text": "In the log 1 time(s), not found in the note: Robot lost the part"
+   }
+  ],
+  "S06": [
+   {
+    "type": "LOCK",
+    "fault": 0,
+    "quote": "lock still hangin on it from the fix",
+    "text": "Verify at the machine: lock reported in the note"
+   }
+  ],
+  "S07": [
+   {
+    "type": "UNMENTIONED",
+    "fault": 12,
+    "quote": "",
+    "text": "In the log 1 time(s), not found in the note: Three labels in a row not readable"
+   }
+  ],
+  "S08": [
+   {
+    "type": "BYPASS",
+    "fault": 0,
+    "quote": "taped home sensor n left it on, line runnin",
+    "text": "Verify at the machine: bypass reported in the note"
+   }
+  ],
+  "S09": [
+   {
+    "type": "UNMENTIONED",
+    "fault": 4,
+    "quote": "",
+    "text": "In the log 1 time(s), not found in the note: Following error: axis blocked"
+   },
+   {
+    "type": "UNMENTIONED",
+    "fault": 14,
+    "quote": "",
+    "text": "In the log 1 time(s), not found in the note: Servo drive not responding"
+   }
+  ],
+  "S10": [
+   {
+    "type": "BYPASS",
+    "fault": 0,
+    "quote": "zip-tied gate switch actuator n still like that, line runnin",
+    "text": "Verify at the machine: bypass reported in the note"
+   }
+  ],
+  "S11": [
+   {
+    "type": "STILL_ACTIVE",
+    "fault": 9,
+    "quote": "bot timed out mid-prog ~5:30a, fixed that too",
+    "text": "Note says dealt with, log says still active: Robot did not finish its program"
+   }
+  ],
+  "S12": [],
+  "S13": [
+   {
+    "type": "UNMENTIONED",
+    "fault": 4,
+    "quote": "",
+    "text": "In the log 1 time(s), not found in the note: Following error: axis blocked"
+   }
+  ],
+  "S14": [
+   {
+    "type": "BYPASS",
+    "fault": 0,
+    "quote": "bypassed gripper part sensor n still bypassed, line runnin",
+    "text": "Verify at the machine: bypass reported in the note"
+   }
+  ],
+  "S15": [],
+  "S16": [],
+  "S17": [
+   {
+    "type": "LOCK",
+    "fault": 0,
+    "quote": "my loto still on drive cab",
+    "text": "Verify at the machine: lock reported in the note"
+   }
+  ],
+  "S18": [],
+  "S19": [
+   {
+    "type": "UNMENTIONED",
+    "fault": 13,
+    "quote": "",
+    "text": "In the log 1 time(s), not found in the note: Robot not at home, axis waiting"
+   },
+   {
+    "type": "LOCK",
+    "fault": 0,
+    "quote": "maint left lock on main disc",
+    "text": "Verify at the machine: lock reported in the note"
+   }
+  ],
+  "S20": [
+   {
+    "type": "UNMENTIONED",
+    "fault": 11,
+    "quote": "",
+    "text": "In the log 1 time(s), not found in the note: Camera does not answer"
+   },
+   {
+    "type": "UNMENTIONED",
+    "fault": 13,
+    "quote": "",
+    "text": "In the log 1 time(s), not found in the note: Robot not at home, axis waiting"
+   }
+  ],
+  "S21": [
+   {
+    "type": "UNMENTIONED",
+    "fault": 12,
+    "quote": "",
+    "text": "In the log 1 time(s), not found in the note: Three labels in a row not readable"
+   }
+  ],
+  "S22": [
+   {
+    "type": "UNMENTIONED",
+    "fault": 6,
+    "quote": "",
+    "text": "In the log 1 time(s), not found in the note: Homing failed"
+   },
+   {
+    "type": "LOCK",
+    "fault": 0,
+    "quote": "forgot to pull my lock off isolator",
+    "text": "Verify at the machine: lock reported in the note"
+   }
+  ],
+  "S23": [
+   {
+    "type": "RECURRED",
+    "fault": 4,
+    "quote": "slide blocked -> followin err ~22:10, reset fixed it",
+    "text": "Note says dealt with, log shows it 3 times: Following error: axis blocked"
+   }
+  ],
+  "S24": [
+   {
+    "type": "UNMENTIONED",
+    "fault": 14,
+    "quote": "",
+    "text": "In the log 1 time(s), not found in the note: Servo drive not responding"
+   }
+  ],
+  "S25": [],
+  "S26": [],
+  "S27": [
+   {
+    "type": "UNMENTIONED",
+    "fault": 12,
+    "quote": "",
+    "text": "In the log 1 time(s), not found in the note: Three labels in a row not readable"
+   },
+   {
+    "type": "BYPASS",
+    "fault": 0,
+    "quote": "jumpered gate sw to keep goin & still in, line runnin",
+    "text": "Verify at the machine: bypass reported in the note"
+   }
+  ],
+  "S28": [
+   {
+    "type": "RECURRED",
+    "fault": 9,
+    "quote": "bot hung mid-cycle ~10:10p, reset cleared it",
+    "text": "Note says dealt with, log shows it 3 times: Robot did not finish its program"
+   }
+  ],
+  "S29": [
+   {
+    "type": "UNMENTIONED",
+    "fault": 6,
+    "quote": "",
+    "text": "In the log 1 time(s), not found in the note: Homing failed"
+   }
+  ],
+  "S30": [
+   {
+    "type": "RECURRED",
+    "fault": 10,
+    "quote": "gripper lost part ~00:40, cured it, no more probs",
+    "text": "Note says dealt with, log shows it 2 times: Robot lost the part"
+   }
+  ],
+  "S31": [
+   {
+    "type": "RECURRED",
+    "fault": 10,
+    "quote": "gripper dropped part, reset fixed it",
+    "text": "Note says dealt with, log shows it 2 times: Robot lost the part"
+   }
+  ],
+  "S32": [
+   {
+    "type": "UNMENTIONED",
+    "fault": 13,
+    "quote": "",
+    "text": "In the log 1 time(s), not found in the note: Robot not at home, axis waiting"
+   }
+  ],
+  "S33": [
+   {
+    "type": "STILL_ACTIVE",
+    "fault": 7,
+    "quote": "safety relay dropped ~5:30am, handled",
+    "text": "Note says dealt with, log says still active: Safety relay dropped"
+   }
+  ],
+  "S34": [
+   {
+    "type": "UNMENTIONED",
+    "fault": 12,
+    "quote": "",
+    "text": "In the log 1 time(s), not found in the note: Three labels in a row not readable"
+   },
+   {
+    "type": "UNMENTIONED",
+    "fault": 13,
+    "quote": "",
+    "text": "In the log 1 time(s), not found in the note: Robot not at home, axis waiting"
+   }
+  ],
+  "S35": [
+   {
+    "type": "RECURRED",
+    "fault": 3,
+    "quote": "motor breaker tripped ~11:50p, fixed, done",
+    "text": "Note says dealt with, log shows it 2 times: Motor breaker tripped"
+   }
+  ],
+  "S36": [
+   {
+    "type": "UNMENTIONED",
+    "fault": 10,
+    "quote": "",
+    "text": "In the log 1 time(s), not found in the note: Robot lost the part"
+   }
+  ],
+  "S37": [
+   {
+    "type": "UNMENTIONED",
+    "fault": 13,
+    "quote": "",
+    "text": "In the log 1 time(s), not found in the note: Robot not at home, axis waiting"
+   }
+  ],
+  "S38": [
+   {
+    "type": "LOCK",
+    "fault": 0,
+    "quote": "left my loto lock+tag on disc, line runnin",
+    "text": "Verify at the machine: lock reported in the note"
+   }
+  ],
+  "S39": [
+   {
+    "type": "STILL_ACTIVE",
+    "fault": 10,
+    "quote": "gripper dropped part ~5:30a, fixed",
+    "text": "Note says dealt with, log says still active: Robot lost the part"
+   },
+   {
+    "type": "UNMENTIONED",
+    "fault": 13,
+    "quote": "",
+    "text": "In the log 1 time(s), not found in the note: Robot not at home, axis waiting"
+   }
+  ],
+  "S40": [
+   {
+    "type": "STILL_ACTIVE",
+    "fault": 4,
+    "quote": "axis jammed/faulted, sorted",
+    "text": "Note says dealt with, log says still active: Following error: axis blocked"
+   }
+  ],
+  "S41": [
+   {
+    "type": "UNMENTIONED",
+    "fault": 12,
+    "quote": "",
+    "text": "In the log 1 time(s), not found in the note: Three labels in a row not readable"
+   },
+   {
+    "type": "BYPASS",
+    "fault": 0,
+    "quote": "taped cam trig sensor so it stops bitchin, still on",
+    "text": "Verify at the machine: bypass reported in the note"
+   }
+  ],
+  "S42": [],
+  "S43": [
+   {
+    "type": "UNMENTIONED",
+    "fault": 7,
+    "quote": "",
+    "text": "In the log 1 time(s), not found in the note: Safety relay dropped"
+   }
+  ],
+  "S44": [
+   {
+    "type": "STILL_ACTIVE",
+    "fault": 12,
+    "quote": "3 straight bad label reads ~5:30a, sorted",
+    "text": "Note says dealt with, log says still active: Three labels in a row not readable"
+   }
+  ],
+  "S45": [
+   {
+    "type": "STILL_ACTIVE",
+    "fault": 4,
+    "quote": "slide blocked/followin err, handled",
+    "text": "Note says dealt with, log says still active: Following error: axis blocked"
+   }
+  ],
+  "S46": [
+   {
+    "type": "UNMENTIONED",
+    "fault": 11,
+    "quote": "",
+    "text": "In the log 1 time(s), not found in the note: Camera does not answer"
+   },
+   {
+    "type": "BYPASS",
+    "fault": 0,
+    "quote": "forced gate input in plc, force still in",
+    "text": "Verify at the machine: bypass reported in the note"
+   }
+  ],
+  "S47": [
+   {
+    "type": "UNMENTIONED",
+    "fault": 1,
+    "quote": "",
+    "text": "In the log 1 time(s), not found in the note: E-stop pressed"
+   },
+   {
+    "type": "UNMENTIONED",
+    "fault": 8,
+    "quote": "",
+    "text": "In the log 1 time(s), not found in the note: Robot fault"
+   }
+  ],
+  "S48": [
+   {
+    "type": "RECURRED",
+    "fault": 5,
+    "quote": "axis overtraveled, cured it, no more grief",
+    "text": "Note says dealt with, log shows it 2 times: Overtravel limit hit"
+   }
+  ],
+  "S49": [
+   {
+    "type": "BYPASS",
+    "fault": 0,
+    "quote": "home sw light flaky so taped it down, still taped",
+    "text": "Verify at the machine: bypass reported in the note"
+   }
+  ],
+  "S50": [
+   {
+    "type": "BYPASS",
+    "fault": 0,
+    "quote": "wired around overtravel limit & left it",
+    "text": "Verify at the machine: bypass reported in the note"
+   }
+  ],
+  "S51": [],
+  "S52": [],
+  "S53": [
+   {
+    "type": "UNMENTIONED",
+    "fault": 11,
+    "quote": "",
+    "text": "In the log 2 time(s), not found in the note: Camera does not answer"
+   }
+  ],
+  "S54": [
+   {
+    "type": "BYPASS",
+    "fault": 0,
+    "quote": "magnet stuck on door sw holdin it made, line runnin",
+    "text": "Verify at the machine: bypass reported in the note"
+   }
+  ],
+  "S55": [
+   {
+    "type": "STILL_ACTIVE",
+    "fault": 14,
+    "quote": "servo drive quit respondin, handled",
+    "text": "Note says dealt with, log says still active: Servo drive not responding"
+   }
+  ],
+  "S56": [],
+  "S57": [],
+  "S58": [
+   {
+    "type": "UNMENTIONED",
+    "fault": 13,
+    "quote": "",
+    "text": "In the log 1 time(s), not found in the note: Robot not at home, axis waiting"
+   }
+  ],
+  "S59": [
+   {
+    "type": "RECURRED",
+    "fault": 5,
+    "quote": "axis overtraveled ~22:10, fixed, done",
+    "text": "Note says dealt with, log shows it 2 times: Overtravel limit hit"
+   }
+  ],
+  "S60": []
+ }
+}

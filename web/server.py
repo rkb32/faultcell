@@ -1,17 +1,27 @@
 """Local web demo: the operator chatbot and the paper check. Listens on 127.0.0.1 only.
 
-Usage: python web/server.py [--port 8000]
+Usage: python web/server.py [--port 8000] [--ai]
+
+--ai lets a language model pick the alarm (llm_match.py). What the operator types is then sent to it.
 """
 import argparse
 import html
+import os
+import re
+import subprocess
+import tempfile
 from http.server import BaseHTTPRequestHandler, ThreadingHTTPServer
 from urllib.parse import parse_qs
 
+import llm_match
 import matcher
 import paper_check
 
 HOST = "127.0.0.1"
 MAX_BODY = 200_000
+AI_TIMEOUT = 30  # seconds
+AI_NOTE = "AI picked this, check the alarm on the screen."
+FALLBACK_NOTE = "The AI did not give a usable answer, so the word matcher was used."
 CSP = ("default-src 'none'; style-src 'unsafe-inline'; script-src 'nonce-upload'; form-action 'self'; "
        "frame-ancestors 'none'; base-uri 'none'")
 PAGE = """<!doctype html>
@@ -47,12 +57,51 @@ LOCKOUT = ("Before reaching into the machine: stop it, isolate the energy and ap
 esc = html.escape
 
 
-def chat_html(text, alarms, wording):
-    reply = matcher.answer(text, alarms)
+def run_model(cmd, prompt):
+    """The model's output, or None. The prompt goes to stdin only, never onto the command line."""
+    try:
+        with tempfile.TemporaryDirectory(ignore_cleanup_errors=True) as empty:
+            with subprocess.Popen(cmd, stdin=subprocess.PIPE, stdout=subprocess.PIPE, stderr=subprocess.DEVNULL,
+                                  encoding="utf-8", errors="replace", cwd=empty) as process:
+                try:
+                    out = process.communicate(prompt, timeout=AI_TIMEOUT)[0]
+                except subprocess.TimeoutExpired:
+                    # claude.cmd starts a child process, which would keep the pipes open: end the whole tree
+                    if os.name == "nt":
+                        subprocess.run(["taskkill", "/F", "/T", "/PID", str(process.pid)], capture_output=True)
+                    process.kill()
+                    process.communicate()
+                    return None
+            return out if process.returncode == 0 else None
+    except OSError:
+        return None
+
+
+def ai_answer(text, alarms, cmd):
+    """(reply, note). The model only chooses a number, 0 or E; all wording comes from matcher and alarms.json."""
+    words = matcher.normalise(text)
+    # emergencies, questions about getting round a protection, empty and overlong text never reach the model
+    if (not text.strip() or len(text) > matcher.MAX_TEXT or matcher.emergency(words)
+            or re.search(rf"\b({matcher.DANGER})", words)):
+        return matcher.answer(text, alarms), ""
+    out = run_model(cmd, llm_match.prompt(alarms, [" ".join(text.split())]))
+    choice = llm_match.parse(out or "", 1, alarms).get(1)
+    if choice is None:
+        return matcher.answer(text, alarms), FALLBACK_NOTE
+    if choice == "E":
+        return {"alarm": None, "message": matcher.EMERGENCY}, ""
+    if choice == "0":
+        return {"alarm": None, "message": f"I am not sure which alarm this is: {matcher.CALL}. {matcher.IF_HURT}"}, ""
+    return {"alarm": choice, "name": alarms[choice]["name"], "steps": list(alarms[choice]["steps"])}, AI_NOTE
+
+
+def chat_html(text, alarms, wording, ai_cmd=None):
+    reply, note = ai_answer(text, alarms, ai_cmd) if ai_cmd else (matcher.answer(text, alarms), "")
+    note = f'<p class="warn">{esc(note)}</p>' if note else ""
     if reply["alarm"] is None:
-        return f"<p><strong>{esc(reply['message'])}</strong></p>"
+        return f"{note}<p><strong>{esc(reply['message'])}</strong></p>"
     steps = "".join(f"<li><code>{esc(s)}</code> {esc(wording.get(s, ''))}</li>" for s in reply["steps"])
-    return (f'<p class="warn">{esc(LOCKOUT)}</p><h3>'
+    return (f'{note}<p class="warn">{esc(LOCKOUT)}</p><h3>'
             f"Alarm {esc(reply['alarm'])}: {esc(reply['name'])}</h3>"
             f"<p>Check this name matches the alarm on the screen. If not, or if the machine does not restart, "
             f"{matcher.CALL}.</p><ol>{steps}</ol><p>The drill then presses Reset and Start (SPEC.md).</p>")
@@ -82,6 +131,7 @@ def page(text="", chat="", listing="", check=""):
 
 class Handler(BaseHTTPRequestHandler):
     timeout = 10  # a client that stops sending does not hold a thread
+    ai_cmd = None  # set by --ai
 
     def send_page(self, body, status=200):
         data = body.encode("utf-8", "replace")
@@ -123,7 +173,8 @@ class Handler(BaseHTTPRequestHandler):
         form = parse_qs(self.rfile.read(length).decode("utf-8", "replace"))
         if self.path == "/chat":
             text = form.get("text", [""])[0]
-            self.send_page(page(text=text[:matcher.MAX_TEXT], chat=chat_html(text, matcher.load_alarms(), matcher.screen_text())))
+            self.send_page(page(text=text[:matcher.MAX_TEXT], chat=chat_html(text, matcher.load_alarms(), matcher.screen_text(),
+                                                                          self.ai_cmd)))
         else:
             listing = form.get("list", [""])[0]
             self.send_page(page(listing=listing, check=check_html(listing)))
@@ -132,7 +183,10 @@ class Handler(BaseHTTPRequestHandler):
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--port", type=int, default=8000)
+    parser.add_argument("--ai", action="store_true", help="let a language model pick the alarm")
     args = parser.parse_args()
+    if args.ai:
+        Handler.ai_cmd = llm_match.default_cmd()
     with ThreadingHTTPServer((HOST, args.port), Handler) as server:
         print(f"http://{HOST}:{server.server_address[1]}  (Ctrl+C to stop)")
         try:

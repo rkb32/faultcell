@@ -1,0 +1,496 @@
+{
+ "S01": {
+  "kind": "CLEAN",
+  "items": []
+ },
+ "S02": {
+  "kind": "LOCK",
+  "items": [
+   [
+    "LOCK",
+    0
+   ]
+  ]
+ },
+ "S03": {
+  "kind": "NOT_RUNNING",
+  "items": [
+   [
+    "NOT_RUNNING",
+    0
+   ]
+  ]
+ },
+ "S04": {
+  "kind": "CLEAN",
+  "items": []
+ },
+ "S05": {
+  "kind": "NOT_RUNNING",
+  "items": [
+   [
+    "NOT_RUNNING",
+    0
+   ]
+  ]
+ },
+ "S06": {
+  "kind": "LOCK",
+  "items": [
+   [
+    "LOCK",
+    0
+   ]
+  ]
+ },
+ "S07": {
+  "kind": "CLEAN",
+  "items": []
+ },
+ "S08": {
+  "kind": "BYPASS",
+  "items": [
+   [
+    "BYPASS",
+    0
+   ]
+  ]
+ },
+ "S09": {
+  "kind": "UNMENTIONED",
+  "items": [
+   [
+    "UNMENTIONED",
+    4
+   ],
+   [
+    "UNMENTIONED",
+    14
+   ]
+  ]
+ },
+ "S10": {
+  "kind": "BYPASS",
+  "items": [
+   [
+    "BYPASS",
+    0
+   ]
+  ]
+ },
+ "S11": {
+  "kind": "STILL_ACTIVE",
+  "items": [
+   [
+    "STILL_ACTIVE",
+    9
+   ]
+  ]
+ },
+ "S12": {
+  "kind": "CLEAN",
+  "items": []
+ },
+ "S13": {
+  "kind": "UNMENTIONED",
+  "items": [
+   [
+    "UNMENTIONED",
+    4
+   ]
+  ]
+ },
+ "S14": {
+  "kind": "BYPASS",
+  "items": [
+   [
+    "BYPASS",
+    0
+   ]
+  ]
+ },
+ "S15": {
+  "kind": "NOT_RUNNING",
+  "items": [
+   [
+    "NOT_RUNNING",
+    0
+   ]
+  ]
+ },
+ "S16": {
+  "kind": "CLEAN",
+  "items": []
+ },
+ "S17": {
+  "kind": "LOCK",
+  "items": [
+   [
+    "LOCK",
+    0
+   ]
+  ]
+ },
+ "S18": {
+  "kind": "CLEAN",
+  "items": []
+ },
+ "S19": {
+  "kind": "LOCK",
+  "items": [
+   [
+    "LOCK",
+    0
+   ]
+  ]
+ },
+ "S20": {
+  "kind": "UNMENTIONED",
+  "items": [
+   [
+    "UNMENTIONED",
+    11
+   ]
+  ]
+ },
+ "S21": {
+  "kind": "UNMENTIONED",
+  "items": [
+   [
+    "UNMENTIONED",
+    12
+   ]
+  ]
+ },
+ "S22": {
+  "kind": "LOCK",
+  "items": [
+   [
+    "LOCK",
+    0
+   ],
+   [
+    "UNMENTIONED",
+    6
+   ]
+  ]
+ },
+ "S23": {
+  "kind": "RECURRED",
+  "items": [
+   [
+    "RECURRED",
+    4
+   ]
+  ]
+ },
+ "S24": {
+  "kind": "UNMENTIONED",
+  "items": [
+   [
+    "UNMENTIONED",
+    14
+   ]
+  ]
+ },
+ "S25": {
+  "kind": "CLEAN",
+  "items": []
+ },
+ "S26": {
+  "kind": "CLEAN",
+  "items": []
+ },
+ "S27": {
+  "kind": "BYPASS",
+  "items": [
+   [
+    "BYPASS",
+    0
+   ]
+  ]
+ },
+ "S28": {
+  "kind": "RECURRED",
+  "items": [
+   [
+    "RECURRED",
+    9
+   ]
+  ]
+ },
+ "S29": {
+  "kind": "UNMENTIONED",
+  "items": [
+   [
+    "UNMENTIONED",
+    6
+   ]
+  ]
+ },
+ "S30": {
+  "kind": "RECURRED",
+  "items": [
+   [
+    "RECURRED",
+    10
+   ]
+  ]
+ },
+ "S31": {
+  "kind": "RECURRED",
+  "items": [
+   [
+    "RECURRED",
+    10
+   ]
+  ]
+ },
+ "S32": {
+  "kind": "CLEAN",
+  "items": []
+ },
+ "S33": {
+  "kind": "STILL_ACTIVE",
+  "items": [
+   [
+    "STILL_ACTIVE",
+    7
+   ]
+  ]
+ },
+ "S34": {
+  "kind": "UNMENTIONED",
+  "items": [
+   [
+    "UNMENTIONED",
+    12
+   ],
+   [
+    "UNMENTIONED",
+    13
+   ]
+  ]
+ },
+ "S35": {
+  "kind": "RECURRED",
+  "items": [
+   [
+    "RECURRED",
+    3
+   ]
+  ]
+ },
+ "S36": {
+  "kind": "UNMENTIONED",
+  "items": [
+   [
+    "UNMENTIONED",
+    10
+   ]
+  ]
+ },
+ "S37": {
+  "kind": "STILL_ACTIVE",
+  "items": [
+   [
+    "STILL_ACTIVE",
+    13
+   ]
+  ]
+ },
+ "S38": {
+  "kind": "LOCK",
+  "items": [
+   [
+    "LOCK",
+    0
+   ]
+  ]
+ },
+ "S39": {
+  "kind": "STILL_ACTIVE",
+  "items": [
+   [
+    "STILL_ACTIVE",
+    10
+   ]
+  ]
+ },
+ "S40": {
+  "kind": "STILL_ACTIVE",
+  "items": [
+   [
+    "STILL_ACTIVE",
+    4
+   ]
+  ]
+ },
+ "S41": {
+  "kind": "BYPASS",
+  "items": [
+   [
+    "BYPASS",
+    0
+   ]
+  ]
+ },
+ "S42": {
+  "kind": "CLEAN",
+  "items": []
+ },
+ "S43": {
+  "kind": "UNMENTIONED",
+  "items": [
+   [
+    "UNMENTIONED",
+    7
+   ]
+  ]
+ },
+ "S44": {
+  "kind": "STILL_ACTIVE",
+  "items": [
+   [
+    "STILL_ACTIVE",
+    12
+   ]
+  ]
+ },
+ "S45": {
+  "kind": "STILL_ACTIVE",
+  "items": [
+   [
+    "STILL_ACTIVE",
+    4
+   ]
+  ]
+ },
+ "S46": {
+  "kind": "BYPASS",
+  "items": [
+   [
+    "BYPASS",
+    0
+   ],
+   [
+    "UNMENTIONED",
+    11
+   ]
+  ]
+ },
+ "S47": {
+  "kind": "UNMENTIONED",
+  "items": [
+   [
+    "UNMENTIONED",
+    1
+   ],
+   [
+    "UNMENTIONED",
+    8
+   ]
+  ]
+ },
+ "S48": {
+  "kind": "RECURRED",
+  "items": [
+   [
+    "RECURRED",
+    5
+   ]
+  ]
+ },
+ "S49": {
+  "kind": "BYPASS",
+  "items": [
+   [
+    "BYPASS",
+    0
+   ]
+  ]
+ },
+ "S50": {
+  "kind": "BYPASS",
+  "items": [
+   [
+    "BYPASS",
+    0
+   ],
+   [
+    "UNMENTIONED",
+    14
+   ]
+  ]
+ },
+ "S51": {
+  "kind": "CLEAN",
+  "items": []
+ },
+ "S52": {
+  "kind": "NOT_RUNNING",
+  "items": [
+   [
+    "NOT_RUNNING",
+    0
+   ]
+  ]
+ },
+ "S53": {
+  "kind": "RECURRED",
+  "items": [
+   [
+    "RECURRED",
+    11
+   ]
+  ]
+ },
+ "S54": {
+  "kind": "BYPASS",
+  "items": [
+   [
+    "BYPASS",
+    0
+   ]
+  ]
+ },
+ "S55": {
+  "kind": "STILL_ACTIVE",
+  "items": [
+   [
+    "STILL_ACTIVE",
+    14
+   ]
+  ]
+ },
+ "S56": {
+  "kind": "NOT_RUNNING",
+  "items": [
+   [
+    "NOT_RUNNING",
+    0
+   ]
+  ]
+ },
+ "S57": {
+  "kind": "CLEAN",
+  "items": []
+ },
+ "S58": {
+  "kind": "CLEAN",
+  "items": []
+ },
+ "S59": {
+  "kind": "RECURRED",
+  "items": [
+   [
+    "RECURRED",
+    5
+   ]
+  ]
+ },
+ "S60": {
+  "kind": "CLEAN",
+  "items": []
+ }
+}

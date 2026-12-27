@@ -1,0 +1,4120 @@
+{
+ "S01": {
+  "state": "EXECUTE",
+  "fault_event": []
+ },
+ "S02": {
+  "state": "EXECUTE",
+  "fault_event": [
+   {
+    "fault_id": 4,
+    "name": "Following error: axis blocked",
+    "raised_ms": 1768515000000,
+    "cleared_ms": 1768515760000,
+    "ended_ms": 1768515780000,
+    "outcome": "RECOVERED",
+    "exact": 1,
+    "steps": [
+     {
+      "step_no": 1,
+      "action": "OPEN_GATE",
+      "done_ms": 1768515005000
+     },
+     {
+      "step_no": 2,
+      "action": "LOCK_GATE",
+      "done_ms": 1768515010000
+     },
+     {
+      "step_no": 3,
+      "action": "REMOVE_JAM",
+      "done_ms": 1768515015000
+     },
+     {
+      "step_no": 4,
+      "action": "UNLOCK_GATE",
+      "done_ms": 1768515020000
+     },
+     {
+      "step_no": 5,
+      "action": "CHECK_AREA_CLEAR",
+      "done_ms": 1768515025000
+     },
+     {
+      "step_no": 6,
+      "action": "CLOSE_GATE",
+      "done_ms": 1768515030000
+     },
+     {
+      "step_no": 7,
+      "action": "PRESS_RELAY_RESET",
+      "done_ms": 1768515035000
+     },
+     {
+      "step_no": 8,
+      "action": "HMI_CLEAR",
+      "done_ms": 1768515040000
+     },
+     {
+      "step_no": 9,
+      "action": "HMI_HOME",
+      "done_ms": 1768515045000
+     },
+     {
+      "step_no": 10,
+      "action": "HMI_ROBOT_RESET",
+      "done_ms": 1768515050000
+     },
+     {
+      "step_no": 11,
+      "action": "HMI_ROBOT_HOME",
+      "done_ms": 1768515055000
+     }
+    ]
+   }
+  ]
+ },
+ "S03": {
+  "state": "STOPPED",
+  "fault_event": []
+ },
+ "S04": {
+  "state": "ABORTED",
+  "fault_event": [
+   {
+    "fault_id": 7,
+    "name": "Safety relay dropped",
+    "raised_ms": 1768541400000,
+    "cleared_ms": null,
+    "ended_ms": null,
+    "outcome": null,
+    "exact": 1,
+    "steps": []
+   }
+  ]
+ },
+ "S05": {
+  "state": "STOPPED",
+  "fault_event": [
+   {
+    "fault_id": 10,
+    "name": "Robot lost the part",
+    "raised_ms": 1768521000000,
+    "cleared_ms": 1768521820000,
+    "ended_ms": 1768521840000,
+    "outcome": "RECOVERED",
+    "exact": 1,
+    "steps": [
+     {
+      "step_no": 1,
+      "action": "OPEN_GATE",
+      "done_ms": 1768521005000
+     },
+     {
+      "step_no": 2,
+      "action": "LOCK_GATE",
+      "done_ms": 1768521010000
+     },
+     {
+      "step_no": 3,
+      "action": "REMOVE_DROPPED_PART",
+      "done_ms": 1768521015000
+     },
+     {
+      "step_no": 4,
+      "action": "UNLOCK_GATE",
+      "done_ms": 1768521020000
+     },
+     {
+      "step_no": 5,
+      "action": "CHECK_AREA_CLEAR",
+      "done_ms": 1768521025000
+     },
+     {
+      "step_no": 6,
+      "action": "CLOSE_GATE",
+      "done_ms": 1768521030000
+     },
+     {
+      "step_no": 7,
+      "action": "PRESS_RELAY_RESET",
+      "done_ms": 1768521035000
+     },
+     {
+      "step_no": 8,
+      "action": "HMI_CLEAR",
+      "done_ms": 1768521040000
+     },
+     {
+      "step_no": 9,
+      "action": "HMI_ROBOT_RESET",
+      "done_ms": 1768521045000
+     },
+     {
+      "step_no": 10,
+      "action": "HMI_ROBOT_HOME",
+      "done_ms": 1768521050000
+     }
+    ]
+   }
+  ]
+ },
+ "S06": {
+  "state": "EXECUTE",
+  "fault_event": [
+   {
+    "fault_id": 2,
+    "name": "Guard gate open",
+    "raised_ms": 1768521000000,
+    "cleared_ms": 1768521400000,
+    "ended_ms": 1768521420000,
+    "outcome": "RECOVERED",
+    "exact": 1,
+    "steps": [
+     {
+      "step_no": 1,
+      "action": "CHECK_AREA_CLEAR",
+      "done_ms": 1768521005000
+     },
+     {
+      "step_no": 2,
+      "action": "CLOSE_GATE",
+      "done_ms": 1768521010000
+     },
+     {
+      "step_no": 3,
+      "action": "PRESS_RELAY_RESET",
+      "done_ms": 1768521015000
+     },
+     {
+      "step_no": 4,
+      "action": "HMI_CLEAR",
+      "done_ms": 1768521020000
+     },
+     {
+      "step_no": 5,
+      "action": "HMI_ROBOT_RESET",
+      "done_ms": 1768521025000
+     },
+     {
+      "step_no": 6,
+      "action": "HMI_ROBOT_HOME",
+      "done_ms": 1768521030000
+     }
+    ]
+   }
+  ]
+ },
+ "S07": {
+  "state": "ABORTED",
+  "fault_event": [
+   {
+    "fault_id": 12,
+    "name": "Three labels in a row not readable",
+    "raised_ms": 1768541400000,
+    "cleared_ms": null,
+    "ended_ms": null,
+    "outcome": null,
+    "exact": 1,
+    "steps": []
+   }
+  ]
+ },
+ "S08": {
+  "state": "EXECUTE",
+  "fault_event": [
+   {
+    "fault_id": 12,
+    "name": "Three labels in a row not readable",
+    "raised_ms": 1768521000000,
+    "cleared_ms": 1768521700000,
+    "ended_ms": 1768521720000,
+    "outcome": "RECOVERED",
+    "exact": 1,
+    "steps": [
+     {
+      "step_no": 1,
+      "action": "OPEN_GATE",
+      "done_ms": 1768521005000
+     },
+     {
+      "step_no": 2,
+      "action": "LOCK_GATE",
+      "done_ms": 1768521010000
+     },
+     {
+      "step_no": 3,
+      "action": "CLEAN_CAMERA_LENS",
+      "done_ms": 1768521015000
+     },
+     {
+      "step_no": 4,
+      "action": "UNLOCK_GATE",
+      "done_ms": 1768521020000
+     },
+     {
+      "step_no": 5,
+      "action": "CHECK_AREA_CLEAR",
+      "done_ms": 1768521025000
+     },
+     {
+      "step_no": 6,
+      "action": "CLOSE_GATE",
+      "done_ms": 1768521030000
+     },
+     {
+      "step_no": 7,
+      "action": "PRESS_RELAY_RESET",
+      "done_ms": 1768521035000
+     },
+     {
+      "step_no": 8,
+      "action": "HMI_CLEAR",
+      "done_ms": 1768521040000
+     },
+     {
+      "step_no": 9,
+      "action": "HMI_ROBOT_RESET",
+      "done_ms": 1768521045000
+     },
+     {
+      "step_no": 10,
+      "action": "HMI_ROBOT_HOME",
+      "done_ms": 1768521050000
+     }
+    ]
+   }
+  ]
+ },
+ "S09": {
+  "state": "EXECUTE",
+  "fault_event": [
+   {
+    "fault_id": 10,
+    "name": "Robot lost the part",
+    "raised_ms": 1768519500000,
+    "cleared_ms": 1768519720000,
+    "ended_ms": 1768519740000,
+    "outcome": "RECOVERED",
+    "exact": 1,
+    "steps": [
+     {
+      "step_no": 1,
+      "action": "OPEN_GATE",
+      "done_ms": 1768519505000
+     },
+     {
+      "step_no": 2,
+      "action": "LOCK_GATE",
+      "done_ms": 1768519510000
+     },
+     {
+      "step_no": 3,
+      "action": "REMOVE_DROPPED_PART",
+      "done_ms": 1768519515000
+     },
+     {
+      "step_no": 4,
+      "action": "UNLOCK_GATE",
+      "done_ms": 1768519520000
+     },
+     {
+      "step_no": 5,
+      "action": "CHECK_AREA_CLEAR",
+      "done_ms": 1768519525000
+     },
+     {
+      "step_no": 6,
+      "action": "CLOSE_GATE",
+      "done_ms": 1768519530000
+     },
+     {
+      "step_no": 7,
+      "action": "PRESS_RELAY_RESET",
+      "done_ms": 1768519535000
+     },
+     {
+      "step_no": 8,
+      "action": "HMI_CLEAR",
+      "done_ms": 1768519540000
+     },
+     {
+      "step_no": 9,
+      "action": "HMI_ROBOT_RESET",
+      "done_ms": 1768519545000
+     },
+     {
+      "step_no": 10,
+      "action": "HMI_ROBOT_HOME",
+      "done_ms": 1768519550000
+     }
+    ]
+   },
+   {
+    "fault_id": 4,
+    "name": "Following error: axis blocked",
+    "raised_ms": 1768527000000,
+    "cleared_ms": 1768527520000,
+    "ended_ms": 1768527540000,
+    "outcome": "RECOVERED",
+    "exact": 1,
+    "steps": [
+     {
+      "step_no": 1,
+      "action": "OPEN_GATE",
+      "done_ms": 1768527005000
+     },
+     {
+      "step_no": 2,
+      "action": "LOCK_GATE",
+      "done_ms": 1768527010000
+     },
+     {
+      "step_no": 3,
+      "action": "REMOVE_JAM",
+      "done_ms": 1768527015000
+     },
+     {
+      "step_no": 4,
+      "action": "UNLOCK_GATE",
+      "done_ms": 1768527020000
+     },
+     {
+      "step_no": 5,
+      "action": "CHECK_AREA_CLEAR",
+      "done_ms": 1768527025000
+     },
+     {
+      "step_no": 6,
+      "action": "CLOSE_GATE",
+      "done_ms": 1768527030000
+     },
+     {
+      "step_no": 7,
+      "action": "PRESS_RELAY_RESET",
+      "done_ms": 1768527035000
+     },
+     {
+      "step_no": 8,
+      "action": "HMI_CLEAR",
+      "done_ms": 1768527040000
+     },
+     {
+      "step_no": 9,
+      "action": "HMI_HOME",
+      "done_ms": 1768527045000
+     },
+     {
+      "step_no": 10,
+      "action": "HMI_ROBOT_RESET",
+      "done_ms": 1768527050000
+     },
+     {
+      "step_no": 11,
+      "action": "HMI_ROBOT_HOME",
+      "done_ms": 1768527055000
+     }
+    ]
+   },
+   {
+    "fault_id": 14,
+    "name": "Servo drive not responding",
+    "raised_ms": 1768528500000,
+    "cleared_ms": 1768528720000,
+    "ended_ms": 1768528740000,
+    "outcome": "RECOVERED",
+    "exact": 1,
+    "steps": [
+     {
+      "step_no": 1,
+      "action": "REPAIR_DRIVE",
+      "done_ms": 1768528505000
+     },
+     {
+      "step_no": 2,
+      "action": "HMI_CLEAR",
+      "done_ms": 1768528510000
+     },
+     {
+      "step_no": 3,
+      "action": "HMI_ROBOT_HOME",
+      "done_ms": 1768528515000
+     },
+     {
+      "step_no": 4,
+      "action": "HMI_HOME",
+      "done_ms": 1768528520000
+     }
+    ]
+   }
+  ]
+ },
+ "S10": {
+  "state": "EXECUTE",
+  "fault_event": [
+   {
+    "fault_id": 1,
+    "name": "E-stop pressed",
+    "raised_ms": 1768515000000,
+    "cleared_ms": 1768515700000,
+    "ended_ms": 1768515720000,
+    "outcome": "RECOVERED",
+    "exact": 1,
+    "steps": [
+     {
+      "step_no": 1,
+      "action": "CHECK_AREA_CLEAR",
+      "done_ms": 1768515005000
+     },
+     {
+      "step_no": 2,
+      "action": "RELEASE_ESTOP",
+      "done_ms": 1768515010000
+     },
+     {
+      "step_no": 3,
+      "action": "PRESS_RELAY_RESET",
+      "done_ms": 1768515015000
+     },
+     {
+      "step_no": 4,
+      "action": "HMI_CLEAR",
+      "done_ms": 1768515020000
+     },
+     {
+      "step_no": 5,
+      "action": "HMI_ROBOT_RESET",
+      "done_ms": 1768515025000
+     },
+     {
+      "step_no": 6,
+      "action": "HMI_ROBOT_HOME",
+      "done_ms": 1768515030000
+     }
+    ]
+   }
+  ]
+ },
+ "S11": {
+  "state": "ABORTED",
+  "fault_event": [
+   {
+    "fault_id": 2,
+    "name": "Guard gate open",
+    "raised_ms": 1768518000000,
+    "cleared_ms": 1768518700000,
+    "ended_ms": 1768518720000,
+    "outcome": "RECOVERED",
+    "exact": 1,
+    "steps": [
+     {
+      "step_no": 1,
+      "action": "CHECK_AREA_CLEAR",
+      "done_ms": 1768518005000
+     },
+     {
+      "step_no": 2,
+      "action": "CLOSE_GATE",
+      "done_ms": 1768518010000
+     },
+     {
+      "step_no": 3,
+      "action": "PRESS_RELAY_RESET",
+      "done_ms": 1768518015000
+     },
+     {
+      "step_no": 4,
+      "action": "HMI_CLEAR",
+      "done_ms": 1768518020000
+     },
+     {
+      "step_no": 5,
+      "action": "HMI_ROBOT_RESET",
+      "done_ms": 1768518025000
+     },
+     {
+      "step_no": 6,
+      "action": "HMI_ROBOT_HOME",
+      "done_ms": 1768518030000
+     }
+    ]
+   },
+   {
+    "fault_id": 9,
+    "name": "Robot did not finish its program",
+    "raised_ms": 1768541400000,
+    "cleared_ms": null,
+    "ended_ms": null,
+    "outcome": null,
+    "exact": 1,
+    "steps": []
+   }
+  ]
+ },
+ "S12": {
+  "state": "EXECUTE",
+  "fault_event": [
+   {
+    "fault_id": 11,
+    "name": "Camera does not answer",
+    "raised_ms": 1768515000000,
+    "cleared_ms": 1768515640000,
+    "ended_ms": 1768515660000,
+    "outcome": "RECOVERED",
+    "exact": 1,
+    "steps": [
+     {
+      "step_no": 1,
+      "action": "RESTART_CAMERA",
+      "done_ms": 1768515005000
+     },
+     {
+      "step_no": 2,
+      "action": "HMI_CLEAR",
+      "done_ms": 1768515010000
+     },
+     {
+      "step_no": 3,
+      "action": "HMI_ROBOT_HOME",
+      "done_ms": 1768515015000
+     }
+    ]
+   },
+   {
+    "fault_id": 11,
+    "name": "Camera does not answer",
+    "raised_ms": 1768517400000,
+    "cleared_ms": 1768517860000,
+    "ended_ms": 1768517880000,
+    "outcome": "RECOVERED",
+    "exact": 1,
+    "steps": [
+     {
+      "step_no": 1,
+      "action": "RESTART_CAMERA",
+      "done_ms": 1768517405000
+     },
+     {
+      "step_no": 2,
+      "action": "HMI_CLEAR",
+      "done_ms": 1768517410000
+     },
+     {
+      "step_no": 3,
+      "action": "HMI_ROBOT_HOME",
+      "done_ms": 1768517415000
+     }
+    ]
+   },
+   {
+    "fault_id": 11,
+    "name": "Camera does not answer",
+    "raised_ms": 1768519800000,
+    "cleared_ms": 1768520140000,
+    "ended_ms": 1768520160000,
+    "outcome": "RECOVERED",
+    "exact": 1,
+    "steps": [
+     {
+      "step_no": 1,
+      "action": "RESTART_CAMERA",
+      "done_ms": 1768519805000
+     },
+     {
+      "step_no": 2,
+      "action": "HMI_CLEAR",
+      "done_ms": 1768519810000
+     },
+     {
+      "step_no": 3,
+      "action": "HMI_ROBOT_HOME",
+      "done_ms": 1768519815000
+     }
+    ]
+   }
+  ]
+ },
+ "S13": {
+  "state": "EXECUTE",
+  "fault_event": [
+   {
+    "fault_id": 8,
+    "name": "Robot fault",
+    "raised_ms": 1768516500000,
+    "cleared_ms": 1768516780000,
+    "ended_ms": 1768516800000,
+    "outcome": "RECOVERED",
+    "exact": 1,
+    "steps": [
+     {
+      "step_no": 1,
+      "action": "OPEN_GATE",
+      "done_ms": 1768516505000
+     },
+     {
+      "step_no": 2,
+      "action": "LOCK_GATE",
+      "done_ms": 1768516510000
+     },
+     {
+      "step_no": 3,
+      "action": "CLEAR_ROBOT_COLLISION",
+      "done_ms": 1768516515000
+     },
+     {
+      "step_no": 4,
+      "action": "UNLOCK_GATE",
+      "done_ms": 1768516520000
+     },
+     {
+      "step_no": 5,
+      "action": "CHECK_AREA_CLEAR",
+      "done_ms": 1768516525000
+     },
+     {
+      "step_no": 6,
+      "action": "CLOSE_GATE",
+      "done_ms": 1768516530000
+     },
+     {
+      "step_no": 7,
+      "action": "PRESS_RELAY_RESET",
+      "done_ms": 1768516535000
+     },
+     {
+      "step_no": 8,
+      "action": "HMI_CLEAR",
+      "done_ms": 1768516540000
+     },
+     {
+      "step_no": 9,
+      "action": "HMI_ROBOT_RESET",
+      "done_ms": 1768516545000
+     },
+     {
+      "step_no": 10,
+      "action": "HMI_ROBOT_HOME",
+      "done_ms": 1768516550000
+     }
+    ]
+   },
+   {
+    "fault_id": 4,
+    "name": "Following error: axis blocked",
+    "raised_ms": 1768518000000,
+    "cleared_ms": 1768518880000,
+    "ended_ms": 1768518900000,
+    "outcome": "RECOVERED",
+    "exact": 1,
+    "steps": [
+     {
+      "step_no": 1,
+      "action": "OPEN_GATE",
+      "done_ms": 1768518005000
+     },
+     {
+      "step_no": 2,
+      "action": "LOCK_GATE",
+      "done_ms": 1768518010000
+     },
+     {
+      "step_no": 3,
+      "action": "REMOVE_JAM",
+      "done_ms": 1768518015000
+     },
+     {
+      "step_no": 4,
+      "action": "UNLOCK_GATE",
+      "done_ms": 1768518020000
+     },
+     {
+      "step_no": 5,
+      "action": "CHECK_AREA_CLEAR",
+      "done_ms": 1768518025000
+     },
+     {
+      "step_no": 6,
+      "action": "CLOSE_GATE",
+      "done_ms": 1768518030000
+     },
+     {
+      "step_no": 7,
+      "action": "PRESS_RELAY_RESET",
+      "done_ms": 1768518035000
+     },
+     {
+      "step_no": 8,
+      "action": "HMI_CLEAR",
+      "done_ms": 1768518040000
+     },
+     {
+      "step_no": 9,
+      "action": "HMI_HOME",
+      "done_ms": 1768518045000
+     },
+     {
+      "step_no": 10,
+      "action": "HMI_ROBOT_RESET",
+      "done_ms": 1768518050000
+     },
+     {
+      "step_no": 11,
+      "action": "HMI_ROBOT_HOME",
+      "done_ms": 1768518055000
+     }
+    ]
+   }
+  ]
+ },
+ "S14": {
+  "state": "EXECUTE",
+  "fault_event": [
+   {
+    "fault_id": 3,
+    "name": "Motor breaker tripped",
+    "raised_ms": 1768516500000,
+    "cleared_ms": 1768517080000,
+    "ended_ms": 1768517100000,
+    "outcome": "RECOVERED",
+    "exact": 1,
+    "steps": [
+     {
+      "step_no": 1,
+      "action": "CHECK_MOTOR",
+      "done_ms": 1768516505000
+     },
+     {
+      "step_no": 2,
+      "action": "RESET_BREAKER",
+      "done_ms": 1768516510000
+     },
+     {
+      "step_no": 3,
+      "action": "HMI_CLEAR",
+      "done_ms": 1768516515000
+     },
+     {
+      "step_no": 4,
+      "action": "HMI_ROBOT_HOME",
+      "done_ms": 1768516520000
+     }
+    ]
+   }
+  ]
+ },
+ "S15": {
+  "state": "STOPPED",
+  "fault_event": []
+ },
+ "S16": {
+  "state": "EXECUTE",
+  "fault_event": [
+   {
+    "fault_id": 4,
+    "name": "Following error: axis blocked",
+    "raised_ms": 1768515000000,
+    "cleared_ms": 1768515580000,
+    "ended_ms": 1768515600000,
+    "outcome": "RECOVERED",
+    "exact": 1,
+    "steps": [
+     {
+      "step_no": 1,
+      "action": "OPEN_GATE",
+      "done_ms": 1768515005000
+     },
+     {
+      "step_no": 2,
+      "action": "LOCK_GATE",
+      "done_ms": 1768515010000
+     },
+     {
+      "step_no": 3,
+      "action": "REMOVE_JAM",
+      "done_ms": 1768515015000
+     },
+     {
+      "step_no": 4,
+      "action": "UNLOCK_GATE",
+      "done_ms": 1768515020000
+     },
+     {
+      "step_no": 5,
+      "action": "CHECK_AREA_CLEAR",
+      "done_ms": 1768515025000
+     },
+     {
+      "step_no": 6,
+      "action": "CLOSE_GATE",
+      "done_ms": 1768515030000
+     },
+     {
+      "step_no": 7,
+      "action": "PRESS_RELAY_RESET",
+      "done_ms": 1768515035000
+     },
+     {
+      "step_no": 8,
+      "action": "HMI_CLEAR",
+      "done_ms": 1768515040000
+     },
+     {
+      "step_no": 9,
+      "action": "HMI_HOME",
+      "done_ms": 1768515045000
+     },
+     {
+      "step_no": 10,
+      "action": "HMI_ROBOT_RESET",
+      "done_ms": 1768515050000
+     },
+     {
+      "step_no": 11,
+      "action": "HMI_ROBOT_HOME",
+      "done_ms": 1768515055000
+     }
+    ]
+   },
+   {
+    "fault_id": 4,
+    "name": "Following error: axis blocked",
+    "raised_ms": 1768517400000,
+    "cleared_ms": 1768517560000,
+    "ended_ms": 1768517580000,
+    "outcome": "RECOVERED",
+    "exact": 1,
+    "steps": [
+     {
+      "step_no": 1,
+      "action": "OPEN_GATE",
+      "done_ms": 1768517405000
+     },
+     {
+      "step_no": 2,
+      "action": "LOCK_GATE",
+      "done_ms": 1768517410000
+     },
+     {
+      "step_no": 3,
+      "action": "REMOVE_JAM",
+      "done_ms": 1768517415000
+     },
+     {
+      "step_no": 4,
+      "action": "UNLOCK_GATE",
+      "done_ms": 1768517420000
+     },
+     {
+      "step_no": 5,
+      "action": "CHECK_AREA_CLEAR",
+      "done_ms": 1768517425000
+     },
+     {
+      "step_no": 6,
+      "action": "CLOSE_GATE",
+      "done_ms": 1768517430000
+     },
+     {
+      "step_no": 7,
+      "action": "PRESS_RELAY_RESET",
+      "done_ms": 1768517435000
+     },
+     {
+      "step_no": 8,
+      "action": "HMI_CLEAR",
+      "done_ms": 1768517440000
+     },
+     {
+      "step_no": 9,
+      "action": "HMI_HOME",
+      "done_ms": 1768517445000
+     },
+     {
+      "step_no": 10,
+      "action": "HMI_ROBOT_RESET",
+      "done_ms": 1768517450000
+     },
+     {
+      "step_no": 11,
+      "action": "HMI_ROBOT_HOME",
+      "done_ms": 1768517455000
+     }
+    ]
+   },
+   {
+    "fault_id": 4,
+    "name": "Following error: axis blocked",
+    "raised_ms": 1768519800000,
+    "cleared_ms": 1768520140000,
+    "ended_ms": 1768520160000,
+    "outcome": "RECOVERED",
+    "exact": 1,
+    "steps": [
+     {
+      "step_no": 1,
+      "action": "OPEN_GATE",
+      "done_ms": 1768519805000
+     },
+     {
+      "step_no": 2,
+      "action": "LOCK_GATE",
+      "done_ms": 1768519810000
+     },
+     {
+      "step_no": 3,
+      "action": "REMOVE_JAM",
+      "done_ms": 1768519815000
+     },
+     {
+      "step_no": 4,
+      "action": "UNLOCK_GATE",
+      "done_ms": 1768519820000
+     },
+     {
+      "step_no": 5,
+      "action": "CHECK_AREA_CLEAR",
+      "done_ms": 1768519825000
+     },
+     {
+      "step_no": 6,
+      "action": "CLOSE_GATE",
+      "done_ms": 1768519830000
+     },
+     {
+      "step_no": 7,
+      "action": "PRESS_RELAY_RESET",
+      "done_ms": 1768519835000
+     },
+     {
+      "step_no": 8,
+      "action": "HMI_CLEAR",
+      "done_ms": 1768519840000
+     },
+     {
+      "step_no": 9,
+      "action": "HMI_HOME",
+      "done_ms": 1768519845000
+     },
+     {
+      "step_no": 10,
+      "action": "HMI_ROBOT_RESET",
+      "done_ms": 1768519850000
+     },
+     {
+      "step_no": 11,
+      "action": "HMI_ROBOT_HOME",
+      "done_ms": 1768519855000
+     }
+    ]
+   }
+  ]
+ },
+ "S17": {
+  "state": "EXECUTE",
+  "fault_event": [
+   {
+    "fault_id": 4,
+    "name": "Following error: axis blocked",
+    "raised_ms": 1768516500000,
+    "cleared_ms": 1768517200000,
+    "ended_ms": 1768517220000,
+    "outcome": "RECOVERED",
+    "exact": 1,
+    "steps": [
+     {
+      "step_no": 1,
+      "action": "OPEN_GATE",
+      "done_ms": 1768516505000
+     },
+     {
+      "step_no": 2,
+      "action": "LOCK_GATE",
+      "done_ms": 1768516510000
+     },
+     {
+      "step_no": 3,
+      "action": "REMOVE_JAM",
+      "done_ms": 1768516515000
+     },
+     {
+      "step_no": 4,
+      "action": "UNLOCK_GATE",
+      "done_ms": 1768516520000
+     },
+     {
+      "step_no": 5,
+      "action": "CHECK_AREA_CLEAR",
+      "done_ms": 1768516525000
+     },
+     {
+      "step_no": 6,
+      "action": "CLOSE_GATE",
+      "done_ms": 1768516530000
+     },
+     {
+      "step_no": 7,
+      "action": "PRESS_RELAY_RESET",
+      "done_ms": 1768516535000
+     },
+     {
+      "step_no": 8,
+      "action": "HMI_CLEAR",
+      "done_ms": 1768516540000
+     },
+     {
+      "step_no": 9,
+      "action": "HMI_HOME",
+      "done_ms": 1768516545000
+     },
+     {
+      "step_no": 10,
+      "action": "HMI_ROBOT_RESET",
+      "done_ms": 1768516550000
+     },
+     {
+      "step_no": 11,
+      "action": "HMI_ROBOT_HOME",
+      "done_ms": 1768516555000
+     }
+    ]
+   }
+  ]
+ },
+ "S18": {
+  "state": "EXECUTE",
+  "fault_event": [
+   {
+    "fault_id": 5,
+    "name": "Overtravel limit hit",
+    "raised_ms": 1768515000000,
+    "cleared_ms": 1768515280000,
+    "ended_ms": 1768515300000,
+    "outcome": "RECOVERED",
+    "exact": 1,
+    "steps": [
+     {
+      "step_no": 1,
+      "action": "JOG_OFF_LIMIT",
+      "done_ms": 1768515005000
+     },
+     {
+      "step_no": 2,
+      "action": "HMI_CLEAR",
+      "done_ms": 1768515010000
+     },
+     {
+      "step_no": 3,
+      "action": "HMI_ROBOT_HOME",
+      "done_ms": 1768515015000
+     },
+     {
+      "step_no": 4,
+      "action": "HMI_HOME",
+      "done_ms": 1768515020000
+     }
+    ]
+   }
+  ]
+ },
+ "S19": {
+  "state": "EXECUTE",
+  "fault_event": [
+   {
+    "fault_id": 13,
+    "name": "Robot not at home, axis waiting",
+    "raised_ms": 1768522500000,
+    "cleared_ms": 1768523200000,
+    "ended_ms": 1768523220000,
+    "outcome": "RECOVERED",
+    "exact": 1,
+    "steps": [
+     {
+      "step_no": 1,
+      "action": "OPEN_GATE",
+      "done_ms": 1768522505000
+     },
+     {
+      "step_no": 2,
+      "action": "LOCK_GATE",
+      "done_ms": 1768522510000
+     },
+     {
+      "step_no": 3,
+      "action": "CHECK_ROBOT_POSITION",
+      "done_ms": 1768522515000
+     },
+     {
+      "step_no": 4,
+      "action": "REPAIR_HOME_SIGNAL",
+      "done_ms": 1768522520000
+     },
+     {
+      "step_no": 5,
+      "action": "UNLOCK_GATE",
+      "done_ms": 1768522525000
+     },
+     {
+      "step_no": 6,
+      "action": "CHECK_AREA_CLEAR",
+      "done_ms": 1768522530000
+     },
+     {
+      "step_no": 7,
+      "action": "CLOSE_GATE",
+      "done_ms": 1768522535000
+     },
+     {
+      "step_no": 8,
+      "action": "PRESS_RELAY_RESET",
+      "done_ms": 1768522540000
+     },
+     {
+      "step_no": 9,
+      "action": "HMI_CLEAR",
+      "done_ms": 1768522545000
+     },
+     {
+      "step_no": 10,
+      "action": "HMI_ROBOT_RESET",
+      "done_ms": 1768522550000
+     },
+     {
+      "step_no": 11,
+      "action": "HMI_ROBOT_HOME",
+      "done_ms": 1768522555000
+     },
+     {
+      "step_no": 12,
+      "action": "HMI_HOME",
+      "done_ms": 1768522560000
+     }
+    ]
+   }
+  ]
+ },
+ "S20": {
+  "state": "EXECUTE",
+  "fault_event": [
+   {
+    "fault_id": 13,
+    "name": "Robot not at home, axis waiting",
+    "raised_ms": 1768516500000,
+    "cleared_ms": 1768516900000,
+    "ended_ms": 1768516920000,
+    "outcome": "RECOVERED",
+    "exact": 1,
+    "steps": [
+     {
+      "step_no": 1,
+      "action": "OPEN_GATE",
+      "done_ms": 1768516505000
+     },
+     {
+      "step_no": 2,
+      "action": "LOCK_GATE",
+      "done_ms": 1768516510000
+     },
+     {
+      "step_no": 3,
+      "action": "CHECK_ROBOT_POSITION",
+      "done_ms": 1768516515000
+     },
+     {
+      "step_no": 4,
+      "action": "REPAIR_HOME_SIGNAL",
+      "done_ms": 1768516520000
+     },
+     {
+      "step_no": 5,
+      "action": "UNLOCK_GATE",
+      "done_ms": 1768516525000
+     },
+     {
+      "step_no": 6,
+      "action": "CHECK_AREA_CLEAR",
+      "done_ms": 1768516530000
+     },
+     {
+      "step_no": 7,
+      "action": "CLOSE_GATE",
+      "done_ms": 1768516535000
+     },
+     {
+      "step_no": 8,
+      "action": "PRESS_RELAY_RESET",
+      "done_ms": 1768516540000
+     },
+     {
+      "step_no": 9,
+      "action": "HMI_CLEAR",
+      "done_ms": 1768516545000
+     },
+     {
+      "step_no": 10,
+      "action": "HMI_ROBOT_RESET",
+      "done_ms": 1768516550000
+     },
+     {
+      "step_no": 11,
+      "action": "HMI_ROBOT_HOME",
+      "done_ms": 1768516555000
+     },
+     {
+      "step_no": 12,
+      "action": "HMI_HOME",
+      "done_ms": 1768516560000
+     }
+    ]
+   },
+   {
+    "fault_id": 11,
+    "name": "Camera does not answer",
+    "raised_ms": 1768518000000,
+    "cleared_ms": 1768518160000,
+    "ended_ms": 1768518180000,
+    "outcome": "RECOVERED",
+    "exact": 1,
+    "steps": [
+     {
+      "step_no": 1,
+      "action": "RESTART_CAMERA",
+      "done_ms": 1768518005000
+     },
+     {
+      "step_no": 2,
+      "action": "HMI_CLEAR",
+      "done_ms": 1768518010000
+     },
+     {
+      "step_no": 3,
+      "action": "HMI_ROBOT_HOME",
+      "done_ms": 1768518015000
+     }
+    ]
+   }
+  ]
+ },
+ "S21": {
+  "state": "EXECUTE",
+  "fault_event": [
+   {
+    "fault_id": 12,
+    "name": "Three labels in a row not readable",
+    "raised_ms": 1768522500000,
+    "cleared_ms": 1768523080000,
+    "ended_ms": 1768523100000,
+    "outcome": "RECOVERED",
+    "exact": 1,
+    "steps": [
+     {
+      "step_no": 1,
+      "action": "OPEN_GATE",
+      "done_ms": 1768522505000
+     },
+     {
+      "step_no": 2,
+      "action": "LOCK_GATE",
+      "done_ms": 1768522510000
+     },
+     {
+      "step_no": 3,
+      "action": "CLEAN_CAMERA_LENS",
+      "done_ms": 1768522515000
+     },
+     {
+      "step_no": 4,
+      "action": "UNLOCK_GATE",
+      "done_ms": 1768522520000
+     },
+     {
+      "step_no": 5,
+      "action": "CHECK_AREA_CLEAR",
+      "done_ms": 1768522525000
+     },
+     {
+      "step_no": 6,
+      "action": "CLOSE_GATE",
+      "done_ms": 1768522530000
+     },
+     {
+      "step_no": 7,
+      "action": "PRESS_RELAY_RESET",
+      "done_ms": 1768522535000
+     },
+     {
+      "step_no": 8,
+      "action": "HMI_CLEAR",
+      "done_ms": 1768522540000
+     },
+     {
+      "step_no": 9,
+      "action": "HMI_ROBOT_RESET",
+      "done_ms": 1768522545000
+     },
+     {
+      "step_no": 10,
+      "action": "HMI_ROBOT_HOME",
+      "done_ms": 1768522550000
+     }
+    ]
+   }
+  ]
+ },
+ "S22": {
+  "state": "EXECUTE",
+  "fault_event": [
+   {
+    "fault_id": 11,
+    "name": "Camera does not answer",
+    "raised_ms": 1768516500000,
+    "cleared_ms": 1768516720000,
+    "ended_ms": 1768516740000,
+    "outcome": "RECOVERED",
+    "exact": 1,
+    "steps": [
+     {
+      "step_no": 1,
+      "action": "RESTART_CAMERA",
+      "done_ms": 1768516505000
+     },
+     {
+      "step_no": 2,
+      "action": "HMI_CLEAR",
+      "done_ms": 1768516510000
+     },
+     {
+      "step_no": 3,
+      "action": "HMI_ROBOT_HOME",
+      "done_ms": 1768516515000
+     }
+    ]
+   },
+   {
+    "fault_id": 6,
+    "name": "Homing failed",
+    "raised_ms": 1768518000000,
+    "cleared_ms": 1768518220000,
+    "ended_ms": 1768518240000,
+    "outcome": "RECOVERED",
+    "exact": 1,
+    "steps": [
+     {
+      "step_no": 1,
+      "action": "OPEN_GATE",
+      "done_ms": 1768518005000
+     },
+     {
+      "step_no": 2,
+      "action": "LOCK_GATE",
+      "done_ms": 1768518010000
+     },
+     {
+      "step_no": 3,
+      "action": "REPAIR_HOME_SWITCH",
+      "done_ms": 1768518015000
+     },
+     {
+      "step_no": 4,
+      "action": "UNLOCK_GATE",
+      "done_ms": 1768518020000
+     },
+     {
+      "step_no": 5,
+      "action": "CHECK_AREA_CLEAR",
+      "done_ms": 1768518025000
+     },
+     {
+      "step_no": 6,
+      "action": "CLOSE_GATE",
+      "done_ms": 1768518030000
+     },
+     {
+      "step_no": 7,
+      "action": "PRESS_RELAY_RESET",
+      "done_ms": 1768518035000
+     },
+     {
+      "step_no": 8,
+      "action": "JOG_OFF_LIMIT",
+      "done_ms": 1768518040000
+     },
+     {
+      "step_no": 9,
+      "action": "HMI_CLEAR",
+      "done_ms": 1768518045000
+     },
+     {
+      "step_no": 10,
+      "action": "HMI_HOME",
+      "done_ms": 1768518050000
+     },
+     {
+      "step_no": 11,
+      "action": "HMI_ROBOT_RESET",
+      "done_ms": 1768518055000
+     },
+     {
+      "step_no": 12,
+      "action": "HMI_ROBOT_HOME",
+      "done_ms": 1768518060000
+     }
+    ]
+   }
+  ]
+ },
+ "S23": {
+  "state": "EXECUTE",
+  "fault_event": [
+   {
+    "fault_id": 4,
+    "name": "Following error: axis blocked",
+    "raised_ms": 1768515000000,
+    "cleared_ms": 1768515520000,
+    "ended_ms": 1768515540000,
+    "outcome": "RECOVERED",
+    "exact": 1,
+    "steps": [
+     {
+      "step_no": 1,
+      "action": "OPEN_GATE",
+      "done_ms": 1768515005000
+     },
+     {
+      "step_no": 2,
+      "action": "LOCK_GATE",
+      "done_ms": 1768515010000
+     },
+     {
+      "step_no": 3,
+      "action": "REMOVE_JAM",
+      "done_ms": 1768515015000
+     },
+     {
+      "step_no": 4,
+      "action": "UNLOCK_GATE",
+      "done_ms": 1768515020000
+     },
+     {
+      "step_no": 5,
+      "action": "CHECK_AREA_CLEAR",
+      "done_ms": 1768515025000
+     },
+     {
+      "step_no": 6,
+      "action": "CLOSE_GATE",
+      "done_ms": 1768515030000
+     },
+     {
+      "step_no": 7,
+      "action": "PRESS_RELAY_RESET",
+      "done_ms": 1768515035000
+     },
+     {
+      "step_no": 8,
+      "action": "HMI_CLEAR",
+      "done_ms": 1768515040000
+     },
+     {
+      "step_no": 9,
+      "action": "HMI_HOME",
+      "done_ms": 1768515045000
+     },
+     {
+      "step_no": 10,
+      "action": "HMI_ROBOT_RESET",
+      "done_ms": 1768515050000
+     },
+     {
+      "step_no": 11,
+      "action": "HMI_ROBOT_HOME",
+      "done_ms": 1768515055000
+     }
+    ]
+   },
+   {
+    "fault_id": 4,
+    "name": "Following error: axis blocked",
+    "raised_ms": 1768517400000,
+    "cleared_ms": 1768517800000,
+    "ended_ms": 1768517820000,
+    "outcome": "RECOVERED",
+    "exact": 1,
+    "steps": [
+     {
+      "step_no": 1,
+      "action": "OPEN_GATE",
+      "done_ms": 1768517405000
+     },
+     {
+      "step_no": 2,
+      "action": "LOCK_GATE",
+      "done_ms": 1768517410000
+     },
+     {
+      "step_no": 3,
+      "action": "REMOVE_JAM",
+      "done_ms": 1768517415000
+     },
+     {
+      "step_no": 4,
+      "action": "UNLOCK_GATE",
+      "done_ms": 1768517420000
+     },
+     {
+      "step_no": 5,
+      "action": "CHECK_AREA_CLEAR",
+      "done_ms": 1768517425000
+     },
+     {
+      "step_no": 6,
+      "action": "CLOSE_GATE",
+      "done_ms": 1768517430000
+     },
+     {
+      "step_no": 7,
+      "action": "PRESS_RELAY_RESET",
+      "done_ms": 1768517435000
+     },
+     {
+      "step_no": 8,
+      "action": "HMI_CLEAR",
+      "done_ms": 1768517440000
+     },
+     {
+      "step_no": 9,
+      "action": "HMI_HOME",
+      "done_ms": 1768517445000
+     },
+     {
+      "step_no": 10,
+      "action": "HMI_ROBOT_RESET",
+      "done_ms": 1768517450000
+     },
+     {
+      "step_no": 11,
+      "action": "HMI_ROBOT_HOME",
+      "done_ms": 1768517455000
+     }
+    ]
+   },
+   {
+    "fault_id": 4,
+    "name": "Following error: axis blocked",
+    "raised_ms": 1768519800000,
+    "cleared_ms": 1768520200000,
+    "ended_ms": 1768520220000,
+    "outcome": "RECOVERED",
+    "exact": 1,
+    "steps": [
+     {
+      "step_no": 1,
+      "action": "OPEN_GATE",
+      "done_ms": 1768519805000
+     },
+     {
+      "step_no": 2,
+      "action": "LOCK_GATE",
+      "done_ms": 1768519810000
+     },
+     {
+      "step_no": 3,
+      "action": "REMOVE_JAM",
+      "done_ms": 1768519815000
+     },
+     {
+      "step_no": 4,
+      "action": "UNLOCK_GATE",
+      "done_ms": 1768519820000
+     },
+     {
+      "step_no": 5,
+      "action": "CHECK_AREA_CLEAR",
+      "done_ms": 1768519825000
+     },
+     {
+      "step_no": 6,
+      "action": "CLOSE_GATE",
+      "done_ms": 1768519830000
+     },
+     {
+      "step_no": 7,
+      "action": "PRESS_RELAY_RESET",
+      "done_ms": 1768519835000
+     },
+     {
+      "step_no": 8,
+      "action": "HMI_CLEAR",
+      "done_ms": 1768519840000
+     },
+     {
+      "step_no": 9,
+      "action": "HMI_HOME",
+      "done_ms": 1768519845000
+     },
+     {
+      "step_no": 10,
+      "action": "HMI_ROBOT_RESET",
+      "done_ms": 1768519850000
+     },
+     {
+      "step_no": 11,
+      "action": "HMI_ROBOT_HOME",
+      "done_ms": 1768519855000
+     }
+    ]
+   }
+  ]
+ },
+ "S24": {
+  "state": "EXECUTE",
+  "fault_event": [
+   {
+    "fault_id": 14,
+    "name": "Servo drive not responding",
+    "raised_ms": 1768516500000,
+    "cleared_ms": 1768517260000,
+    "ended_ms": 1768517280000,
+    "outcome": "RECOVERED",
+    "exact": 1,
+    "steps": [
+     {
+      "step_no": 1,
+      "action": "REPAIR_DRIVE",
+      "done_ms": 1768516505000
+     },
+     {
+      "step_no": 2,
+      "action": "HMI_CLEAR",
+      "done_ms": 1768516510000
+     },
+     {
+      "step_no": 3,
+      "action": "HMI_ROBOT_HOME",
+      "done_ms": 1768516515000
+     },
+     {
+      "step_no": 4,
+      "action": "HMI_HOME",
+      "done_ms": 1768516520000
+     }
+    ]
+   }
+  ]
+ },
+ "S25": {
+  "state": "STOPPED",
+  "fault_event": [
+   {
+    "fault_id": 6,
+    "name": "Homing failed",
+    "raised_ms": 1768521000000,
+    "cleared_ms": 1768521160000,
+    "ended_ms": 1768521180000,
+    "outcome": "RECOVERED",
+    "exact": 1,
+    "steps": [
+     {
+      "step_no": 1,
+      "action": "OPEN_GATE",
+      "done_ms": 1768521005000
+     },
+     {
+      "step_no": 2,
+      "action": "LOCK_GATE",
+      "done_ms": 1768521010000
+     },
+     {
+      "step_no": 3,
+      "action": "REPAIR_HOME_SWITCH",
+      "done_ms": 1768521015000
+     },
+     {
+      "step_no": 4,
+      "action": "UNLOCK_GATE",
+      "done_ms": 1768521020000
+     },
+     {
+      "step_no": 5,
+      "action": "CHECK_AREA_CLEAR",
+      "done_ms": 1768521025000
+     },
+     {
+      "step_no": 6,
+      "action": "CLOSE_GATE",
+      "done_ms": 1768521030000
+     },
+     {
+      "step_no": 7,
+      "action": "PRESS_RELAY_RESET",
+      "done_ms": 1768521035000
+     },
+     {
+      "step_no": 8,
+      "action": "JOG_OFF_LIMIT",
+      "done_ms": 1768521040000
+     },
+     {
+      "step_no": 9,
+      "action": "HMI_CLEAR",
+      "done_ms": 1768521045000
+     },
+     {
+      "step_no": 10,
+      "action": "HMI_HOME",
+      "done_ms": 1768521050000
+     },
+     {
+      "step_no": 11,
+      "action": "HMI_ROBOT_RESET",
+      "done_ms": 1768521055000
+     },
+     {
+      "step_no": 12,
+      "action": "HMI_ROBOT_HOME",
+      "done_ms": 1768521060000
+     }
+    ]
+   }
+  ]
+ },
+ "S26": {
+  "state": "EXECUTE",
+  "fault_event": [
+   {
+    "fault_id": 9,
+    "name": "Robot did not finish its program",
+    "raised_ms": 1768525500000,
+    "cleared_ms": 1768526260000,
+    "ended_ms": 1768526280000,
+    "outcome": "RECOVERED",
+    "exact": 1,
+    "steps": [
+     {
+      "step_no": 1,
+      "action": "OPEN_GATE",
+      "done_ms": 1768525505000
+     },
+     {
+      "step_no": 2,
+      "action": "LOCK_GATE",
+      "done_ms": 1768525510000
+     },
+     {
+      "step_no": 3,
+      "action": "FREE_ROBOT",
+      "done_ms": 1768525515000
+     },
+     {
+      "step_no": 4,
+      "action": "UNLOCK_GATE",
+      "done_ms": 1768525520000
+     },
+     {
+      "step_no": 5,
+      "action": "CHECK_AREA_CLEAR",
+      "done_ms": 1768525525000
+     },
+     {
+      "step_no": 6,
+      "action": "CLOSE_GATE",
+      "done_ms": 1768525530000
+     },
+     {
+      "step_no": 7,
+      "action": "PRESS_RELAY_RESET",
+      "done_ms": 1768525535000
+     },
+     {
+      "step_no": 8,
+      "action": "HMI_CLEAR",
+      "done_ms": 1768525540000
+     },
+     {
+      "step_no": 9,
+      "action": "HMI_ROBOT_RESET",
+      "done_ms": 1768525545000
+     },
+     {
+      "step_no": 10,
+      "action": "HMI_ROBOT_HOME",
+      "done_ms": 1768525550000
+     }
+    ]
+   },
+   {
+    "fault_id": 14,
+    "name": "Servo drive not responding",
+    "raised_ms": 1768530000000,
+    "cleared_ms": 1768530460000,
+    "ended_ms": 1768530480000,
+    "outcome": "RECOVERED",
+    "exact": 1,
+    "steps": [
+     {
+      "step_no": 1,
+      "action": "REPAIR_DRIVE",
+      "done_ms": 1768530005000
+     },
+     {
+      "step_no": 2,
+      "action": "HMI_CLEAR",
+      "done_ms": 1768530010000
+     },
+     {
+      "step_no": 3,
+      "action": "HMI_ROBOT_HOME",
+      "done_ms": 1768530015000
+     },
+     {
+      "step_no": 4,
+      "action": "HMI_HOME",
+      "done_ms": 1768530020000
+     }
+    ]
+   }
+  ]
+ },
+ "S27": {
+  "state": "EXECUTE",
+  "fault_event": [
+   {
+    "fault_id": 12,
+    "name": "Three labels in a row not readable",
+    "raised_ms": 1768522500000,
+    "cleared_ms": 1768522780000,
+    "ended_ms": 1768522800000,
+    "outcome": "RECOVERED",
+    "exact": 1,
+    "steps": [
+     {
+      "step_no": 1,
+      "action": "OPEN_GATE",
+      "done_ms": 1768522505000
+     },
+     {
+      "step_no": 2,
+      "action": "LOCK_GATE",
+      "done_ms": 1768522510000
+     },
+     {
+      "step_no": 3,
+      "action": "CLEAN_CAMERA_LENS",
+      "done_ms": 1768522515000
+     },
+     {
+      "step_no": 4,
+      "action": "UNLOCK_GATE",
+      "done_ms": 1768522520000
+     },
+     {
+      "step_no": 5,
+      "action": "CHECK_AREA_CLEAR",
+      "done_ms": 1768522525000
+     },
+     {
+      "step_no": 6,
+      "action": "CLOSE_GATE",
+      "done_ms": 1768522530000
+     },
+     {
+      "step_no": 7,
+      "action": "PRESS_RELAY_RESET",
+      "done_ms": 1768522535000
+     },
+     {
+      "step_no": 8,
+      "action": "HMI_CLEAR",
+      "done_ms": 1768522540000
+     },
+     {
+      "step_no": 9,
+      "action": "HMI_ROBOT_RESET",
+      "done_ms": 1768522545000
+     },
+     {
+      "step_no": 10,
+      "action": "HMI_ROBOT_HOME",
+      "done_ms": 1768522550000
+     }
+    ]
+   }
+  ]
+ },
+ "S28": {
+  "state": "EXECUTE",
+  "fault_event": [
+   {
+    "fault_id": 9,
+    "name": "Robot did not finish its program",
+    "raised_ms": 1768515000000,
+    "cleared_ms": 1768515640000,
+    "ended_ms": 1768515660000,
+    "outcome": "RECOVERED",
+    "exact": 1,
+    "steps": [
+     {
+      "step_no": 1,
+      "action": "OPEN_GATE",
+      "done_ms": 1768515005000
+     },
+     {
+      "step_no": 2,
+      "action": "LOCK_GATE",
+      "done_ms": 1768515010000
+     },
+     {
+      "step_no": 3,
+      "action": "FREE_ROBOT",
+      "done_ms": 1768515015000
+     },
+     {
+      "step_no": 4,
+      "action": "UNLOCK_GATE",
+      "done_ms": 1768515020000
+     },
+     {
+      "step_no": 5,
+      "action": "CHECK_AREA_CLEAR",
+      "done_ms": 1768515025000
+     },
+     {
+      "step_no": 6,
+      "action": "CLOSE_GATE",
+      "done_ms": 1768515030000
+     },
+     {
+      "step_no": 7,
+      "action": "PRESS_RELAY_RESET",
+      "done_ms": 1768515035000
+     },
+     {
+      "step_no": 8,
+      "action": "HMI_CLEAR",
+      "done_ms": 1768515040000
+     },
+     {
+      "step_no": 9,
+      "action": "HMI_ROBOT_RESET",
+      "done_ms": 1768515045000
+     },
+     {
+      "step_no": 10,
+      "action": "HMI_ROBOT_HOME",
+      "done_ms": 1768515050000
+     }
+    ]
+   },
+   {
+    "fault_id": 9,
+    "name": "Robot did not finish its program",
+    "raised_ms": 1768517400000,
+    "cleared_ms": 1768517740000,
+    "ended_ms": 1768517760000,
+    "outcome": "RECOVERED",
+    "exact": 1,
+    "steps": [
+     {
+      "step_no": 1,
+      "action": "OPEN_GATE",
+      "done_ms": 1768517405000
+     },
+     {
+      "step_no": 2,
+      "action": "LOCK_GATE",
+      "done_ms": 1768517410000
+     },
+     {
+      "step_no": 3,
+      "action": "FREE_ROBOT",
+      "done_ms": 1768517415000
+     },
+     {
+      "step_no": 4,
+      "action": "UNLOCK_GATE",
+      "done_ms": 1768517420000
+     },
+     {
+      "step_no": 5,
+      "action": "CHECK_AREA_CLEAR",
+      "done_ms": 1768517425000
+     },
+     {
+      "step_no": 6,
+      "action": "CLOSE_GATE",
+      "done_ms": 1768517430000
+     },
+     {
+      "step_no": 7,
+      "action": "PRESS_RELAY_RESET",
+      "done_ms": 1768517435000
+     },
+     {
+      "step_no": 8,
+      "action": "HMI_CLEAR",
+      "done_ms": 1768517440000
+     },
+     {
+      "step_no": 9,
+      "action": "HMI_ROBOT_RESET",
+      "done_ms": 1768517445000
+     },
+     {
+      "step_no": 10,
+      "action": "HMI_ROBOT_HOME",
+      "done_ms": 1768517450000
+     }
+    ]
+   },
+   {
+    "fault_id": 9,
+    "name": "Robot did not finish its program",
+    "raised_ms": 1768519800000,
+    "cleared_ms": 1768520500000,
+    "ended_ms": 1768520520000,
+    "outcome": "RECOVERED",
+    "exact": 1,
+    "steps": [
+     {
+      "step_no": 1,
+      "action": "OPEN_GATE",
+      "done_ms": 1768519805000
+     },
+     {
+      "step_no": 2,
+      "action": "LOCK_GATE",
+      "done_ms": 1768519810000
+     },
+     {
+      "step_no": 3,
+      "action": "FREE_ROBOT",
+      "done_ms": 1768519815000
+     },
+     {
+      "step_no": 4,
+      "action": "UNLOCK_GATE",
+      "done_ms": 1768519820000
+     },
+     {
+      "step_no": 5,
+      "action": "CHECK_AREA_CLEAR",
+      "done_ms": 1768519825000
+     },
+     {
+      "step_no": 6,
+      "action": "CLOSE_GATE",
+      "done_ms": 1768519830000
+     },
+     {
+      "step_no": 7,
+      "action": "PRESS_RELAY_RESET",
+      "done_ms": 1768519835000
+     },
+     {
+      "step_no": 8,
+      "action": "HMI_CLEAR",
+      "done_ms": 1768519840000
+     },
+     {
+      "step_no": 9,
+      "action": "HMI_ROBOT_RESET",
+      "done_ms": 1768519845000
+     },
+     {
+      "step_no": 10,
+      "action": "HMI_ROBOT_HOME",
+      "done_ms": 1768519850000
+     }
+    ]
+   }
+  ]
+ },
+ "S29": {
+  "state": "EXECUTE",
+  "fault_event": [
+   {
+    "fault_id": 7,
+    "name": "Safety relay dropped",
+    "raised_ms": 1768516500000,
+    "cleared_ms": 1768517260000,
+    "ended_ms": 1768517280000,
+    "outcome": "RECOVERED",
+    "exact": 1,
+    "steps": [
+     {
+      "step_no": 1,
+      "action": "CHECK_RELAY",
+      "done_ms": 1768516505000
+     },
+     {
+      "step_no": 2,
+      "action": "CHECK_AREA_CLEAR",
+      "done_ms": 1768516510000
+     },
+     {
+      "step_no": 3,
+      "action": "PRESS_RELAY_RESET",
+      "done_ms": 1768516515000
+     },
+     {
+      "step_no": 4,
+      "action": "HMI_CLEAR",
+      "done_ms": 1768516520000
+     },
+     {
+      "step_no": 5,
+      "action": "HMI_ROBOT_RESET",
+      "done_ms": 1768516525000
+     },
+     {
+      "step_no": 6,
+      "action": "HMI_ROBOT_HOME",
+      "done_ms": 1768516530000
+     }
+    ]
+   },
+   {
+    "fault_id": 6,
+    "name": "Homing failed",
+    "raised_ms": 1768518000000,
+    "cleared_ms": 1768518820000,
+    "ended_ms": 1768518840000,
+    "outcome": "RECOVERED",
+    "exact": 1,
+    "steps": [
+     {
+      "step_no": 1,
+      "action": "OPEN_GATE",
+      "done_ms": 1768518005000
+     },
+     {
+      "step_no": 2,
+      "action": "LOCK_GATE",
+      "done_ms": 1768518010000
+     },
+     {
+      "step_no": 3,
+      "action": "REPAIR_HOME_SWITCH",
+      "done_ms": 1768518015000
+     },
+     {
+      "step_no": 4,
+      "action": "UNLOCK_GATE",
+      "done_ms": 1768518020000
+     },
+     {
+      "step_no": 5,
+      "action": "CHECK_AREA_CLEAR",
+      "done_ms": 1768518025000
+     },
+     {
+      "step_no": 6,
+      "action": "CLOSE_GATE",
+      "done_ms": 1768518030000
+     },
+     {
+      "step_no": 7,
+      "action": "PRESS_RELAY_RESET",
+      "done_ms": 1768518035000
+     },
+     {
+      "step_no": 8,
+      "action": "JOG_OFF_LIMIT",
+      "done_ms": 1768518040000
+     },
+     {
+      "step_no": 9,
+      "action": "HMI_CLEAR",
+      "done_ms": 1768518045000
+     },
+     {
+      "step_no": 10,
+      "action": "HMI_HOME",
+      "done_ms": 1768518050000
+     },
+     {
+      "step_no": 11,
+      "action": "HMI_ROBOT_RESET",
+      "done_ms": 1768518055000
+     },
+     {
+      "step_no": 12,
+      "action": "HMI_ROBOT_HOME",
+      "done_ms": 1768518060000
+     }
+    ]
+   }
+  ]
+ },
+ "S30": {
+  "state": "EXECUTE",
+  "fault_event": [
+   {
+    "fault_id": 10,
+    "name": "Robot lost the part",
+    "raised_ms": 1768524000000,
+    "cleared_ms": 1768524640000,
+    "ended_ms": 1768524660000,
+    "outcome": "RECOVERED",
+    "exact": 1,
+    "steps": [
+     {
+      "step_no": 1,
+      "action": "OPEN_GATE",
+      "done_ms": 1768524005000
+     },
+     {
+      "step_no": 2,
+      "action": "LOCK_GATE",
+      "done_ms": 1768524010000
+     },
+     {
+      "step_no": 3,
+      "action": "REMOVE_DROPPED_PART",
+      "done_ms": 1768524015000
+     },
+     {
+      "step_no": 4,
+      "action": "UNLOCK_GATE",
+      "done_ms": 1768524020000
+     },
+     {
+      "step_no": 5,
+      "action": "CHECK_AREA_CLEAR",
+      "done_ms": 1768524025000
+     },
+     {
+      "step_no": 6,
+      "action": "CLOSE_GATE",
+      "done_ms": 1768524030000
+     },
+     {
+      "step_no": 7,
+      "action": "PRESS_RELAY_RESET",
+      "done_ms": 1768524035000
+     },
+     {
+      "step_no": 8,
+      "action": "HMI_CLEAR",
+      "done_ms": 1768524040000
+     },
+     {
+      "step_no": 9,
+      "action": "HMI_ROBOT_RESET",
+      "done_ms": 1768524045000
+     },
+     {
+      "step_no": 10,
+      "action": "HMI_ROBOT_HOME",
+      "done_ms": 1768524050000
+     }
+    ]
+   },
+   {
+    "fault_id": 10,
+    "name": "Robot lost the part",
+    "raised_ms": 1768526400000,
+    "cleared_ms": 1768527100000,
+    "ended_ms": 1768527120000,
+    "outcome": "RECOVERED",
+    "exact": 1,
+    "steps": [
+     {
+      "step_no": 1,
+      "action": "OPEN_GATE",
+      "done_ms": 1768526405000
+     },
+     {
+      "step_no": 2,
+      "action": "LOCK_GATE",
+      "done_ms": 1768526410000
+     },
+     {
+      "step_no": 3,
+      "action": "REMOVE_DROPPED_PART",
+      "done_ms": 1768526415000
+     },
+     {
+      "step_no": 4,
+      "action": "UNLOCK_GATE",
+      "done_ms": 1768526420000
+     },
+     {
+      "step_no": 5,
+      "action": "CHECK_AREA_CLEAR",
+      "done_ms": 1768526425000
+     },
+     {
+      "step_no": 6,
+      "action": "CLOSE_GATE",
+      "done_ms": 1768526430000
+     },
+     {
+      "step_no": 7,
+      "action": "PRESS_RELAY_RESET",
+      "done_ms": 1768526435000
+     },
+     {
+      "step_no": 8,
+      "action": "HMI_CLEAR",
+      "done_ms": 1768526440000
+     },
+     {
+      "step_no": 9,
+      "action": "HMI_ROBOT_RESET",
+      "done_ms": 1768526445000
+     },
+     {
+      "step_no": 10,
+      "action": "HMI_ROBOT_HOME",
+      "done_ms": 1768526450000
+     }
+    ]
+   }
+  ]
+ },
+ "S31": {
+  "state": "EXECUTE",
+  "fault_event": [
+   {
+    "fault_id": 10,
+    "name": "Robot lost the part",
+    "raised_ms": 1768515000000,
+    "cleared_ms": 1768515640000,
+    "ended_ms": 1768515660000,
+    "outcome": "RECOVERED",
+    "exact": 1,
+    "steps": [
+     {
+      "step_no": 1,
+      "action": "OPEN_GATE",
+      "done_ms": 1768515005000
+     },
+     {
+      "step_no": 2,
+      "action": "LOCK_GATE",
+      "done_ms": 1768515010000
+     },
+     {
+      "step_no": 3,
+      "action": "REMOVE_DROPPED_PART",
+      "done_ms": 1768515015000
+     },
+     {
+      "step_no": 4,
+      "action": "UNLOCK_GATE",
+      "done_ms": 1768515020000
+     },
+     {
+      "step_no": 5,
+      "action": "CHECK_AREA_CLEAR",
+      "done_ms": 1768515025000
+     },
+     {
+      "step_no": 6,
+      "action": "CLOSE_GATE",
+      "done_ms": 1768515030000
+     },
+     {
+      "step_no": 7,
+      "action": "PRESS_RELAY_RESET",
+      "done_ms": 1768515035000
+     },
+     {
+      "step_no": 8,
+      "action": "HMI_CLEAR",
+      "done_ms": 1768515040000
+     },
+     {
+      "step_no": 9,
+      "action": "HMI_ROBOT_RESET",
+      "done_ms": 1768515045000
+     },
+     {
+      "step_no": 10,
+      "action": "HMI_ROBOT_HOME",
+      "done_ms": 1768515050000
+     }
+    ]
+   },
+   {
+    "fault_id": 10,
+    "name": "Robot lost the part",
+    "raised_ms": 1768517400000,
+    "cleared_ms": 1768517620000,
+    "ended_ms": 1768517640000,
+    "outcome": "RECOVERED",
+    "exact": 1,
+    "steps": [
+     {
+      "step_no": 1,
+      "action": "OPEN_GATE",
+      "done_ms": 1768517405000
+     },
+     {
+      "step_no": 2,
+      "action": "LOCK_GATE",
+      "done_ms": 1768517410000
+     },
+     {
+      "step_no": 3,
+      "action": "REMOVE_DROPPED_PART",
+      "done_ms": 1768517415000
+     },
+     {
+      "step_no": 4,
+      "action": "UNLOCK_GATE",
+      "done_ms": 1768517420000
+     },
+     {
+      "step_no": 5,
+      "action": "CHECK_AREA_CLEAR",
+      "done_ms": 1768517425000
+     },
+     {
+      "step_no": 6,
+      "action": "CLOSE_GATE",
+      "done_ms": 1768517430000
+     },
+     {
+      "step_no": 7,
+      "action": "PRESS_RELAY_RESET",
+      "done_ms": 1768517435000
+     },
+     {
+      "step_no": 8,
+      "action": "HMI_CLEAR",
+      "done_ms": 1768517440000
+     },
+     {
+      "step_no": 9,
+      "action": "HMI_ROBOT_RESET",
+      "done_ms": 1768517445000
+     },
+     {
+      "step_no": 10,
+      "action": "HMI_ROBOT_HOME",
+      "done_ms": 1768517450000
+     }
+    ]
+   }
+  ]
+ },
+ "S32": {
+  "state": "EXECUTE",
+  "fault_event": [
+   {
+    "fault_id": 13,
+    "name": "Robot not at home, axis waiting",
+    "raised_ms": 1768518000000,
+    "cleared_ms": 1768518460000,
+    "ended_ms": 1768518480000,
+    "outcome": "RECOVERED",
+    "exact": 1,
+    "steps": [
+     {
+      "step_no": 1,
+      "action": "OPEN_GATE",
+      "done_ms": 1768518005000
+     },
+     {
+      "step_no": 2,
+      "action": "LOCK_GATE",
+      "done_ms": 1768518010000
+     },
+     {
+      "step_no": 3,
+      "action": "CHECK_ROBOT_POSITION",
+      "done_ms": 1768518015000
+     },
+     {
+      "step_no": 4,
+      "action": "REPAIR_HOME_SIGNAL",
+      "done_ms": 1768518020000
+     },
+     {
+      "step_no": 5,
+      "action": "UNLOCK_GATE",
+      "done_ms": 1768518025000
+     },
+     {
+      "step_no": 6,
+      "action": "CHECK_AREA_CLEAR",
+      "done_ms": 1768518030000
+     },
+     {
+      "step_no": 7,
+      "action": "CLOSE_GATE",
+      "done_ms": 1768518035000
+     },
+     {
+      "step_no": 8,
+      "action": "PRESS_RELAY_RESET",
+      "done_ms": 1768518040000
+     },
+     {
+      "step_no": 9,
+      "action": "HMI_CLEAR",
+      "done_ms": 1768518045000
+     },
+     {
+      "step_no": 10,
+      "action": "HMI_ROBOT_RESET",
+      "done_ms": 1768518050000
+     },
+     {
+      "step_no": 11,
+      "action": "HMI_ROBOT_HOME",
+      "done_ms": 1768518055000
+     },
+     {
+      "step_no": 12,
+      "action": "HMI_HOME",
+      "done_ms": 1768518060000
+     }
+    ]
+   }
+  ]
+ },
+ "S33": {
+  "state": "ABORTED",
+  "fault_event": [
+   {
+    "fault_id": 7,
+    "name": "Safety relay dropped",
+    "raised_ms": 1768541400000,
+    "cleared_ms": null,
+    "ended_ms": null,
+    "outcome": null,
+    "exact": 1,
+    "steps": []
+   }
+  ]
+ },
+ "S34": {
+  "state": "EXECUTE",
+  "fault_event": [
+   {
+    "fault_id": 11,
+    "name": "Camera does not answer",
+    "raised_ms": 1768527000000,
+    "cleared_ms": 1768527400000,
+    "ended_ms": 1768527420000,
+    "outcome": "RECOVERED",
+    "exact": 1,
+    "steps": [
+     {
+      "step_no": 1,
+      "action": "RESTART_CAMERA",
+      "done_ms": 1768527005000
+     },
+     {
+      "step_no": 2,
+      "action": "HMI_CLEAR",
+      "done_ms": 1768527010000
+     },
+     {
+      "step_no": 3,
+      "action": "HMI_ROBOT_HOME",
+      "done_ms": 1768527015000
+     }
+    ]
+   },
+   {
+    "fault_id": 12,
+    "name": "Three labels in a row not readable",
+    "raised_ms": 1768530000000,
+    "cleared_ms": 1768530280000,
+    "ended_ms": 1768530300000,
+    "outcome": "RECOVERED",
+    "exact": 1,
+    "steps": [
+     {
+      "step_no": 1,
+      "action": "OPEN_GATE",
+      "done_ms": 1768530005000
+     },
+     {
+      "step_no": 2,
+      "action": "LOCK_GATE",
+      "done_ms": 1768530010000
+     },
+     {
+      "step_no": 3,
+      "action": "CLEAN_CAMERA_LENS",
+      "done_ms": 1768530015000
+     },
+     {
+      "step_no": 4,
+      "action": "UNLOCK_GATE",
+      "done_ms": 1768530020000
+     },
+     {
+      "step_no": 5,
+      "action": "CHECK_AREA_CLEAR",
+      "done_ms": 1768530025000
+     },
+     {
+      "step_no": 6,
+      "action": "CLOSE_GATE",
+      "done_ms": 1768530030000
+     },
+     {
+      "step_no": 7,
+      "action": "PRESS_RELAY_RESET",
+      "done_ms": 1768530035000
+     },
+     {
+      "step_no": 8,
+      "action": "HMI_CLEAR",
+      "done_ms": 1768530040000
+     },
+     {
+      "step_no": 9,
+      "action": "HMI_ROBOT_RESET",
+      "done_ms": 1768530045000
+     },
+     {
+      "step_no": 10,
+      "action": "HMI_ROBOT_HOME",
+      "done_ms": 1768530050000
+     }
+    ]
+   },
+   {
+    "fault_id": 13,
+    "name": "Robot not at home, axis waiting",
+    "raised_ms": 1768533000000,
+    "cleared_ms": 1768533520000,
+    "ended_ms": 1768533540000,
+    "outcome": "RECOVERED",
+    "exact": 1,
+    "steps": [
+     {
+      "step_no": 1,
+      "action": "OPEN_GATE",
+      "done_ms": 1768533005000
+     },
+     {
+      "step_no": 2,
+      "action": "LOCK_GATE",
+      "done_ms": 1768533010000
+     },
+     {
+      "step_no": 3,
+      "action": "CHECK_ROBOT_POSITION",
+      "done_ms": 1768533015000
+     },
+     {
+      "step_no": 4,
+      "action": "REPAIR_HOME_SIGNAL",
+      "done_ms": 1768533020000
+     },
+     {
+      "step_no": 5,
+      "action": "UNLOCK_GATE",
+      "done_ms": 1768533025000
+     },
+     {
+      "step_no": 6,
+      "action": "CHECK_AREA_CLEAR",
+      "done_ms": 1768533030000
+     },
+     {
+      "step_no": 7,
+      "action": "CLOSE_GATE",
+      "done_ms": 1768533035000
+     },
+     {
+      "step_no": 8,
+      "action": "PRESS_RELAY_RESET",
+      "done_ms": 1768533040000
+     },
+     {
+      "step_no": 9,
+      "action": "HMI_CLEAR",
+      "done_ms": 1768533045000
+     },
+     {
+      "step_no": 10,
+      "action": "HMI_ROBOT_RESET",
+      "done_ms": 1768533050000
+     },
+     {
+      "step_no": 11,
+      "action": "HMI_ROBOT_HOME",
+      "done_ms": 1768533055000
+     },
+     {
+      "step_no": 12,
+      "action": "HMI_HOME",
+      "done_ms": 1768533060000
+     }
+    ]
+   }
+  ]
+ },
+ "S35": {
+  "state": "EXECUTE",
+  "fault_event": [
+   {
+    "fault_id": 3,
+    "name": "Motor breaker tripped",
+    "raised_ms": 1768521000000,
+    "cleared_ms": 1768521400000,
+    "ended_ms": 1768521420000,
+    "outcome": "RECOVERED",
+    "exact": 1,
+    "steps": [
+     {
+      "step_no": 1,
+      "action": "CHECK_MOTOR",
+      "done_ms": 1768521005000
+     },
+     {
+      "step_no": 2,
+      "action": "RESET_BREAKER",
+      "done_ms": 1768521010000
+     },
+     {
+      "step_no": 3,
+      "action": "HMI_CLEAR",
+      "done_ms": 1768521015000
+     },
+     {
+      "step_no": 4,
+      "action": "HMI_ROBOT_HOME",
+      "done_ms": 1768521020000
+     }
+    ]
+   },
+   {
+    "fault_id": 3,
+    "name": "Motor breaker tripped",
+    "raised_ms": 1768523400000,
+    "cleared_ms": 1768524100000,
+    "ended_ms": 1768524120000,
+    "outcome": "RECOVERED",
+    "exact": 1,
+    "steps": [
+     {
+      "step_no": 1,
+      "action": "CHECK_MOTOR",
+      "done_ms": 1768523405000
+     },
+     {
+      "step_no": 2,
+      "action": "RESET_BREAKER",
+      "done_ms": 1768523410000
+     },
+     {
+      "step_no": 3,
+      "action": "HMI_CLEAR",
+      "done_ms": 1768523415000
+     },
+     {
+      "step_no": 4,
+      "action": "HMI_ROBOT_HOME",
+      "done_ms": 1768523420000
+     }
+    ]
+   }
+  ]
+ },
+ "S36": {
+  "state": "EXECUTE",
+  "fault_event": [
+   {
+    "fault_id": 10,
+    "name": "Robot lost the part",
+    "raised_ms": 1768515000000,
+    "cleared_ms": 1768515820000,
+    "ended_ms": 1768515840000,
+    "outcome": "RECOVERED",
+    "exact": 1,
+    "steps": [
+     {
+      "step_no": 1,
+      "action": "OPEN_GATE",
+      "done_ms": 1768515005000
+     },
+     {
+      "step_no": 2,
+      "action": "LOCK_GATE",
+      "done_ms": 1768515010000
+     },
+     {
+      "step_no": 3,
+      "action": "REMOVE_DROPPED_PART",
+      "done_ms": 1768515015000
+     },
+     {
+      "step_no": 4,
+      "action": "UNLOCK_GATE",
+      "done_ms": 1768515020000
+     },
+     {
+      "step_no": 5,
+      "action": "CHECK_AREA_CLEAR",
+      "done_ms": 1768515025000
+     },
+     {
+      "step_no": 6,
+      "action": "CLOSE_GATE",
+      "done_ms": 1768515030000
+     },
+     {
+      "step_no": 7,
+      "action": "PRESS_RELAY_RESET",
+      "done_ms": 1768515035000
+     },
+     {
+      "step_no": 8,
+      "action": "HMI_CLEAR",
+      "done_ms": 1768515040000
+     },
+     {
+      "step_no": 9,
+      "action": "HMI_ROBOT_RESET",
+      "done_ms": 1768515045000
+     },
+     {
+      "step_no": 10,
+      "action": "HMI_ROBOT_HOME",
+      "done_ms": 1768515050000
+     }
+    ]
+   }
+  ]
+ },
+ "S37": {
+  "state": "ABORTED",
+  "fault_event": [
+   {
+    "fault_id": 13,
+    "name": "Robot not at home, axis waiting",
+    "raised_ms": 1768541400000,
+    "cleared_ms": null,
+    "ended_ms": null,
+    "outcome": null,
+    "exact": 1,
+    "steps": []
+   }
+  ]
+ },
+ "S38": {
+  "state": "EXECUTE",
+  "fault_event": [
+   {
+    "fault_id": 7,
+    "name": "Safety relay dropped",
+    "raised_ms": 1768519500000,
+    "cleared_ms": 1768520320000,
+    "ended_ms": 1768520340000,
+    "outcome": "RECOVERED",
+    "exact": 1,
+    "steps": [
+     {
+      "step_no": 1,
+      "action": "CHECK_RELAY",
+      "done_ms": 1768519505000
+     },
+     {
+      "step_no": 2,
+      "action": "CHECK_AREA_CLEAR",
+      "done_ms": 1768519510000
+     },
+     {
+      "step_no": 3,
+      "action": "PRESS_RELAY_RESET",
+      "done_ms": 1768519515000
+     },
+     {
+      "step_no": 4,
+      "action": "HMI_CLEAR",
+      "done_ms": 1768519520000
+     },
+     {
+      "step_no": 5,
+      "action": "HMI_ROBOT_RESET",
+      "done_ms": 1768519525000
+     },
+     {
+      "step_no": 6,
+      "action": "HMI_ROBOT_HOME",
+      "done_ms": 1768519530000
+     }
+    ]
+   }
+  ]
+ },
+ "S39": {
+  "state": "ABORTED",
+  "fault_event": [
+   {
+    "fault_id": 13,
+    "name": "Robot not at home, axis waiting",
+    "raised_ms": 1768519500000,
+    "cleared_ms": 1768520320000,
+    "ended_ms": 1768520340000,
+    "outcome": "RECOVERED",
+    "exact": 1,
+    "steps": [
+     {
+      "step_no": 1,
+      "action": "OPEN_GATE",
+      "done_ms": 1768519505000
+     },
+     {
+      "step_no": 2,
+      "action": "LOCK_GATE",
+      "done_ms": 1768519510000
+     },
+     {
+      "step_no": 3,
+      "action": "CHECK_ROBOT_POSITION",
+      "done_ms": 1768519515000
+     },
+     {
+      "step_no": 4,
+      "action": "REPAIR_HOME_SIGNAL",
+      "done_ms": 1768519520000
+     },
+     {
+      "step_no": 5,
+      "action": "UNLOCK_GATE",
+      "done_ms": 1768519525000
+     },
+     {
+      "step_no": 6,
+      "action": "CHECK_AREA_CLEAR",
+      "done_ms": 1768519530000
+     },
+     {
+      "step_no": 7,
+      "action": "CLOSE_GATE",
+      "done_ms": 1768519535000
+     },
+     {
+      "step_no": 8,
+      "action": "PRESS_RELAY_RESET",
+      "done_ms": 1768519540000
+     },
+     {
+      "step_no": 9,
+      "action": "HMI_CLEAR",
+      "done_ms": 1768519545000
+     },
+     {
+      "step_no": 10,
+      "action": "HMI_ROBOT_RESET",
+      "done_ms": 1768519550000
+     },
+     {
+      "step_no": 11,
+      "action": "HMI_ROBOT_HOME",
+      "done_ms": 1768519555000
+     },
+     {
+      "step_no": 12,
+      "action": "HMI_HOME",
+      "done_ms": 1768519560000
+     }
+    ]
+   },
+   {
+    "fault_id": 10,
+    "name": "Robot lost the part",
+    "raised_ms": 1768541400000,
+    "cleared_ms": null,
+    "ended_ms": null,
+    "outcome": null,
+    "exact": 1,
+    "steps": []
+   }
+  ]
+ },
+ "S40": {
+  "state": "ABORTED",
+  "fault_event": [
+   {
+    "fault_id": 7,
+    "name": "Safety relay dropped",
+    "raised_ms": 1768515000000,
+    "cleared_ms": 1768515220000,
+    "ended_ms": 1768515240000,
+    "outcome": "RECOVERED",
+    "exact": 1,
+    "steps": [
+     {
+      "step_no": 1,
+      "action": "CHECK_RELAY",
+      "done_ms": 1768515005000
+     },
+     {
+      "step_no": 2,
+      "action": "CHECK_AREA_CLEAR",
+      "done_ms": 1768515010000
+     },
+     {
+      "step_no": 3,
+      "action": "PRESS_RELAY_RESET",
+      "done_ms": 1768515015000
+     },
+     {
+      "step_no": 4,
+      "action": "HMI_CLEAR",
+      "done_ms": 1768515020000
+     },
+     {
+      "step_no": 5,
+      "action": "HMI_ROBOT_RESET",
+      "done_ms": 1768515025000
+     },
+     {
+      "step_no": 6,
+      "action": "HMI_ROBOT_HOME",
+      "done_ms": 1768515030000
+     }
+    ]
+   },
+   {
+    "fault_id": 4,
+    "name": "Following error: axis blocked",
+    "raised_ms": 1768541400000,
+    "cleared_ms": null,
+    "ended_ms": null,
+    "outcome": null,
+    "exact": 1,
+    "steps": []
+   }
+  ]
+ },
+ "S41": {
+  "state": "EXECUTE",
+  "fault_event": [
+   {
+    "fault_id": 12,
+    "name": "Three labels in a row not readable",
+    "raised_ms": 1768518000000,
+    "cleared_ms": 1768518460000,
+    "ended_ms": 1768518480000,
+    "outcome": "RECOVERED",
+    "exact": 1,
+    "steps": [
+     {
+      "step_no": 1,
+      "action": "OPEN_GATE",
+      "done_ms": 1768518005000
+     },
+     {
+      "step_no": 2,
+      "action": "LOCK_GATE",
+      "done_ms": 1768518010000
+     },
+     {
+      "step_no": 3,
+      "action": "CLEAN_CAMERA_LENS",
+      "done_ms": 1768518015000
+     },
+     {
+      "step_no": 4,
+      "action": "UNLOCK_GATE",
+      "done_ms": 1768518020000
+     },
+     {
+      "step_no": 5,
+      "action": "CHECK_AREA_CLEAR",
+      "done_ms": 1768518025000
+     },
+     {
+      "step_no": 6,
+      "action": "CLOSE_GATE",
+      "done_ms": 1768518030000
+     },
+     {
+      "step_no": 7,
+      "action": "PRESS_RELAY_RESET",
+      "done_ms": 1768518035000
+     },
+     {
+      "step_no": 8,
+      "action": "HMI_CLEAR",
+      "done_ms": 1768518040000
+     },
+     {
+      "step_no": 9,
+      "action": "HMI_ROBOT_RESET",
+      "done_ms": 1768518045000
+     },
+     {
+      "step_no": 10,
+      "action": "HMI_ROBOT_HOME",
+      "done_ms": 1768518050000
+     }
+    ]
+   }
+  ]
+ },
+ "S42": {
+  "state": "EXECUTE",
+  "fault_event": []
+ },
+ "S43": {
+  "state": "EXECUTE",
+  "fault_event": [
+   {
+    "fault_id": 7,
+    "name": "Safety relay dropped",
+    "raised_ms": 1768516500000,
+    "cleared_ms": 1768517020000,
+    "ended_ms": 1768517040000,
+    "outcome": "RECOVERED",
+    "exact": 1,
+    "steps": [
+     {
+      "step_no": 1,
+      "action": "CHECK_RELAY",
+      "done_ms": 1768516505000
+     },
+     {
+      "step_no": 2,
+      "action": "CHECK_AREA_CLEAR",
+      "done_ms": 1768516510000
+     },
+     {
+      "step_no": 3,
+      "action": "PRESS_RELAY_RESET",
+      "done_ms": 1768516515000
+     },
+     {
+      "step_no": 4,
+      "action": "HMI_CLEAR",
+      "done_ms": 1768516520000
+     },
+     {
+      "step_no": 5,
+      "action": "HMI_ROBOT_RESET",
+      "done_ms": 1768516525000
+     },
+     {
+      "step_no": 6,
+      "action": "HMI_ROBOT_HOME",
+      "done_ms": 1768516530000
+     }
+    ]
+   }
+  ]
+ },
+ "S44": {
+  "state": "ABORTED",
+  "fault_event": [
+   {
+    "fault_id": 12,
+    "name": "Three labels in a row not readable",
+    "raised_ms": 1768541400000,
+    "cleared_ms": null,
+    "ended_ms": null,
+    "outcome": null,
+    "exact": 1,
+    "steps": []
+   }
+  ]
+ },
+ "S45": {
+  "state": "ABORTED",
+  "fault_event": [
+   {
+    "fault_id": 1,
+    "name": "E-stop pressed",
+    "raised_ms": 1768521000000,
+    "cleared_ms": 1768521760000,
+    "ended_ms": 1768521780000,
+    "outcome": "RECOVERED",
+    "exact": 1,
+    "steps": [
+     {
+      "step_no": 1,
+      "action": "CHECK_AREA_CLEAR",
+      "done_ms": 1768521005000
+     },
+     {
+      "step_no": 2,
+      "action": "RELEASE_ESTOP",
+      "done_ms": 1768521010000
+     },
+     {
+      "step_no": 3,
+      "action": "PRESS_RELAY_RESET",
+      "done_ms": 1768521015000
+     },
+     {
+      "step_no": 4,
+      "action": "HMI_CLEAR",
+      "done_ms": 1768521020000
+     },
+     {
+      "step_no": 5,
+      "action": "HMI_ROBOT_RESET",
+      "done_ms": 1768521025000
+     },
+     {
+      "step_no": 6,
+      "action": "HMI_ROBOT_HOME",
+      "done_ms": 1768521030000
+     }
+    ]
+   },
+   {
+    "fault_id": 4,
+    "name": "Following error: axis blocked",
+    "raised_ms": 1768541400000,
+    "cleared_ms": null,
+    "ended_ms": null,
+    "outcome": null,
+    "exact": 1,
+    "steps": []
+   }
+  ]
+ },
+ "S46": {
+  "state": "EXECUTE",
+  "fault_event": [
+   {
+    "fault_id": 1,
+    "name": "E-stop pressed",
+    "raised_ms": 1768528500000,
+    "cleared_ms": 1768529020000,
+    "ended_ms": 1768529040000,
+    "outcome": "RECOVERED",
+    "exact": 1,
+    "steps": [
+     {
+      "step_no": 1,
+      "action": "CHECK_AREA_CLEAR",
+      "done_ms": 1768528505000
+     },
+     {
+      "step_no": 2,
+      "action": "RELEASE_ESTOP",
+      "done_ms": 1768528510000
+     },
+     {
+      "step_no": 3,
+      "action": "PRESS_RELAY_RESET",
+      "done_ms": 1768528515000
+     },
+     {
+      "step_no": 4,
+      "action": "HMI_CLEAR",
+      "done_ms": 1768528520000
+     },
+     {
+      "step_no": 5,
+      "action": "HMI_ROBOT_RESET",
+      "done_ms": 1768528525000
+     },
+     {
+      "step_no": 6,
+      "action": "HMI_ROBOT_HOME",
+      "done_ms": 1768528530000
+     }
+    ]
+   },
+   {
+    "fault_id": 11,
+    "name": "Camera does not answer",
+    "raised_ms": 1768530000000,
+    "cleared_ms": 1768530520000,
+    "ended_ms": 1768530540000,
+    "outcome": "RECOVERED",
+    "exact": 1,
+    "steps": [
+     {
+      "step_no": 1,
+      "action": "RESTART_CAMERA",
+      "done_ms": 1768530005000
+     },
+     {
+      "step_no": 2,
+      "action": "HMI_CLEAR",
+      "done_ms": 1768530010000
+     },
+     {
+      "step_no": 3,
+      "action": "HMI_ROBOT_HOME",
+      "done_ms": 1768530015000
+     }
+    ]
+   }
+  ]
+ },
+ "S47": {
+  "state": "EXECUTE",
+  "fault_event": [
+   {
+    "fault_id": 11,
+    "name": "Camera does not answer",
+    "raised_ms": 1768525500000,
+    "cleared_ms": 1768525660000,
+    "ended_ms": 1768525680000,
+    "outcome": "RECOVERED",
+    "exact": 1,
+    "steps": [
+     {
+      "step_no": 1,
+      "action": "RESTART_CAMERA",
+      "done_ms": 1768525505000
+     },
+     {
+      "step_no": 2,
+      "action": "HMI_CLEAR",
+      "done_ms": 1768525510000
+     },
+     {
+      "step_no": 3,
+      "action": "HMI_ROBOT_HOME",
+      "done_ms": 1768525515000
+     }
+    ]
+   },
+   {
+    "fault_id": 1,
+    "name": "E-stop pressed",
+    "raised_ms": 1768527000000,
+    "cleared_ms": 1768527160000,
+    "ended_ms": 1768527180000,
+    "outcome": "RECOVERED",
+    "exact": 1,
+    "steps": [
+     {
+      "step_no": 1,
+      "action": "CHECK_AREA_CLEAR",
+      "done_ms": 1768527005000
+     },
+     {
+      "step_no": 2,
+      "action": "RELEASE_ESTOP",
+      "done_ms": 1768527010000
+     },
+     {
+      "step_no": 3,
+      "action": "PRESS_RELAY_RESET",
+      "done_ms": 1768527015000
+     },
+     {
+      "step_no": 4,
+      "action": "HMI_CLEAR",
+      "done_ms": 1768527020000
+     },
+     {
+      "step_no": 5,
+      "action": "HMI_ROBOT_RESET",
+      "done_ms": 1768527025000
+     },
+     {
+      "step_no": 6,
+      "action": "HMI_ROBOT_HOME",
+      "done_ms": 1768527030000
+     }
+    ]
+   },
+   {
+    "fault_id": 8,
+    "name": "Robot fault",
+    "raised_ms": 1768537500000,
+    "cleared_ms": 1768537780000,
+    "ended_ms": 1768537800000,
+    "outcome": "RECOVERED",
+    "exact": 1,
+    "steps": [
+     {
+      "step_no": 1,
+      "action": "OPEN_GATE",
+      "done_ms": 1768537505000
+     },
+     {
+      "step_no": 2,
+      "action": "LOCK_GATE",
+      "done_ms": 1768537510000
+     },
+     {
+      "step_no": 3,
+      "action": "CLEAR_ROBOT_COLLISION",
+      "done_ms": 1768537515000
+     },
+     {
+      "step_no": 4,
+      "action": "UNLOCK_GATE",
+      "done_ms": 1768537520000
+     },
+     {
+      "step_no": 5,
+      "action": "CHECK_AREA_CLEAR",
+      "done_ms": 1768537525000
+     },
+     {
+      "step_no": 6,
+      "action": "CLOSE_GATE",
+      "done_ms": 1768537530000
+     },
+     {
+      "step_no": 7,
+      "action": "PRESS_RELAY_RESET",
+      "done_ms": 1768537535000
+     },
+     {
+      "step_no": 8,
+      "action": "HMI_CLEAR",
+      "done_ms": 1768537540000
+     },
+     {
+      "step_no": 9,
+      "action": "HMI_ROBOT_RESET",
+      "done_ms": 1768537545000
+     },
+     {
+      "step_no": 10,
+      "action": "HMI_ROBOT_HOME",
+      "done_ms": 1768537550000
+     }
+    ]
+   }
+  ]
+ },
+ "S48": {
+  "state": "EXECUTE",
+  "fault_event": [
+   {
+    "fault_id": 5,
+    "name": "Overtravel limit hit",
+    "raised_ms": 1768516500000,
+    "cleared_ms": 1768516960000,
+    "ended_ms": 1768516980000,
+    "outcome": "RECOVERED",
+    "exact": 1,
+    "steps": [
+     {
+      "step_no": 1,
+      "action": "JOG_OFF_LIMIT",
+      "done_ms": 1768516505000
+     },
+     {
+      "step_no": 2,
+      "action": "HMI_CLEAR",
+      "done_ms": 1768516510000
+     },
+     {
+      "step_no": 3,
+      "action": "HMI_ROBOT_HOME",
+      "done_ms": 1768516515000
+     },
+     {
+      "step_no": 4,
+      "action": "HMI_HOME",
+      "done_ms": 1768516520000
+     }
+    ]
+   },
+   {
+    "fault_id": 5,
+    "name": "Overtravel limit hit",
+    "raised_ms": 1768518900000,
+    "cleared_ms": 1768519240000,
+    "ended_ms": 1768519260000,
+    "outcome": "RECOVERED",
+    "exact": 1,
+    "steps": [
+     {
+      "step_no": 1,
+      "action": "JOG_OFF_LIMIT",
+      "done_ms": 1768518905000
+     },
+     {
+      "step_no": 2,
+      "action": "HMI_CLEAR",
+      "done_ms": 1768518910000
+     },
+     {
+      "step_no": 3,
+      "action": "HMI_ROBOT_HOME",
+      "done_ms": 1768518915000
+     },
+     {
+      "step_no": 4,
+      "action": "HMI_HOME",
+      "done_ms": 1768518920000
+     }
+    ]
+   }
+  ]
+ },
+ "S49": {
+  "state": "EXECUTE",
+  "fault_event": [
+   {
+    "fault_id": 5,
+    "name": "Overtravel limit hit",
+    "raised_ms": 1768518000000,
+    "cleared_ms": 1768518700000,
+    "ended_ms": 1768518720000,
+    "outcome": "RECOVERED",
+    "exact": 1,
+    "steps": [
+     {
+      "step_no": 1,
+      "action": "JOG_OFF_LIMIT",
+      "done_ms": 1768518005000
+     },
+     {
+      "step_no": 2,
+      "action": "HMI_CLEAR",
+      "done_ms": 1768518010000
+     },
+     {
+      "step_no": 3,
+      "action": "HMI_ROBOT_HOME",
+      "done_ms": 1768518015000
+     },
+     {
+      "step_no": 4,
+      "action": "HMI_HOME",
+      "done_ms": 1768518020000
+     }
+    ]
+   }
+  ]
+ },
+ "S50": {
+  "state": "EXECUTE",
+  "fault_event": [
+   {
+    "fault_id": 10,
+    "name": "Robot lost the part",
+    "raised_ms": 1768521000000,
+    "cleared_ms": 1768521280000,
+    "ended_ms": 1768521300000,
+    "outcome": "RECOVERED",
+    "exact": 1,
+    "steps": [
+     {
+      "step_no": 1,
+      "action": "OPEN_GATE",
+      "done_ms": 1768521005000
+     },
+     {
+      "step_no": 2,
+      "action": "LOCK_GATE",
+      "done_ms": 1768521010000
+     },
+     {
+      "step_no": 3,
+      "action": "REMOVE_DROPPED_PART",
+      "done_ms": 1768521015000
+     },
+     {
+      "step_no": 4,
+      "action": "UNLOCK_GATE",
+      "done_ms": 1768521020000
+     },
+     {
+      "step_no": 5,
+      "action": "CHECK_AREA_CLEAR",
+      "done_ms": 1768521025000
+     },
+     {
+      "step_no": 6,
+      "action": "CLOSE_GATE",
+      "done_ms": 1768521030000
+     },
+     {
+      "step_no": 7,
+      "action": "PRESS_RELAY_RESET",
+      "done_ms": 1768521035000
+     },
+     {
+      "step_no": 8,
+      "action": "HMI_CLEAR",
+      "done_ms": 1768521040000
+     },
+     {
+      "step_no": 9,
+      "action": "HMI_ROBOT_RESET",
+      "done_ms": 1768521045000
+     },
+     {
+      "step_no": 10,
+      "action": "HMI_ROBOT_HOME",
+      "done_ms": 1768521050000
+     }
+    ]
+   },
+   {
+    "fault_id": 14,
+    "name": "Servo drive not responding",
+    "raised_ms": 1768522500000,
+    "cleared_ms": 1768522900000,
+    "ended_ms": 1768522920000,
+    "outcome": "RECOVERED",
+    "exact": 1,
+    "steps": [
+     {
+      "step_no": 1,
+      "action": "REPAIR_DRIVE",
+      "done_ms": 1768522505000
+     },
+     {
+      "step_no": 2,
+      "action": "HMI_CLEAR",
+      "done_ms": 1768522510000
+     },
+     {
+      "step_no": 3,
+      "action": "HMI_ROBOT_HOME",
+      "done_ms": 1768522515000
+     },
+     {
+      "step_no": 4,
+      "action": "HMI_HOME",
+      "done_ms": 1768522520000
+     }
+    ]
+   }
+  ]
+ },
+ "S51": {
+  "state": "EXECUTE",
+  "fault_event": []
+ },
+ "S52": {
+  "state": "STOPPED",
+  "fault_event": []
+ },
+ "S53": {
+  "state": "EXECUTE",
+  "fault_event": [
+   {
+    "fault_id": 11,
+    "name": "Camera does not answer",
+    "raised_ms": 1768519500000,
+    "cleared_ms": 1768520140000,
+    "ended_ms": 1768520160000,
+    "outcome": "RECOVERED",
+    "exact": 1,
+    "steps": [
+     {
+      "step_no": 1,
+      "action": "RESTART_CAMERA",
+      "done_ms": 1768519505000
+     },
+     {
+      "step_no": 2,
+      "action": "HMI_CLEAR",
+      "done_ms": 1768519510000
+     },
+     {
+      "step_no": 3,
+      "action": "HMI_ROBOT_HOME",
+      "done_ms": 1768519515000
+     }
+    ]
+   },
+   {
+    "fault_id": 11,
+    "name": "Camera does not answer",
+    "raised_ms": 1768521900000,
+    "cleared_ms": 1768522360000,
+    "ended_ms": 1768522380000,
+    "outcome": "RECOVERED",
+    "exact": 1,
+    "steps": [
+     {
+      "step_no": 1,
+      "action": "RESTART_CAMERA",
+      "done_ms": 1768521905000
+     },
+     {
+      "step_no": 2,
+      "action": "HMI_CLEAR",
+      "done_ms": 1768521910000
+     },
+     {
+      "step_no": 3,
+      "action": "HMI_ROBOT_HOME",
+      "done_ms": 1768521915000
+     }
+    ]
+   }
+  ]
+ },
+ "S54": {
+  "state": "EXECUTE",
+  "fault_event": [
+   {
+    "fault_id": 2,
+    "name": "Guard gate open",
+    "raised_ms": 1768515000000,
+    "cleared_ms": 1768515520000,
+    "ended_ms": 1768515540000,
+    "outcome": "RECOVERED",
+    "exact": 1,
+    "steps": [
+     {
+      "step_no": 1,
+      "action": "CHECK_AREA_CLEAR",
+      "done_ms": 1768515005000
+     },
+     {
+      "step_no": 2,
+      "action": "CLOSE_GATE",
+      "done_ms": 1768515010000
+     },
+     {
+      "step_no": 3,
+      "action": "PRESS_RELAY_RESET",
+      "done_ms": 1768515015000
+     },
+     {
+      "step_no": 4,
+      "action": "HMI_CLEAR",
+      "done_ms": 1768515020000
+     },
+     {
+      "step_no": 5,
+      "action": "HMI_ROBOT_RESET",
+      "done_ms": 1768515025000
+     },
+     {
+      "step_no": 6,
+      "action": "HMI_ROBOT_HOME",
+      "done_ms": 1768515030000
+     }
+    ]
+   }
+  ]
+ },
+ "S55": {
+  "state": "ABORTED",
+  "fault_event": [
+   {
+    "fault_id": 14,
+    "name": "Servo drive not responding",
+    "raised_ms": 1768541400000,
+    "cleared_ms": null,
+    "ended_ms": null,
+    "outcome": null,
+    "exact": 1,
+    "steps": []
+   }
+  ]
+ },
+ "S56": {
+  "state": "STOPPED",
+  "fault_event": [
+   {
+    "fault_id": 8,
+    "name": "Robot fault",
+    "raised_ms": 1768516500000,
+    "cleared_ms": 1768516720000,
+    "ended_ms": 1768516740000,
+    "outcome": "RECOVERED",
+    "exact": 1,
+    "steps": [
+     {
+      "step_no": 1,
+      "action": "OPEN_GATE",
+      "done_ms": 1768516505000
+     },
+     {
+      "step_no": 2,
+      "action": "LOCK_GATE",
+      "done_ms": 1768516510000
+     },
+     {
+      "step_no": 3,
+      "action": "CLEAR_ROBOT_COLLISION",
+      "done_ms": 1768516515000
+     },
+     {
+      "step_no": 4,
+      "action": "UNLOCK_GATE",
+      "done_ms": 1768516520000
+     },
+     {
+      "step_no": 5,
+      "action": "CHECK_AREA_CLEAR",
+      "done_ms": 1768516525000
+     },
+     {
+      "step_no": 6,
+      "action": "CLOSE_GATE",
+      "done_ms": 1768516530000
+     },
+     {
+      "step_no": 7,
+      "action": "PRESS_RELAY_RESET",
+      "done_ms": 1768516535000
+     },
+     {
+      "step_no": 8,
+      "action": "HMI_CLEAR",
+      "done_ms": 1768516540000
+     },
+     {
+      "step_no": 9,
+      "action": "HMI_ROBOT_RESET",
+      "done_ms": 1768516545000
+     },
+     {
+      "step_no": 10,
+      "action": "HMI_ROBOT_HOME",
+      "done_ms": 1768516550000
+     }
+    ]
+   }
+  ]
+ },
+ "S57": {
+  "state": "EXECUTE",
+  "fault_event": [
+   {
+    "fault_id": 5,
+    "name": "Overtravel limit hit",
+    "raised_ms": 1768527000000,
+    "cleared_ms": 1768527640000,
+    "ended_ms": 1768527660000,
+    "outcome": "RECOVERED",
+    "exact": 1,
+    "steps": [
+     {
+      "step_no": 1,
+      "action": "JOG_OFF_LIMIT",
+      "done_ms": 1768527005000
+     },
+     {
+      "step_no": 2,
+      "action": "HMI_CLEAR",
+      "done_ms": 1768527010000
+     },
+     {
+      "step_no": 3,
+      "action": "HMI_ROBOT_HOME",
+      "done_ms": 1768527015000
+     },
+     {
+      "step_no": 4,
+      "action": "HMI_HOME",
+      "done_ms": 1768527020000
+     }
+    ]
+   },
+   {
+    "fault_id": 9,
+    "name": "Robot did not finish its program",
+    "raised_ms": 1768528500000,
+    "cleared_ms": 1768528900000,
+    "ended_ms": 1768528920000,
+    "outcome": "RECOVERED",
+    "exact": 1,
+    "steps": [
+     {
+      "step_no": 1,
+      "action": "OPEN_GATE",
+      "done_ms": 1768528505000
+     },
+     {
+      "step_no": 2,
+      "action": "LOCK_GATE",
+      "done_ms": 1768528510000
+     },
+     {
+      "step_no": 3,
+      "action": "FREE_ROBOT",
+      "done_ms": 1768528515000
+     },
+     {
+      "step_no": 4,
+      "action": "UNLOCK_GATE",
+      "done_ms": 1768528520000
+     },
+     {
+      "step_no": 5,
+      "action": "CHECK_AREA_CLEAR",
+      "done_ms": 1768528525000
+     },
+     {
+      "step_no": 6,
+      "action": "CLOSE_GATE",
+      "done_ms": 1768528530000
+     },
+     {
+      "step_no": 7,
+      "action": "PRESS_RELAY_RESET",
+      "done_ms": 1768528535000
+     },
+     {
+      "step_no": 8,
+      "action": "HMI_CLEAR",
+      "done_ms": 1768528540000
+     },
+     {
+      "step_no": 9,
+      "action": "HMI_ROBOT_RESET",
+      "done_ms": 1768528545000
+     },
+     {
+      "step_no": 10,
+      "action": "HMI_ROBOT_HOME",
+      "done_ms": 1768528550000
+     }
+    ]
+   }
+  ]
+ },
+ "S58": {
+  "state": "STOPPED",
+  "fault_event": [
+   {
+    "fault_id": 13,
+    "name": "Robot not at home, axis waiting",
+    "raised_ms": 1768515000000,
+    "cleared_ms": 1768515400000,
+    "ended_ms": 1768515420000,
+    "outcome": "RECOVERED",
+    "exact": 1,
+    "steps": [
+     {
+      "step_no": 1,
+      "action": "OPEN_GATE",
+      "done_ms": 1768515005000
+     },
+     {
+      "step_no": 2,
+      "action": "LOCK_GATE",
+      "done_ms": 1768515010000
+     },
+     {
+      "step_no": 3,
+      "action": "CHECK_ROBOT_POSITION",
+      "done_ms": 1768515015000
+     },
+     {
+      "step_no": 4,
+      "action": "REPAIR_HOME_SIGNAL",
+      "done_ms": 1768515020000
+     },
+     {
+      "step_no": 5,
+      "action": "UNLOCK_GATE",
+      "done_ms": 1768515025000
+     },
+     {
+      "step_no": 6,
+      "action": "CHECK_AREA_CLEAR",
+      "done_ms": 1768515030000
+     },
+     {
+      "step_no": 7,
+      "action": "CLOSE_GATE",
+      "done_ms": 1768515035000
+     },
+     {
+      "step_no": 8,
+      "action": "PRESS_RELAY_RESET",
+      "done_ms": 1768515040000
+     },
+     {
+      "step_no": 9,
+      "action": "HMI_CLEAR",
+      "done_ms": 1768515045000
+     },
+     {
+      "step_no": 10,
+      "action": "HMI_ROBOT_RESET",
+      "done_ms": 1768515050000
+     },
+     {
+      "step_no": 11,
+      "action": "HMI_ROBOT_HOME",
+      "done_ms": 1768515055000
+     },
+     {
+      "step_no": 12,
+      "action": "HMI_HOME",
+      "done_ms": 1768515060000
+     }
+    ]
+   }
+  ]
+ },
+ "S59": {
+  "state": "EXECUTE",
+  "fault_event": [
+   {
+    "fault_id": 5,
+    "name": "Overtravel limit hit",
+    "raised_ms": 1768515000000,
+    "cleared_ms": 1768515220000,
+    "ended_ms": 1768515240000,
+    "outcome": "RECOVERED",
+    "exact": 1,
+    "steps": [
+     {
+      "step_no": 1,
+      "action": "JOG_OFF_LIMIT",
+      "done_ms": 1768515005000
+     },
+     {
+      "step_no": 2,
+      "action": "HMI_CLEAR",
+      "done_ms": 1768515010000
+     },
+     {
+      "step_no": 3,
+      "action": "HMI_ROBOT_HOME",
+      "done_ms": 1768515015000
+     },
+     {
+      "step_no": 4,
+      "action": "HMI_HOME",
+      "done_ms": 1768515020000
+     }
+    ]
+   },
+   {
+    "fault_id": 5,
+    "name": "Overtravel limit hit",
+    "raised_ms": 1768517400000,
+    "cleared_ms": 1768517680000,
+    "ended_ms": 1768517700000,
+    "outcome": "RECOVERED",
+    "exact": 1,
+    "steps": [
+     {
+      "step_no": 1,
+      "action": "JOG_OFF_LIMIT",
+      "done_ms": 1768517405000
+     },
+     {
+      "step_no": 2,
+      "action": "HMI_CLEAR",
+      "done_ms": 1768517410000
+     },
+     {
+      "step_no": 3,
+      "action": "HMI_ROBOT_HOME",
+      "done_ms": 1768517415000
+     },
+     {
+      "step_no": 4,
+      "action": "HMI_HOME",
+      "done_ms": 1768517420000
+     }
+    ]
+   }
+  ]
+ },
+ "S60": {
+  "state": "EXECUTE",
+  "fault_event": []
+ }
+}
