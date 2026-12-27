@@ -48,13 +48,14 @@ reports **EXPOSED**: someone reached into the cell without a lock on the gate.
 | Both ladder blocks against their text versions | 194,200 and 200,200 steps, 0 differences | TwinCAT |
 | Ignition screens reading the running PLC over OPC UA | pallet position, part counts and a gate fault seen live | Ignition 8.3 |
 | Inspection camera (synthetic pictures) | 0 of 220 bad parts passed, 0 of 150 good rejected | PC only |
+| Saved fault log checked by a LabVIEW screen (`labview/`): all rows recovered, then one row changed to `STUCK` | light on, then off | LabVIEW 2026 Q3 Community |
 
 Faults 13 and 14 are newer than the full drill, factory acceptance, alarm journal, C++ and RoboDK runs in this table.
 On TwinCAT they have had the targeted cases in `commissioning/tc_silent.py` and the Ignition screen run above. The C++ and
 ladder comparison runs are older still.
 
-Not done: every variant at all five moments on TwinCAT (done on the PC), importing the Rockwell file in Studio 5000, a LabVIEW
-VI, and a blind test by a person. The screen runs were made by a script, not a person. The robot targets are placeholders,
+Not done: every variant at all five moments on TwinCAT (done on the PC), importing the Rockwell file in Studio 5000,
+and a blind test by a person. The screen runs were made by a script, not a person. The robot targets are placeholders,
 with no pallet, gripper or collision check, and no real Fanuc controller has run the programs. The load (lag, jam, slip) is
 our own model and does not feed back into NC. This is not a validated safety function. Not affiliated with or endorsed by any vendor named here.
 
@@ -67,6 +68,7 @@ our own model and does not feed back into NC. This is not a validated safety fun
 | `hmi/` | Ignition Perspective screens and tags, built from the PLC types |
 | `vision/`, `robot/` | simulated inspection camera, robot bridge and RoboDK station |
 | `cpp/` | fault timing logger over ADS |
+| `labview/` | pass/fail screen for a saved fault log |
 | `electrical/` | schematics, panel layout, CAD, calculations, safety notes |
 | `mes/` | orders, part records, SQL reports |
 | `commissioning/` | plan, start-up, I/O checkout, acceptance test, logs |
