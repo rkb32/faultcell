@@ -15,10 +15,12 @@ from urllib.parse import parse_qs
 
 import llm_match
 import matcher
+import next_alarm
 import paper_check
 
 HOST = "127.0.0.1"
 MAX_BODY = 200_000
+MAX_LOG_BODY = 3_000_000  # an alarm log is longer than an alarm list
 AI_TIMEOUT = 30  # seconds
 AI_NOTE = "AI picked this, check the alarm on the screen."
 FALLBACK_NOTE = "The AI did not give a usable answer, so the word matcher was used."
@@ -47,10 +49,21 @@ It cannot prove the machine restarts.</p>
 <textarea name="list" id="list" rows="10" required aria-label="Alarm list">{list}</textarea>
 <button>Check</button></form>
 {check}
+<h2>What came next last time?</h2>
+<p>Alarm log as CSV with the columns <code>timestamp,alarm</code> and, for several machines,
+<code>serial</code>. It only counts which alarm followed which in this log. It does not find the cause.</p>
+<form method="post" action="/next">
+<p><input type="file" id="logfile" accept=".csv,.txt" aria-label="Load a log into the box"></p>
+<textarea name="log" id="log" rows="8" required aria-label="Alarm log">{log}</textarea>
+<label for="current">Current alarm (empty means the last one in the log)</label>
+<input type="text" id="current" name="current" maxlength="50" value="{current}">
+<button>Show the next alarms</button></form>
+{after}
 <script nonce="upload">
-document.getElementById("file").addEventListener("change", async e => {{
-  if (e.target.files[0]) document.getElementById("list").value = await e.target.files[0].text();
-}});
+for (const [from, to] of [["file", "list"], ["logfile", "log"]])
+  document.getElementById(from).addEventListener("change", async e => {{
+    if (e.target.files[0]) document.getElementById(to).value = await e.target.files[0].text();
+  }});
 </script></body></html>"""
 LOCKOUT = ("Before reaching into the machine: stop it, isolate the energy and apply your own lock (lockout), "
            "following your site procedure. Only trained people do this.")
@@ -122,11 +135,27 @@ def check_html(text):
     return "".join(out)
 
 
-def page(text="", chat="", listing="", check=""):
+def next_html(text, current):
+    try:
+        logs, last = next_alarm.parse(text)
+    except ValueError as error:
+        return f"<p><strong>Cannot count: {esc(str(error))}</strong></p>"
+    current = current.strip() or last
+    total, ranked = next_alarm.following(logs, current)
+    if not total:
+        return f"<p>Nothing in this log came after alarm <code>{esc(current)}</code>.</p>"
+    items = "".join(f"<li>Alarm <code>{esc(code)}</code>: {n} of {total} times ({n / total:.0%})</li>"
+                    for code, n in ranked)
+    few = f'<p class="warn">Only {total} past cases, so treat this as weak.</p>' if total < next_alarm.FEW else ""
+    return f"<h3>After alarm <code>{esc(current)}</code></h3>{few}<ol>{items}</ol>"
+
+
+def page(text="", chat="", listing="", check="", log="", current="", after=""):
     rules = "".join(f"<li>{esc(r)}</li>" for r in paper_check.RULES.values())
     # a textarea drops one leading newline, so give it one to drop
     return PAGE.format(text=esc(text), chat=chat, list="\n" + esc(listing) if listing else "",
-                       check=check, rules=rules)
+                       check=check, rules=rules, log="\n" + esc(log) if log else "",
+                       current=esc(current), after=after)
 
 
 class Handler(BaseHTTPRequestHandler):
@@ -162,19 +191,22 @@ class Handler(BaseHTTPRequestHandler):
     def do_POST(self):
         if not self.local():
             return
-        if self.path not in ("/chat", "/check"):
+        if self.path not in ("/chat", "/check", "/next"):
             return self.send_error(404)
         try:
             length = int(self.headers.get("Content-Length", ""))
         except ValueError:
             return self.send_error(411)
-        if not 0 <= length <= MAX_BODY:
+        if not 0 <= length <= (MAX_LOG_BODY if self.path == "/next" else MAX_BODY):
             return self.send_error(413)
         form = parse_qs(self.rfile.read(length).decode("utf-8", "replace"))
         if self.path == "/chat":
             text = form.get("text", [""])[0]
             self.send_page(page(text=text[:matcher.MAX_TEXT], chat=chat_html(text, matcher.load_alarms(), matcher.screen_text(),
                                                                           self.ai_cmd)))
+        elif self.path == "/next":
+            log, current = form.get("log", [""])[0], form.get("current", [""])[0][:50]
+            self.send_page(page(log=log, current=current, after=next_html(log, current)))
         else:
             listing = form.get("list", [""])[0]
             self.send_page(page(listing=listing, check=check_html(listing)))

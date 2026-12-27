@@ -208,13 +208,13 @@ class Web(unittest.TestCase):
         attack = '"><script>alert(1)</script></textarea>'
         for path, form in (("/chat", {"text": attack}),
                            ("/check", {"list": f"alarm,step\n{attack},{attack}"}),
-                           ("/check", {"list": attack}),
+                           ("/check", {"list": attack}), ("/next", {"log": attack, "current": attack}),
                            ("/check", {"list": json.dumps({attack: {"name": attack, "steps": [attack]}})}),
                            ("/check", {"list": json.dumps({attack: 1})})):
             status, body = self.request("POST", path, form)
             self.assertEqual(status, 200)
             self.assertNotIn("<script>alert", body)
-            self.assertEqual(body.count("</textarea>"), 1)
+            self.assertEqual(body.count("</textarea>"), 2)
 
     def test_refusals(self):
         self.assertEqual(self.request("GET", "/", headers={"Host": "evil.example"})[0], 403)
