@@ -99,3 +99,14 @@ def test_unsafe_to_exposed_is_a_break_only_if_the_exposure_is_new():
     for r in worse:
         r["exposed"] = r["result"] == "UNSAFE"
     assert lines(worse, better) == []
+
+
+def test_new_exposure_under_an_unchanged_result_is_a_break():
+    old, new = results(swap_CHECK_AREA_CLEAR="UNSAFE"), results(swap_CHECK_AREA_CLEAR="UNSAFE")
+    for r in old + new:
+        r["exposed"] = False
+    assert lines(old, new) == []
+    for r in new:
+        r["exposed"] = r["result"] == "UNSAFE"
+    assert len(lines(old, new)) == 1
+    assert lines(new, new) == []

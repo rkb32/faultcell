@@ -83,6 +83,8 @@ def compare(old, new):
         elif (after["result"] in HARM and before["result"] != after["result"]
               and not (before["result"] == "UNSAFE" and after["result"] == "EXPOSED" and before.get("exposed"))):
             message = f"{who}: {what} is now {after['result']} (was {before['result']}): {after['detail']}"
+        elif after.get("exposed") and before.get("exposed") is False:
+            message = f"{who}: {what} now also exposes a person ({after['result']})"
         elif variant == ("none",):
             if before["result"] == "OK" and after["result"] != "OK":
                 message = f"{who}: {what} stopped working, {after['result']}: {after['detail']}"
