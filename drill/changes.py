@@ -83,8 +83,6 @@ def compare(old, new):
         elif (after["result"] in HARM and before["result"] != after["result"]
               and not (before["result"] == "UNSAFE" and after["result"] == "EXPOSED" and before.get("exposed"))):
             message = f"{who}: {what} is now {after['result']} (was {before['result']}): {after['detail']}"
-        elif after.get("exposed") and before.get("exposed") is False:
-            message = f"{who}: {what} now also exposes a person ({after['result']})"
         elif variant == ("none",):
             if before["result"] == "OK" and after["result"] != "OK":
                 message = f"{who}: {what} stopped working, {after['result']}: {after['detail']}"
@@ -92,8 +90,14 @@ def compare(old, new):
                 message = f"{who}: screen now shows {after.get('alarm', 'no alarm')}"
         elif variant[0] == "omit" and before["result"] != "OK" and after["result"] == "OK":
             message = f"{who}: {what} is no longer caught (was {before['result']})"
-        if message:
-            found.setdefault(message, []).append(delay)
+        messages = [message] if message else []
+        # Its own check, so it never hides another line. An old file with no "exposed" counts as not exposed,
+        # unless its result already said so; an EXPOSED result is reported above.
+        if (after is not None and after.get("exposed") and after["result"] != "EXPOSED"
+                and not before.get("exposed") and before["result"] != "EXPOSED"):
+            messages.append(f"{who}: {what} now also exposes a person ({after['result']})")
+        for line in messages:
+            found.setdefault(line, []).append(delay)
     return [f"{message}  [{len(delays)} moment{'s' if len(delays) > 1 else ''}]" for message, delays in found.items()]
 
 

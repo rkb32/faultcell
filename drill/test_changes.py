@@ -110,3 +110,20 @@ def test_new_exposure_under_an_unchanged_result_is_a_break():
         r["exposed"] = r["result"] == "UNSAFE"
     assert len(lines(old, new)) == 1
     assert lines(new, new) == []
+
+
+def test_an_old_file_without_the_field_still_shows_a_new_exposure():
+    old, new = results(swap_CHECK_AREA_CLEAR="UNSAFE"), results(swap_CHECK_AREA_CLEAR="UNSAFE")
+    for r in new:
+        r["exposed"] = r["result"] == "UNSAFE"
+    assert len(lines(old, new)) == 1
+
+
+def test_a_new_exposure_does_not_hide_a_changed_screen():
+    old, new = results(none="UNSAFE"), results(none="UNSAFE")
+    for r in new:
+        if r["change"] == ["none"]:
+            r["exposed"], r["alarm"] = True, "GUARD"
+    out = lines(old, new)
+    assert len(out) == 2
+    assert any("screen now shows" in x for x in out) and any("exposes a person" in x for x in out)
