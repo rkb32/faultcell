@@ -144,6 +144,9 @@ def validate(machine):
     if not names:
         errors.append(f"no alarm enum {machine['alarm_enum']!r}")
     for name, fault in machine["faults"].items():
+        if "do" not in fault or "alarm" not in fault:
+            errors.append(f"fault {name}: needs 'alarm' and 'do'")
+            continue
         actions(name, fault["do"])
         if fault["alarm"] not in names:
             errors.append(f"fault {name}: no alarm {fault['alarm']!r}")

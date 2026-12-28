@@ -90,3 +90,9 @@ def test_removed_protected_step_is_reported(tmp_path, capsys, step):
             "--old-alarms", str(tmp_path / "a.json"), "--new-alarms", str(tmp_path / "b.json")]
     assert changes.main(argv) == 1
     assert f"ESTOP: {step} was removed" in capsys.readouterr().out
+
+
+def test_unsafe_to_exposed_is_not_a_break_but_the_reverse_is():
+    worse, better = results(swap_CHECK_AREA_CLEAR="UNSAFE"), results(swap_CHECK_AREA_CLEAR="EXPOSED")
+    assert lines(worse, better) == []
+    assert len(lines(better, worse)) == 1

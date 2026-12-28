@@ -52,6 +52,8 @@ def parse(text):
 
 def call_model(note):
     exe = CLAUDE if os.path.exists(CLAUDE) else shutil.which("claude")
+    if not exe:
+        return ""  # counts as an unusable reply
     with tempfile.TemporaryDirectory(ignore_cleanup_errors=True) as d:
         r = subprocess.run([exe, "-p", "--model", "haiku", "--strict-mcp-config", "--tools", "",
                             "--setting-sources", "", "--system-prompt", PROMPT],

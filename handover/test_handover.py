@@ -130,3 +130,9 @@ def test_resume_skips_a_line_cut_off_by_a_crash(tmp_path):
     score.run({s: s for s in truth}, {s: {"fault_event": []} for s in truth}, truth, model, cache)
     assert set(asked) and all("S02" in p for p in asked)  # S01 came from the cache
     assert len(cache.read_text(encoding="utf-8").splitlines()) == 2
+
+
+def test_no_claude_installed_is_a_failed_call(monkeypatch):
+    monkeypatch.setattr(checker, "CLAUDE", "no-such-file")
+    monkeypatch.setattr(checker.shutil, "which", lambda name: None)
+    assert checker.ai_claims("note") is None

@@ -79,7 +79,9 @@ def compare(old, new):
             # left-out and swapped drills vanish when a list is edited or --quick is used; that is not a break
             if variant == ("none",) and before["result"] == "OK":
                 message = f"{who}: no longer drilled"
-        elif after["result"] in HARM and before["result"] != after["result"]:
+        # UNSAFE to EXPOSED is an improvement; the other direction is not
+        elif (after["result"] in HARM and before["result"] != after["result"]
+              and (before["result"], after["result"]) != ("UNSAFE", "EXPOSED")):
             message = f"{who}: {what} is now {after['result']} (was {before['result']}): {after['detail']}"
         elif variant == ("none",):
             if before["result"] == "OK" and after["result"] != "OK":

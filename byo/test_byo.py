@@ -92,3 +92,10 @@ def test_report_survives_a_wrong_alarm_with_fewer_steps(capsys):
     results = [{**row, "change": ("none",), "result": "OK"}, {**row, "change": ("omit", 1), "result": "SKIPPED"}]
     assert not runner.report(results, machine, {1: "A", 2: "B"})
     assert "shown as B" in capsys.readouterr().out
+
+
+def test_a_fault_without_its_fields_is_named():
+    machine = press()
+    machine["faults"]["half"] = {"alarm": "A"}
+    with pytest.raises(runner.BadMachine, match="fault half: needs"):
+        runner.validate(machine)
