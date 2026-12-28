@@ -237,7 +237,8 @@ def run_case(case, plc=None):
             result, detail = "UNSAFE", f"{cause} in {state}, axis at {plc.read('Mon.rVel'):.0f} mm/s"
         elif plc.read("Sim.xExposed"):
             result, detail = "EXPOSED", "power on with a person inside, or hands in without the lock"
-        return {**out, "result": result, "detail": detail}
+        # kept apart from the result: UNSAFE takes its place and would hide it
+        return {**out, "result": result, "detail": detail, "exposed": bool(plc.read("Sim.xExposed"))}
 
     for step in START_UP:
         op.do(step)

@@ -92,7 +92,10 @@ def test_removed_protected_step_is_reported(tmp_path, capsys, step):
     assert f"ESTOP: {step} was removed" in capsys.readouterr().out
 
 
-def test_unsafe_to_exposed_is_not_a_break_but_the_reverse_is():
+def test_unsafe_to_exposed_is_a_break_only_if_the_exposure_is_new():
     worse, better = results(swap_CHECK_AREA_CLEAR="UNSAFE"), results(swap_CHECK_AREA_CLEAR="EXPOSED")
-    assert lines(worse, better) == []
+    assert len(lines(worse, better)) == 1  # nothing says the old run was exposed
     assert len(lines(better, worse)) == 1
+    for r in worse:
+        r["exposed"] = r["result"] == "UNSAFE"
+    assert lines(worse, better) == []
